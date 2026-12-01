@@ -98,10 +98,12 @@ a:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
   border-radius: 8px;
   background: #fffdf5;
 }
-.pick a { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; font-size: 1.04rem; font-weight: 700; line-height: 1.65; text-decoration: none; overflow-wrap: anywhere; }
+.pick a { display: flex; align-items: center; gap: clamp(.6rem, 2vw, 1rem); font-size: 1.04rem; font-weight: 700; line-height: 1.55; text-decoration: none; overflow-wrap: anywhere; }
 .pick a:hover .pick-title { text-decoration: underline; }
-.pick a span[aria-hidden] { flex: none; }
-.creator { margin: .48rem 0 0; color: var(--soft-ink); font-size: .82rem; line-height: 1.55; }
+.pick a span[aria-hidden] { flex: none; align-self: flex-start; }
+.pick-thumb { display: block; flex: none; width: clamp(90px, 27vw, 160px); height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: #e7e4d8; }
+.pick-info { flex: 1; min-width: 0; }
+.creator { display: block; margin-top: .4rem; color: var(--soft-ink); font-size: .82rem; font-weight: 400; line-height: 1.55; }
 .note { margin: 1rem 0 0; padding-top: .85rem; border-top: 1px solid var(--line); white-space: pre-wrap; line-height: 1.7; }
 .empty { margin: 0; padding: clamp(1.05rem, 2.4vw, 1.8rem); border: 1px dashed #a5a88d; border-radius: 8px; color: var(--soft-ink); font-size: .88rem; line-height: 1.65; }
 .footer { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.25rem 2rem; border-top: 1px solid var(--line); color: var(--soft-ink); font-size: .8rem; }

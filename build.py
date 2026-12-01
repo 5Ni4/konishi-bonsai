@@ -2,6 +2,7 @@ import json
 import re
 import shutil
 from datetime import date
+from hashlib import sha256
 from html import escape
 from pathlib import Path
 
@@ -10,7 +11,7 @@ PLATFORMS = {
     "youtube": (
         "動画",
         "YouTube",
-        r"https://(?:www\.)?youtube\.com/(?:watch\?v=|shorts/)[A-Za-z0-9_-]{11}",
+        r"https://(?:www\.)?youtube\.com/(?:watch\?v=|shorts/)(?P<video_id>[A-Za-z0-9_-]{11})",
     ),
     "apple_music": (
         "曲",
@@ -29,28 +30,37 @@ COLLECTIONS = {
 }
 
 
-def render_pick(pick, url_pattern):
-    title, creator, url = (pick[key] for key in ("title", "creator", "url"))
+def render_pick(platform, pick):
+    title, creator, url = (pick[field] for field in ("title", "creator", "url"))
     note = pick.get("note", "")
     if not all(isinstance(value, str) and value.strip() for value in (title, creator, url)):
         raise ValueError("タイトル、投稿者・アーティスト、リンクは必須です")
-    if not re.fullmatch(url_pattern, url) or any(char.isspace() for char in url):
+    match = re.fullmatch(PLATFORMS[platform][2], url)
+    if not match or any(char.isspace() for char in url):
         raise ValueError(f"作品の公開URLを確認してください: {url}")
+    thumbnail = ""
+    if platform == "youtube":
+        video_id = match.group("video_id")
+        thumbnail = (
+            f'<img class="pick-thumb" src="https://i.ytimg.com/vi/{video_id}/mqdefault.jpg" '
+            'width="320" height="180" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
+        )
     rendered_note = f'<p class="note">{escape(note)}</p>' if note.strip() else ""
     return (
         f'<li class="pick"><a href="{escape(url)}">'
-        f'<span class="pick-title">{escape(title)}</span><span aria-hidden="true">↗</span></a>'
-        f'<p class="creator">{escape(creator)}</p>{rendered_note}</li>'
+        f'{thumbnail}<span class="pick-info"><span class="pick-title">{escape(title)}</span>'
+        f'<span class="creator">{escape(creator)}</span></span><span aria-hidden="true">↗</span></a>'
+        f'{rendered_note}</li>'
     )
 
 
-def render_list(picks, url_pattern):
-    items = "\n".join(render_pick(item, url_pattern) for item in picks)
+def render_list(platform, picks):
+    items = "\n".join(render_pick(platform, item) for item in picks)
     return f'<ul class="pick-list">\n{items}\n</ul>'
 
 
 def render_shelf(key, picks):
-    label, service, url_pattern = PLATFORMS[key]
+    label, service, _ = PLATFORMS[key]
     if not picks:
         empty_messages = {
             "youtube": "おすすめの動画は準備中です。",
@@ -62,10 +72,10 @@ def render_shelf(key, picks):
         for category, heading in YOUTUBE_CATEGORIES.items():
             entries = [item for item in picks if item.get("category", "other") == category]
             if entries:
-                groups.append(f'<div class="category"><h4>{heading}</h4>{render_list(entries, url_pattern)}</div>')
+                groups.append(f'<div class="category"><h4>{heading}</h4>{render_list(key, entries)}</div>')
         contents = "\n".join(groups)
     else:
-        contents = render_list(picks, url_pattern)
+        contents = render_list(key, picks)
     return (
         f'<section class="shelf" id="{key}"><h3>{label}<span>{service}</span></h3>'
         f"{contents}</section>"
@@ -131,11 +141,13 @@ def main():
     template = (source / "index.html").read_text(encoding="utf-8")
     if not (source / "assets" / "bonsai.webp").is_file():
         raise FileNotFoundError("盆栽の画像がありません")
+    style_revision = sha256((source / "assets" / "style.css").read_bytes()).hexdigest()[:12]
     shutil.copytree(source / "assets", output / "assets", dirs_exist_ok=True)
     for key, (label, _, folder) in COLLECTIONS.items():
         prefix = "../" if folder else ""
         page = (
             template.replace("{{ASSET_PREFIX}}", prefix)
+            .replace("{{STYLE_REVISION}}", style_revision)
             .replace("{{COLLECTION}}", label)
             .replace("{{NAVIGATION}}", render_navigation(key, prefix))
             .replace("{{UPDATED}}", updated_text)
