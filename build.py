@@ -72,8 +72,11 @@ def render_shelf(key, picks):
         for category, heading in YOUTUBE_CATEGORIES.items():
             entries = [item for item in picks if item.get("category", "other") == category]
             if entries:
-                groups.append(f'<div class="category"><h4>{heading}</h4>{render_list(key, entries)}</div>')
-        contents = "\n".join(groups)
+                groups.append(
+                    f'<div class="category category-{category}"><h4>{heading}</h4>'
+                    f'{render_list(key, entries)}</div>'
+                )
+        contents = '<div class="video-categories">' + "\n".join(groups) + '</div>'
     else:
         contents = render_list(key, picks)
     return (
@@ -121,7 +124,10 @@ def render_collection(key, data):
     if key == "favorite":
         shelves = [(platform, entries) for platform, entries in shelves if entries]
         if not shelves:
-            return '<p class="empty">お気に入りはこれから追加します。</p>'
+            return (
+                '<div class="empty favorite-empty"><p>お気に入りはこれから追加します。</p>'
+                '<a href="../#picks">最近のおすすめを見る <span aria-hidden="true">↗</span></a></div>'
+            )
     return "\n".join(render_shelf(platform, entries) for platform, entries in shelves)
 
 
