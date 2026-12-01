@@ -78,12 +78,19 @@ a:focus-visible { outline: 2px solid var(--green); outline-offset: 5px; }
 .hero-link:hover { color: var(--green); border-block-end-width: 2px; padding-bottom: calc(.65rem - 1px); }
 
 .picks { padding-block: 1.55rem clamp(3.2rem, 9vw, 6rem); border-top: 1px solid var(--line); scroll-margin-top: 1.2rem; }
-.section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; margin-block-end: 1.8rem; }
-.section-heading h2 { margin: 0; font-family: var(--serif); font-size: clamp(1.6rem, 3.5vw, 2.4rem); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.25rem; margin-block-end: 1.8rem; }
+.collections { display: flex; gap: .45rem; }
+.collections a { padding: .65rem 1rem; border: 1px solid var(--line); border-radius: 100vw; font-size: .95rem; font-weight: 700; text-decoration: none; }
+.collections a:hover { border-color: var(--green); }
+.collections a[aria-current="page"] { border-color: var(--green); background: var(--green); color: var(--paper); }
 .updated { margin: 0; color: var(--soft-ink); font-size: .79rem; }
-.shelves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 3vw, 2.4rem); }
+.shelves { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: clamp(1rem, 3vw, 2.4rem); }
+.shelves > :only-child { grid-column: 1 / -1; }
 .shelf h3 { margin: 0 0 .7rem; font-size: .9rem; }
 .shelf h3 span { margin-inline-start: .6rem; color: var(--soft-ink); font-size: .74rem; font-weight: 400; }
+.category + .category { margin-top: 1.55rem; }
+.category h4 { margin: 0 0 .55rem; color: var(--soft-ink); font-size: .79rem; }
 .pick-list { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
 .pick {
   padding: clamp(1.05rem, 2.4vw, 1.8rem);

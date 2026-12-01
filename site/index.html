@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f0e5">
   <meta name="description" content="最近観た動画と、耳に残った曲。コニシがそのときの好きなものを置いておく、小さな自己紹介。">
-  <title>コニシの盆栽</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <title>{{COLLECTION}}｜コニシの盆栽</title>
+  <link rel="stylesheet" href="{{ASSET_PREFIX}}assets/style.css">
 </head>
 <body id="top">
   <header class="mast frame">
@@ -20,13 +20,16 @@
         <p>最近観た動画と、耳に残った曲。<br>そのときどきの「好き」を置いておく<br>コニシの小さな自己紹介です。</p>
         <a class="hero-link" href="#picks">いまのおすすめを見る <span aria-hidden="true">↘</span></a>
       </div>
-      <img class="hero-image" src="assets/bonsai.webp" width="1120" height="1120" alt="">
+      <img class="hero-image" src="{{ASSET_PREFIX}}assets/bonsai.webp" width="1120" height="1120" alt="">
     </section>
     <section class="picks" id="picks" aria-labelledby="picks-title">
-      <header class="section-heading">
-        <h2 id="picks-title">いまのおすすめ</h2>
+      <h2 class="visually-hidden" id="picks-title">{{COLLECTION}}</h2>
+      <div class="section-heading">
+        <nav class="collections" aria-label="おすすめの一覧">
+          {{NAVIGATION}}
+        </nav>
         {{UPDATED}}
-      </header>
+      </div>
       <div class="shelves">
         {{SHELVES}}
       </div>

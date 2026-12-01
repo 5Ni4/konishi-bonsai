@@ -4,32 +4,38 @@
     {
       "title": "「永遠のファミレス」でうだうだするゲーム｜ファミレスを享受せよ #1",
       "creator": "ジャック・オ・蘭たん",
-      "url": "https://www.youtube.com/watch?v=eQIlRD0wR9s"
+      "url": "https://www.youtube.com/watch?v=eQIlRD0wR9s",
+      "category": "gaming"
     },
     {
       "title": "「海馬成長痛」MV",
       "creator": "ずっと真夜中でいいのに。",
-      "url": "https://www.youtube.com/watch?v=PLG2Uexyi9s"
+      "url": "https://www.youtube.com/watch?v=PLG2Uexyi9s",
+      "category": "music"
     },
     {
       "title": "「お勉強しといてよ」MV",
       "creator": "ずっと真夜中でいいのに。",
-      "url": "https://www.youtube.com/watch?v=Atvsg_zogxo"
+      "url": "https://www.youtube.com/watch?v=Atvsg_zogxo",
+      "category": "music"
     },
     {
       "title": "UNDERTALE 生誕 5 周年コンサート",
       "creator": "UNDERTALE and DELTARUNE Official",
-      "url": "https://www.youtube.com/watch?v=308I91ljCWg"
+      "url": "https://www.youtube.com/watch?v=308I91ljCWg",
+      "category": "other"
     },
     {
       "title": "「烏」",
       "creator": "米津玄師",
-      "url": "https://www.youtube.com/watch?v=YjPMupS1Lg4"
+      "url": "https://www.youtube.com/watch?v=YjPMupS1Lg4",
+      "category": "music"
     },
     {
       "title": "「感電」",
       "creator": "米津玄師",
-      "url": "https://www.youtube.com/watch?v=UFQEttrn6CQ"
+      "url": "https://www.youtube.com/watch?v=UFQEttrn6CQ",
+      "category": "music"
     }
   ],
   "apple_music": []

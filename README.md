@@ -4,7 +4,9 @@
 
 ## 掲載を更新する
 
-`content/picks.json` には公開する作品だけを記入する。項目は `title`、`creator`、`url` と、本人が添えた場合の `note`。掲載を差し替えた日は `updated` を日本時間の日付にする。
+`content/picks.json` には公開する作品だけを記入する。項目は `title`、`creator`、`url` と、本人が添えた場合の `note`。YouTubeでは `category` にゲーム実況の `gaming`、その他の `other`、音楽の `music` を指定する。省略した場合はその他に表示する。
+
+追加した作品は「最近」に表示する。本人が「お気に入り」に選んだ作品には `"favorite": true` を付ける。「最近」から外してお気に入りに残す場合は `"recent": false` を付ける。掲載を変えた日は `updated` を日本時間の日付にする。
 
 `python3 build.py` で公開用HTMLを生成する。レビューを終えた変更を `main` に反映すると GitHub Actions がビルドし、GitHub Pages へ公開する。
 
