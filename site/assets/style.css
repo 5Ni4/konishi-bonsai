@@ -169,3 +169,64 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
   .category-music .pick-title { font-size: .9rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Dark alcove palette: deep green, warm ink, and a slim brass frame. */
+:root {
+  color-scheme: dark;
+  --paper: #17241e;
+  --panel: #202e26;
+  --mount: #101b16;
+  --ink: #f1e6d1;
+  --muted: #c5c3ae;
+  --line: #526154;
+  --accent: #e4a47f;
+  --gold: #c5a16b;
+}
+.mast { border-bottom: 1px solid var(--line); }
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  min-height: 44px;
+  color: var(--ink);
+}
+.wordmark::before {
+  content: "";
+  width: .57rem;
+  height: .57rem;
+  flex: none;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+.mast-link, .footer a { color: var(--muted); }
+.mast-link span, .footer a span { color: var(--accent); }
+.hero { padding-block-start: clamp(1rem, 2.25vw, 2rem); }
+.hero-image {
+  padding: clamp(.45rem, 1.12vw, .9rem);
+  background: var(--mount);
+  border: 1px solid var(--line);
+  outline: 1px solid var(--gold);
+  outline-offset: calc(-1 * clamp(.45rem, 1.12vw, .9rem));
+}
+.intro-copy { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(.5rem, 1.1vw, .95rem); }
+.hero-link { font-family: var(--serif); }
+.section-heading { border-bottom-color: var(--gold); }
+.collections { gap: .35rem; }
+.collections a { padding-inline: clamp(.65rem, 2vw, 1.2rem); font-family: var(--serif); }
+.collections a[aria-current="page"] { background: var(--panel); }
+.shelf h3 { letter-spacing: .07em; }
+.category h4 { color: var(--accent); }
+.pick a { min-height: 44px; padding-block: .22rem; }
+.pick a:hover .pick-title { color: var(--accent); }
+.pick-thumb { border: 1px solid var(--line); background: var(--mount); }
+#apple_music { border-top-color: var(--gold); }
+@media (max-width: 740px) {
+  .hero { gap: 1.15rem; padding-top: .9rem; }
+  .intro-copy { margin-top: .85rem; padding-inline-start: .8rem; }
+  .intro p { margin-top: 0; }
+  .mast-link { font-size: .73rem; }
+}
+@media (max-width: 365px) {
+  .wordmark { font-size: .7rem; letter-spacing: .07em; gap: .50rem; }
+  .mast-link { gap: .25rem; }
+}
