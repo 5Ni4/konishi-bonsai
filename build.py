@@ -145,7 +145,7 @@ def main():
     source = ROOT / "site"
     output = ROOT / "dist"
     template = (source / "index.html").read_text(encoding="utf-8")
-    if not (source / "assets" / "bonsai.webp").is_file():
+    if not (source / "assets" / "bonsai-alcove.webp").is_file():
         raise FileNotFoundError("盆栽の画像がありません")
     style_revision = sha256((source / "assets" / "style.css").read_bytes()).hexdigest()[:12]
     shutil.copytree(source / "assets", output / "assets", dirs_exist_ok=True)
