@@ -25,8 +25,8 @@ YOUTUBE_CATEGORIES = {
     "music": "音楽",
 }
 COLLECTIONS = {
-    "recent": ("最近", True, ""),
-    "favorite": ("お気に入り", False, "favorites"),
+    "recent": ("最近見たもの", True, ""),
+    "favorite": ("最近のお気に入り", False, "favorites"),
 }
 
 
@@ -101,7 +101,7 @@ def validate_items(key, entries):
         if not all(isinstance(entry.get(flag, False), bool) for flag in COLLECTIONS):
             raise ValueError("recent と favorite には真偽値を指定してください")
         if not entry.get("recent", True) and not entry.get("favorite", False):
-            raise ValueError("作品は「最近」か「お気に入り」のどちらかに掲載してください")
+            raise ValueError("作品は「最近見たもの」か「最近のお気に入り」のどちらかに掲載してください")
 
 
 def render_navigation(active, prefix):
@@ -126,7 +126,7 @@ def render_collection(key, data):
         if not shelves:
             return (
                 '<div class="empty favorite-empty"><p>お気に入りはこれから追加します。</p>'
-                '<a href="../#picks">最近のおすすめを見る <span aria-hidden="true">↗</span></a></div>'
+                '<a href="../#picks">最近見たものへ <span aria-hidden="true">↗</span></a></div>'
             )
     return "\n".join(render_shelf(platform, entries) for platform, entries in shelves)
 

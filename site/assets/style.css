@@ -109,7 +109,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
 .picks { padding-block: clamp(1.1rem, 3.3vw, 2.9rem) clamp(2.5rem, 7vw, 5rem); scroll-margin-top: .75rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .section-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-block-end: 1.8rem; border-bottom: 1px solid var(--line); }
-.collections { display: flex; gap: clamp(.9rem, 2.4vw, 1.9rem); }
+.collections { display: flex; flex-wrap: wrap; gap: clamp(.9rem, 2.4vw, 1.9rem); }
 .collections a {
   display: inline-flex;
   align-items: center;
