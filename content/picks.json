@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-06",
   "youtube": [
     {
       "title": "「永遠のファミレス」でうだうだするゲーム｜ファミレスを享受せよ #1",
@@ -36,7 +36,19 @@
       "creator": "米津玄師",
       "url": "https://www.youtube.com/watch?v=UFQEttrn6CQ",
       "category": "music"
+    },
+    {
+      "title": "「GOTCHA！」｜BUMP OF CHICKEN - Acacia",
+      "creator": "ポケモン公式YouTubeチャンネル",
+      "url": "https://www.youtube.com/watch?v=BoZ0Zwab6Oc",
+      "category": "music"
     }
   ],
-  "apple_music": []
+  "apple_music": [
+    {
+      "title": "間人間",
+      "creator": "ずっと真夜中でいいのに。",
+      "url": "https://music.apple.com/jp/album/1881609986?i=1881610626"
+    }
+  ]
 }
