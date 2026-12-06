@@ -49,7 +49,7 @@ def render_pick(platform, pick):
     return (
         f'<li class="pick"><a href="{escape(url)}">'
         f'{thumbnail}<span class="pick-info"><span class="pick-title">{escape(title)}</span>'
-        f'<span class="creator">{escape(creator)}</span></span><span aria-hidden="true">↗</span></a>'
+        f'<span class="creator">{escape(creator)}</span></span></a>'
         f'{rendered_note}</li>'
     )
 
@@ -126,7 +126,7 @@ def render_collection(key, data):
         if not shelves:
             return (
                 '<div class="empty favorite-empty"><p>お気に入りはこれから追加します。</p>'
-                '<a href="../#picks">最近見たものへ <span aria-hidden="true">↗</span></a></div>'
+                '<a href="../#picks">最近見たものへ</a></div>'
             )
     return "\n".join(render_shelf(platform, entries) for platform, entries in shelves)
 
@@ -145,8 +145,6 @@ def main():
     source = ROOT / "site"
     output = ROOT / "dist"
     template = (source / "index.html").read_text(encoding="utf-8")
-    if not (source / "assets" / "bonsai-alcove.webp").is_file():
-        raise FileNotFoundError("盆栽の画像がありません")
     style_revision = sha256((source / "assets" / "style.css").read_bytes()).hexdigest()[:12]
     shutil.copytree(source / "assets", output / "assets", dirs_exist_ok=True)
     for key, (label, _, folder) in COLLECTIONS.items():

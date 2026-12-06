@@ -3,28 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17241e">
+  <meta name="theme-color" content="#f8f7f3">
   <meta name="description" content="最近観た動画と、耳に残った曲。コニシがそのときの好きなものを置いておく、小さな自己紹介。">
   <title>{{COLLECTION}}｜コニシの盆栽</title>
   <link rel="stylesheet" href="{{ASSET_PREFIX}}assets/style.css?v={{STYLE_REVISION}}">
 </head>
 <body id="top">
   <a class="skip-link" href="#picks">おすすめへ移動</a>
-  <header class="mast frame">
+  <header class="mast frame" aria-labelledby="title">
     <a class="wordmark" href="#top" lang="en">KONISHI’S BONSAI</a>
-    <a class="mast-link" href="#picks">いまのおすすめ <span aria-hidden="true">↓</span></a>
+    <h1 id="title">コニシの盆栽</h1>
+    <p>最近観た動画と、耳に残った曲。</p>
   </header>
   <main class="frame">
-    <section class="hero" aria-labelledby="title">
-      <div class="intro">
-        <h1 id="title">コニシの<span>盆栽</span></h1>
-        <div class="intro-copy">
-          <p>最近観た動画と、耳に残った曲。そのときどきの「好き」を置いておく、コニシの小さな自己紹介です。</p>
-          <a class="hero-link" href="#picks">動画と曲を見る <span aria-hidden="true">↓</span></a>
-        </div>
-      </div>
-      <img class="hero-image" src="{{ASSET_PREFIX}}assets/bonsai-alcove.webp" width="1536" height="1024" alt="障子から光が差し込む床の間に飾った盆栽">
-    </section>
     <section class="picks" id="picks" aria-labelledby="picks-title">
       <h2 class="visually-hidden" id="picks-title">{{COLLECTION}}</h2>
       <div class="section-heading">
@@ -40,7 +31,7 @@
   </main>
   <footer class="footer frame">
     <span>コニシの盆栽</span>
-    <a href="#top">ページの先頭へ <span aria-hidden="true">↑</span></a>
+    <a href="#top">ページの先頭へ</a>
   </footer>
 </body>
 </html>
