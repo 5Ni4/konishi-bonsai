@@ -3,8 +3,8 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("mochiy-pop-one-title.woff2") format("woff2");
-  unicode-range: U+306E, U+30B3, U+30B7, U+30CB, U+683D, U+76C6;
+  src: url("mochiy-pop-one-524.woff2") format("woff2");
+  unicode-range: U+0032, U+0034-0035, U+306E, U+6210, U+69CB, U+7269;
 }
 
 :root {
@@ -102,6 +102,18 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   background: #e9e7df;
   text-decoration: none;
 }
+.pick-service {
+  position: absolute;
+  z-index: 1;
+  inset: .4rem .4rem auto auto;
+  padding: .2rem .38rem;
+  border-radius: .2rem;
+  background: var(--ink);
+  color: #fff;
+  font-size: .7rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
 .pick-info {
   display: block;
   max-height: 100%;
@@ -109,6 +121,8 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   padding: clamp(.45rem, 1.6vw, .8rem);
   text-align: center;
 }
+.pick-service + .pick-info { max-height: calc(100% - 1.9rem); }
+.pick-tile:not(.pick-tile-image) .pick-service + .pick-info { margin-top: 1.9rem; }
 .pick-title {
   display: block;
   font-size: clamp(.8rem, 2.5vw, .95rem);

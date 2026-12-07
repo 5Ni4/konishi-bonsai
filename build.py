@@ -12,6 +12,7 @@ PUBLIC_URLS = {
     "youtube": r"https://(?:www\.)?youtube\.com/(?:watch\?v=|shorts/)(?P<video_id>[A-Za-z0-9_-]{11})",
     "spotify": r"https://open\.spotify\.com/track/[A-Za-z0-9]{22}",
 }
+SERVICE_NAMES = {"youtube": "YouTube", "spotify": "Spotify"}
 VIDEO_CATEGORIES = {"gaming", "other", "music"}
 PROFILE_CATEGORIES = ("characters", "creators")
 SPOTIFY_THUMBNAIL = r"https://(?:i\.scdn\.co|image-cdn-ak\.spotifycdn\.com)/image/[a-f0-9]{40}"
@@ -21,10 +22,12 @@ COLLECTIONS = {
 }
 
 
-def render_tile(title, *, url="", creator="", note="", thumbnail="", anchor=""):
+def render_tile(title, *, url="", creator="", note="", thumbnail="", anchor="", service=""):
     label = f'<span class="pick-title">{escape(title)}</span>'
     attribution = f'<span class="creator">{escape(creator)}</span>' if creator else ""
     info = f'<span class="pick-info">{label}{attribution}</span>'
+    if service:
+        info = f'<span class="pick-service">{escape(service)}</span>{info}'
     tile_class = "pick-tile"
     if thumbnail:
         tile_class += " pick-tile-image"
@@ -53,7 +56,10 @@ def render_pick(platform, pick, anchor):
     if platform == "youtube":
         video_id = match.group("video_id")
         thumbnail = f"https://i.ytimg.com/vi/{video_id}/mqdefault.jpg"
-    return render_tile(title, url=url, creator=creator, note=note, thumbnail=thumbnail, anchor=anchor)
+    return render_tile(
+        title, url=url, creator=creator, note=note, thumbnail=thumbnail,
+        anchor=anchor, service=SERVICE_NAMES[platform],
+    )
 
 
 def validate_items(key, entries):
