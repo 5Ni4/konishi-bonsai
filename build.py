@@ -16,10 +16,12 @@ SERVICE_NAMES = {"youtube": "YouTube", "spotify": "Spotify"}
 VIDEO_CATEGORIES = {"gaming", "other", "music"}
 PROFILE_CATEGORIES = ("characters", "creators")
 SPOTIFY_THUMBNAIL = r"https://(?:i\.scdn\.co|image-cdn-ak\.spotifycdn\.com)/image/[a-f0-9]{40}"
-SITE_TITLE = "ONGAKU / DOUGA"
-COLLECTIONS = {
-    "recent": (SITE_TITLE, True, ""),
-    "favorite": ("最近のお気に入り", False, "favorites"),
+SITE_TITLE = "524の盆栽"
+PAGES = {
+    "home": ("ホーム", ""),
+    "music": ("ONGAKU", "music"),
+    "videos": ("DOUGA", "videos"),
+    "favorite": ("お気に入り", "favorites"),
 }
 
 
@@ -82,10 +84,10 @@ def validate_items(key, entries):
             thumbnail = entry["thumbnail"]
             if not isinstance(thumbnail, str) or not re.fullmatch(SPOTIFY_THUMBNAIL, thumbnail):
                 raise ValueError("Spotifyのジャケット画像URLを確認してください")
-        if not all(isinstance(entry.get(flag, False), bool) for flag in COLLECTIONS):
+        if not all(isinstance(entry.get(flag, False), bool) for flag in ("recent", "favorite")):
             raise ValueError("recent と favorite には真偽値を指定してください")
         if not entry.get("recent", True) and not entry.get("favorite", False):
-            raise ValueError(f"作品は「{SITE_TITLE}」か「最近のお気に入り」のどちらかに掲載してください")
+            raise ValueError("作品は「ONGAKU」「DOUGA」「最近のお気に入り」のいずれかに掲載してください")
 
 
 def validate_favorites(entries):
@@ -107,32 +109,30 @@ def validate_favorites(entries):
 
 def render_navigation(active, prefix):
     links = []
-    for key, (label, _, folder) in COLLECTIONS.items():
-        current = ""
-        if key == active:
-            href = "#top"
-            current = ' aria-current="page"'
-        else:
-            href = f"{prefix}{folder}/" if folder else "../"
-        if key == "recent":
-            links.append(f'<h1 id="title" lang="ja-Latn"><a href="{href}"{current}>{label}</a></h1>')
-        else:
-            links.append(f'<a class="favorites-link" href="{href}"{current}>{label}</a>')
+    for key, (label, folder) in PAGES.items():
+        current = ' aria-current="page"' if key == active else ""
+        href = f"{prefix}{folder}/" if folder else prefix or "./"
+        language = ' lang="ja-Latn"' if key in ("music", "videos") else ""
+        links.append(f'<a href="{href}"{current}{language}>{label}</a>')
     return "\n".join(links)
 
 
-def render_collection(key, data):
-    _, default, _ = COLLECTIONS[key]
+def render_collection(page, data):
     tiles = []
     remaining_anchors = VIDEO_CATEGORIES.copy()
     for platform in PUBLIC_URLS:
         for entry in data[platform]:
-            if entry.get(key, default):
-                category = entry.get("category", "other") if platform == "youtube" else "music"
-                anchor = category if category in remaining_anchors else ""
-                remaining_anchors.discard(category)
-                tiles.append(render_pick(platform, entry, anchor))
-    if key == "favorite":
+            category = entry.get("category", "other") if platform == "youtube" else "music"
+            if page == "favorite":
+                include = entry.get("favorite", False)
+            else:
+                include = entry.get("recent", True) and (category == "music") == (page == "music")
+            if not include:
+                continue
+            anchor = category if category in remaining_anchors else ""
+            remaining_anchors.discard(category)
+            tiles.append(render_pick(platform, entry, anchor))
+    if page == "favorite":
         for category in PROFILE_CATEGORIES:
             for index, entry in enumerate(data.get(category, [])):
                 tiles.append(render_tile(
@@ -142,12 +142,12 @@ def render_collection(key, data):
                     anchor=category if index == 0 else "",
                 ))
     if not tiles:
-        if key == "favorite":
-            return (
-                '<div class="empty favorite-empty"><p>お気に入りはこれから追加します。</p>'
-                f'<a href="../" lang="ja-Latn">{SITE_TITLE}</a></div>'
-            )
-        return '<p class="empty">おすすめの動画と曲は準備中です。</p>'
+        message = {
+            "music": "聴いた曲はこれから追加します。",
+            "videos": "観た動画はこれから追加します。",
+            "favorite": "お気に入りはこれから追加します。",
+        }[page]
+        return f'<p class="empty">{message}</p>'
     return '<ul class="pick-list" role="list">\n' + "\n".join(tiles) + '\n</ul>'
 
 
@@ -168,20 +168,31 @@ def main():
     source = ROOT / "site"
     output = ROOT / "dist"
     template = (source / "index.html").read_text(encoding="utf-8")
+    home = (source / "home.html").read_text(encoding="utf-8")
+    collection = (source / "collection.html").read_text(encoding="utf-8")
+    player = (source / "jukebox.html").read_text(encoding="utf-8")
     style_revision = sha256((source / "assets" / "style.css").read_bytes()).hexdigest()[:12]
     shutil.copytree(source / "assets", output / "assets", dirs_exist_ok=True)
-    for key, (label, _, folder) in COLLECTIONS.items():
+    for key, (label, folder) in PAGES.items():
         prefix = "../" if folder else ""
-        page_title = f"{label}｜{SITE_TITLE}" if folder else SITE_TITLE
-        page = (
-            template.replace("{{ASSET_PREFIX}}", prefix)
-            .replace("{{STYLE_REVISION}}", style_revision)
-            .replace("{{COLLECTION}}", label)
-            .replace("{{PAGE_TITLE}}", page_title)
-            .replace("{{SITE_TITLE}}", SITE_TITLE)
-            .replace("{{NAVIGATION}}", render_navigation(key, prefix))
-            .replace("{{UPDATED}}", updated_text)
+        heading = "最近のお気に入り" if key == "favorite" else label
+        body = home if key == "home" else (
+            collection.replace("{{HEADING}}", heading)
+            .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ("music", "videos") else "")
+            .replace("{{UPDATED}}", updated_text if key != "favorite" else "")
+            .replace("{{PLAYER}}", player if key == "music" else "")
             .replace("{{TILES}}", render_collection(key, data))
+        )
+        page = (
+            template.replace("{{BODY}}", body)
+            .replace("{{ASSET_PREFIX}}", prefix)
+            .replace("{{HOME_PATH}}", prefix or "./")
+            .replace("{{STYLE_REVISION}}", style_revision)
+            .replace("{{PAGE_TITLE}}", f"{heading}｜{SITE_TITLE}" if folder else SITE_TITLE)
+            .replace("{{SITE_TITLE}}", SITE_TITLE)
+            .replace("{{PAGE}}", key)
+            .replace("{{NAVIGATION}}", render_navigation(key, prefix))
+            .replace("{{SCRIPT}}", '<script defer src="../assets/jukebox.js"></script>' if key == "music" else "")
         )
         destination = output / folder
         destination.mkdir(parents=True, exist_ok=True)

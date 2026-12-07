@@ -3,32 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e8ef91">
+  <meta name="theme-color" content="#0c0e0b">
   <meta name="description" content="最近観た動画、聴いた曲、好きなキャラクターや作家。524をつくっているもの。">
   <title>{{PAGE_TITLE}}</title>
+  <link rel="icon" href="{{ASSET_PREFIX}}assets/bonsai-icon.png" type="image/png">
   <link rel="stylesheet" href="{{ASSET_PREFIX}}assets/style.css?v={{STYLE_REVISION}}">
+  {{SCRIPT}}
 </head>
-<body id="top">
-  <a class="skip-link" href="#picks">一覧へ移動</a>
-  <header class="mast" aria-labelledby="title">
-    <div class="frame">
-      <nav class="collections" aria-label="ページ切り替え">
+<body id="top" class="page-{{PAGE}}">
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="mast">
+    <div class="frame mast-inner">
+      <a class="brand" href="{{HOME_PATH}}" aria-label="{{SITE_TITLE}}のホーム">
+        <img src="{{ASSET_PREFIX}}assets/bonsai-icon.png" alt="" width="24" height="24">
+        <span>524</span>
+      </a>
+      <nav class="tabs" aria-label="ページ切り替え">
         {{NAVIGATION}}
       </nav>
-      <p>最近観た動画、聴いた曲、好きなもの。</p>
     </div>
   </header>
-  <main class="frame">
-    <section class="picks" id="picks" aria-labelledby="picks-title">
-      <h2 class="visually-hidden" id="picks-title">{{COLLECTION}}</h2>
-      {{UPDATED}}
-      <div id="youtube">
-        {{TILES}}
-      </div>
-    </section>
-  </main>
+  <main class="frame" id="main">{{BODY}}</main>
   <footer class="footer frame">
-    <span lang="ja-Latn">{{SITE_TITLE}}</span>
+    <span>{{SITE_TITLE}}</span>
     <a href="#top">ページの先頭へ</a>
   </footer>
 </body>
