@@ -123,9 +123,13 @@ main { flex: 1; padding-block: clamp(1.5rem, 4.25vw, 3.75rem); }
     radial-gradient(circle, #6a874943 1px, transparent 1px) 50% 50% / 15px 15px,
     radial-gradient(ellipse at center, #29391b, #12160f 75%);
 }
-.hero-art img {
+.hero-art picture {
   display: block;
   width: min(100%, 27rem);
+}
+.hero-art img {
+  display: block;
+  width: 100%;
   height: auto;
   image-rendering: pixelated;
 }
@@ -299,7 +303,7 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   .hero-copy { padding: 1.65rem 1.25rem 0; }
   .hero p { margin: .9rem 0 1rem; }
   .hero-art { margin-top: -1rem; }
-  .hero-art img { width: min(100%, 16rem); }
+  .hero-art picture { width: min(100%, 16rem); }
   .home-link { min-height: 6.15rem; padding: .7rem .65rem; }
   .home-link-caption { font-size: .74rem; }
   .page-videos .pick-list { grid-template-columns: 1fr; }
