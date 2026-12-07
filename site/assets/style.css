@@ -84,12 +84,9 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .collections a:hover { text-decoration: underline; }
 .updated { margin: 0; padding-block: .35rem; color: var(--muted); font-size: .75rem; }
 
-.shelves { display: grid; gap: 2.25rem; }
-.shelf { min-width: 0; }
-.shelf h3 { margin: 0 0 1rem; font-size: 1.12rem; }
-.shelf h3 span { margin-inline-start: .65rem; color: var(--muted); font-size: .76rem; font-weight: 500; }
-.video-categories { display: grid; gap: 1.4rem; }
-.category h4 { margin: 0 0 .18rem; color: var(--muted); font-size: .84rem; font-weight: 650; }
+.categories { display: grid; gap: 1.4rem; }
+.category { min-width: 0; }
+.category h3 { margin: 0 0 .18rem; color: var(--muted); font-size: .84rem; font-weight: 650; }
 .pick-list { margin: 0; padding: 0; list-style: none; }
 .pick a {
   display: flex;
@@ -102,7 +99,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .pick a:hover .pick-title { color: var(--accent); text-decoration: underline; }
 .pick-info { flex: 1; min-width: 0; }
 .pick-title { display: block; font-size: .95rem; font-weight: 650; line-height: 1.55; overflow-wrap: anywhere; }
-#apple_music .pick-title { text-decoration: underline; }
+.pick-track .pick-title { text-decoration: underline; }
 .creator { display: block; margin-top: .2rem; color: var(--muted); font-size: .76rem; line-height: 1.5; overflow-wrap: anywhere; }
 .pick-thumb {
   display: block;
@@ -127,7 +124,3 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 .footer a { text-decoration: none; }
 .footer a:hover { text-decoration: underline; }
-
-@media (min-width: 760px) {
-  .shelves:has(> .shelf + .shelf) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem; }
-}

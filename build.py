@@ -7,19 +7,11 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-PLATFORMS = {
-    "youtube": (
-        "動画",
-        "YouTube",
-        r"https://(?:www\.)?youtube\.com/(?:watch\?v=|shorts/)(?P<video_id>[A-Za-z0-9_-]{11})",
-    ),
-    "apple_music": (
-        "曲",
-        "Apple Music",
-        r"https://music\.apple\.com/[a-z]{2}/(?:song|album)/(?:[^/?#]+/)?\d+(?:\?i=\d+)?",
-    ),
+PUBLIC_URLS = {
+    "youtube": r"https://(?:www\.)?youtube\.com/(?:watch\?v=|shorts/)(?P<video_id>[A-Za-z0-9_-]{11})",
+    "spotify": r"https://open\.spotify\.com/track/[A-Za-z0-9]{22}",
 }
-YOUTUBE_CATEGORIES = {
+CATEGORIES = {
     "gaming": "ゲーム実況",
     "other": "その他",
     "music": "音楽",
@@ -35,7 +27,7 @@ def render_pick(platform, pick):
     note = pick.get("note", "")
     if not all(isinstance(value, str) and value.strip() for value in (title, creator, url)):
         raise ValueError("タイトル、投稿者・アーティスト、リンクは必須です")
-    match = re.fullmatch(PLATFORMS[platform][2], url)
+    match = re.fullmatch(PUBLIC_URLS[platform], url)
     if not match or any(char.isspace() for char in url):
         raise ValueError(f"作品の公開URLを確認してください: {url}")
     thumbnail = ""
@@ -46,42 +38,20 @@ def render_pick(platform, pick):
             'width="320" height="180" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">'
         )
     rendered_note = f'<p class="note">{escape(note)}</p>' if note.strip() else ""
+    pick_class = "pick pick-track" if platform == "spotify" else "pick"
     return (
-        f'<li class="pick"><a href="{escape(url)}">'
+        f'<li class="{pick_class}"><a href="{escape(url)}">'
         f'{thumbnail}<span class="pick-info"><span class="pick-title">{escape(title)}</span>'
         f'<span class="creator">{escape(creator)}</span></span></a>'
         f'{rendered_note}</li>'
     )
 
 
-def render_list(platform, picks):
-    items = "\n".join(render_pick(platform, item) for item in picks)
-    return f'<ul class="pick-list">\n{items}\n</ul>'
-
-
-def render_shelf(key, picks):
-    label, service, _ = PLATFORMS[key]
-    if not picks:
-        empty_messages = {
-            "youtube": "おすすめの動画は準備中です。",
-            "apple_music": "おすすめの曲は準備中です。",
-        }
-        contents = f'<p class="empty">{empty_messages[key]}</p>'
-    elif key == "youtube":
-        groups = []
-        for category, heading in YOUTUBE_CATEGORIES.items():
-            entries = [item for item in picks if item.get("category", "other") == category]
-            if entries:
-                groups.append(
-                    f'<div class="category category-{category}"><h4>{heading}</h4>'
-                    f'{render_list(key, entries)}</div>'
-                )
-        contents = '<div class="video-categories">' + "\n".join(groups) + '</div>'
-    else:
-        contents = render_list(key, picks)
+def render_category(category, picks):
+    items = "\n".join(render_pick(platform, item) for platform, item in picks)
     return (
-        f'<section class="shelf" id="{key}"><h3>{label}<span>{service}</span></h3>'
-        f"{contents}</section>"
+        f'<section class="category" id="{category}"><h3>{CATEGORIES[category]}</h3>'
+        f'<ul class="pick-list">\n{items}\n</ul></section>'
     )
 
 
@@ -96,7 +66,7 @@ def validate_items(key, entries):
         if entry["url"] in urls:
             raise ValueError(f"掲載リンクが重複しています: {entry['url']}")
         urls.add(entry["url"])
-        if key == "youtube" and entry.get("category", "other") not in YOUTUBE_CATEGORIES:
+        if key == "youtube" and entry.get("category", "other") not in CATEGORIES:
             raise ValueError("YouTubeの掲載カテゴリを確認してください")
         if not all(isinstance(entry.get(flag, False), bool) for flag in COLLECTIONS):
             raise ValueError("recent と favorite には真偽値を指定してください")
@@ -117,30 +87,34 @@ def render_navigation(active, prefix):
 
 def render_collection(key, data):
     _, default, _ = COLLECTIONS[key]
-    shelves = [
-        (platform, [entry for entry in data[platform] if entry.get(key, default)])
-        for platform in PLATFORMS
-    ]
-    if key == "favorite":
-        shelves = [(platform, entries) for platform, entries in shelves if entries]
-        if not shelves:
+    categories = {category: [] for category in CATEGORIES}
+    for entry in data["youtube"]:
+        if entry.get(key, default):
+            categories[entry.get("category", "other")].append(("youtube", entry))
+    for entry in data["spotify"]:
+        if entry.get(key, default):
+            categories["music"].append(("spotify", entry))
+    sections = [render_category(category, picks) for category, picks in categories.items() if picks]
+    if not sections:
+        if key == "favorite":
             return (
                 '<div class="empty favorite-empty"><p>お気に入りはこれから追加します。</p>'
                 '<a href="../#picks">最近見たものへ</a></div>'
             )
-    return "\n".join(render_shelf(platform, entries) for platform, entries in shelves)
+        return '<p class="empty">おすすめの動画と曲は準備中です。</p>'
+    return "\n".join(sections)
 
 
 def main():
     data = json.loads((ROOT / "content" / "picks.json").read_text(encoding="utf-8"))
-    if set(data) != {"updated", *PLATFORMS}:
+    if set(data) != {"updated", *PUBLIC_URLS}:
         raise ValueError("公開用データのフィールドを確認してください")
     updated = date.fromisoformat(data["updated"])
     updated_text = (
         f'<p class="updated">更新 <time datetime="{updated.isoformat()}">'
         f"{updated.year}年{updated.month}月{updated.day}日</time></p>"
     )
-    for platform in PLATFORMS:
+    for platform in PUBLIC_URLS:
         validate_items(platform, data[platform])
     source = ROOT / "site"
     output = ROOT / "dist"
@@ -155,7 +129,7 @@ def main():
             .replace("{{COLLECTION}}", label)
             .replace("{{NAVIGATION}}", render_navigation(key, prefix))
             .replace("{{UPDATED}}", updated_text)
-            .replace("{{SHELVES}}", render_collection(key, data))
+            .replace("{{CATEGORIES}}", render_collection(key, data))
         )
         destination = output / folder
         destination.mkdir(parents=True, exist_ok=True)

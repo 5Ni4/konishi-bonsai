@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "youtube": [
     {
       "title": "「永遠のファミレス」でうだうだするゲーム｜ファミレスを享受せよ #1",
@@ -50,11 +50,11 @@
       "category": "music"
     }
   ],
-  "apple_music": [
+  "spotify": [
     {
       "title": "間人間",
       "creator": "ずっと真夜中でいいのに。",
-      "url": "https://music.apple.com/jp/album/1881609986?i=1881610626"
+      "url": "https://open.spotify.com/track/0yNQwwEmuMnLz5WekZzo1j"
     }
   ]
 }
