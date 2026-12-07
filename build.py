@@ -5,6 +5,7 @@ from datetime import date
 from hashlib import sha256
 from html import escape
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC_URLS = {
@@ -15,6 +16,10 @@ CATEGORIES = {
     "gaming": "ゲーム実況",
     "other": "その他",
     "music": "音楽",
+}
+FAVORITE_CATEGORIES = {
+    "characters": "キャラクター",
+    "creators": "作家さん",
 }
 COLLECTIONS = {
     "recent": ("最近見たもの", True, ""),
@@ -47,10 +52,21 @@ def render_pick(platform, pick):
     )
 
 
-def render_category(category, picks):
-    items = "\n".join(render_pick(platform, item) for platform, item in picks)
+def render_favorite(entry):
+    name = f'<span class="pick-title">{escape(entry["name"])}</span>'
+    info = f'<span class="pick-info">{name}</span>'
+    url = entry.get("url", "")
+    if url:
+        info = f'<a class="favorite-link" href="{escape(url)}">{info}</a>'
+    note = entry.get("note", "")
+    rendered_note = f'<p class="note">{escape(note)}</p>' if note.strip() else ""
+    return f'<li class="pick">{info}{rendered_note}</li>'
+
+
+def render_category(category, heading, picks):
+    items = "\n".join(picks)
     return (
-        f'<section class="category" id="{category}"><h3>{CATEGORIES[category]}</h3>'
+        f'<section class="category" id="{category}"><h3>{heading}</h3>'
         f'<ul class="pick-list">\n{items}\n</ul></section>'
     )
 
@@ -74,6 +90,23 @@ def validate_items(key, entries):
             raise ValueError("作品は「最近見たもの」か「最近のお気に入り」のどちらかに掲載してください")
 
 
+def validate_favorites(entries):
+    if not isinstance(entries, list):
+        raise ValueError("キャラクター・作家さんの掲載データは配列で指定してください")
+    for entry in entries:
+        if not isinstance(entry, dict) or set(entry) - {"name", "url", "note"}:
+            raise ValueError("キャラクター・作家さんの掲載項目を確認してください")
+        name, url, note = (entry.get(field, "") for field in ("name", "url", "note"))
+        if not all(isinstance(value, str) for value in (name, url, note)) or not name.strip():
+            raise ValueError("キャラクター・作家さんには名前を指定してください")
+        if url:
+            if "\\" in url or not url.isprintable() or any(char.isspace() for char in url):
+                raise ValueError("キャラクター・作家さんの公開URLを確認してください")
+            link = urlsplit(url)
+            if link.scheme != "https" or not link.hostname or link.username is not None:
+                raise ValueError("キャラクター・作家さんの公開URLを確認してください")
+
+
 def render_navigation(active, prefix):
     links = []
     for key, (label, _, folder) in COLLECTIONS.items():
@@ -94,7 +127,16 @@ def render_collection(key, data):
     for entry in data["spotify"]:
         if entry.get(key, default):
             categories["music"].append(("spotify", entry))
-    sections = [render_category(category, picks) for category, picks in categories.items() if picks]
+    sections = [
+        render_category(category, CATEGORIES[category], (render_pick(platform, item) for platform, item in picks))
+        for category, picks in categories.items()
+        if picks
+    ]
+    if key == "favorite":
+        for category, heading in FAVORITE_CATEGORIES.items():
+            entries = data.get(category, [])
+            if entries:
+                sections.append(render_category(category, heading, map(render_favorite, entries)))
     if not sections:
         if key == "favorite":
             return (
@@ -107,7 +149,8 @@ def render_collection(key, data):
 
 def main():
     data = json.loads((ROOT / "content" / "picks.json").read_text(encoding="utf-8"))
-    if set(data) != {"updated", *PUBLIC_URLS}:
+    required_fields = {"updated", *PUBLIC_URLS}
+    if not required_fields <= data.keys() or data.keys() - required_fields - FAVORITE_CATEGORIES.keys():
         raise ValueError("公開用データのフィールドを確認してください")
     updated = date.fromisoformat(data["updated"])
     updated_text = (
@@ -116,6 +159,8 @@ def main():
     )
     for platform in PUBLIC_URLS:
         validate_items(platform, data[platform])
+    for category in FAVORITE_CATEGORIES:
+        validate_favorites(data.get(category, []))
     source = ROOT / "site"
     output = ROOT / "dist"
     template = (source / "index.html").read_text(encoding="utf-8")
