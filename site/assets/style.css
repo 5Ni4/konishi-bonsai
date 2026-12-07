@@ -3,8 +3,8 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("mochiy-pop-one-524.woff2") format("woff2");
-  unicode-range: U+0032, U+0034-0035, U+306E, U+6210, U+69CB, U+7269;
+  src: url("mochiy-pop-one-ongaku-douga.woff2") format("woff2");
+  unicode-range: U+0020, U+002F, U+0041, U+0044, U+0047, U+004B, U+004E-004F, U+0055;
 }
 
 :root {
@@ -47,7 +47,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .mast h1 {
   margin: 0;
   font-family: "Mochiy Pop One", var(--sans);
-  font-size: clamp(2.4rem, 5.7vw, 4.35rem);
+  font-size: clamp(1.65rem, 7vw, 4.35rem);
   font-weight: 400;
   line-height: 1.35;
 }
