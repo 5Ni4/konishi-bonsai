@@ -57,6 +57,10 @@
       "url": "https://open.spotify.com/track/0yNQwwEmuMnLz5WekZzo1j"
     }
   ],
-  "characters": [],
+  "characters": [
+    {
+      "name": "ウルフくん"
+    }
+  ],
   "creators": []
 }
