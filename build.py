@@ -16,8 +16,9 @@ SERVICE_NAMES = {"youtube": "YouTube", "spotify": "Spotify"}
 VIDEO_CATEGORIES = {"gaming", "other", "music"}
 PROFILE_CATEGORIES = ("characters", "creators")
 SPOTIFY_THUMBNAIL = r"https://(?:i\.scdn\.co|image-cdn-ak\.spotifycdn\.com)/image/[a-f0-9]{40}"
+SITE_TITLE = "ONGAKU / DOUGA"
 COLLECTIONS = {
-    "recent": ("最近見たもの", True, ""),
+    "recent": (SITE_TITLE, True, ""),
     "favorite": ("最近のお気に入り", False, "favorites"),
 }
 
@@ -84,7 +85,7 @@ def validate_items(key, entries):
         if not all(isinstance(entry.get(flag, False), bool) for flag in COLLECTIONS):
             raise ValueError("recent と favorite には真偽値を指定してください")
         if not entry.get("recent", True) and not entry.get("favorite", False):
-            raise ValueError("作品は「最近見たもの」か「最近のお気に入り」のどちらかに掲載してください")
+            raise ValueError(f"作品は「{SITE_TITLE}」か「最近のお気に入り」のどちらかに掲載してください")
 
 
 def validate_favorites(entries):
@@ -107,11 +108,16 @@ def validate_favorites(entries):
 def render_navigation(active, prefix):
     links = []
     for key, (label, _, folder) in COLLECTIONS.items():
+        current = ""
         if key == active:
-            links.append(f'<a href="#picks" aria-current="page">{label}</a>')
-            continue
-        href = f'{prefix}{folder}/#picks' if folder else "../#picks"
-        links.append(f'<a href="{href}">{label}</a>')
+            href = "#top"
+            current = ' aria-current="page"'
+        else:
+            href = f"{prefix}{folder}/" if folder else "../"
+        if key == "recent":
+            links.append(f'<h1 id="title" lang="ja-Latn"><a href="{href}"{current}>{label}</a></h1>')
+        else:
+            links.append(f'<a class="favorites-link" href="{href}"{current}>{label}</a>')
     return "\n".join(links)
 
 
@@ -139,7 +145,7 @@ def render_collection(key, data):
         if key == "favorite":
             return (
                 '<div class="empty favorite-empty"><p>お気に入りはこれから追加します。</p>'
-                '<a href="../#picks">最近見たものへ</a></div>'
+                f'<a href="../" lang="ja-Latn">{SITE_TITLE}</a></div>'
             )
         return '<p class="empty">おすすめの動画と曲は準備中です。</p>'
     return '<ul class="pick-list" role="list">\n' + "\n".join(tiles) + '\n</ul>'
@@ -166,10 +172,13 @@ def main():
     shutil.copytree(source / "assets", output / "assets", dirs_exist_ok=True)
     for key, (label, _, folder) in COLLECTIONS.items():
         prefix = "../" if folder else ""
+        page_title = f"{label}｜{SITE_TITLE}" if folder else SITE_TITLE
         page = (
             template.replace("{{ASSET_PREFIX}}", prefix)
             .replace("{{STYLE_REVISION}}", style_revision)
             .replace("{{COLLECTION}}", label)
+            .replace("{{PAGE_TITLE}}", page_title)
+            .replace("{{SITE_TITLE}}", SITE_TITLE)
             .replace("{{NAVIGATION}}", render_navigation(key, prefix))
             .replace("{{UPDATED}}", updated_text)
             .replace("{{TILES}}", render_collection(key, data))
