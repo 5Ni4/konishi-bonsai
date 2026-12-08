@@ -187,7 +187,7 @@ def render_collection(page, data):
         if not entries:
             return '<p class="empty">準備中です。</p>'
         tiles = [
-            render_tile(entry["title"], creator=entry.get("creator", ""), note=entry.get("note", ""),
+            render_tile(entry["title"], url=entry["url"], creator=entry.get("creator", ""), note=entry.get("note", ""),
                         art=render_film_art(entry["title"]) if page == "films" else "")
             for entry in entries
         ]
@@ -248,10 +248,11 @@ def main():
             if not isinstance(entries, list):
                 raise ValueError("棚の作品は配列で指定してください")
             for entry in entries:
-                if (not isinstance(entry, dict) or entry.keys() - {"title", "creator", "note"}
+                if (not isinstance(entry, dict) or entry.keys() - {"title", "creator", "note", "url"}
                         or not isinstance(entry.get("title"), str) or not entry["title"].strip()
-                        or not all(isinstance(value, str) for value in entry.values())):
-                    raise ValueError("棚の作品名と説明を確認してください")
+                        or not all(isinstance(value, str) for value in entry.values())
+                        or not re.fullmatch(r"https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?:[/?#][^\s]*)?", entry.get("url", ""))):
+                    raise ValueError("棚の作品名・説明・リンクを確認してください")
         data["shelves"] = shelves
     source = ROOT / "site"
     output = ROOT / "dist"

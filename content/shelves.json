@@ -1,73 +1,92 @@
 {
   "anime": [
     {
-      "title": "コードギアス"
+      "title": "コードギアス",
+      "url": "https://www.sunrise-inc.co.jp/work/detail.php?cid=256"
     },
     {
-      "title": "ポケットモンスター（無印）"
+      "title": "ポケットモンスター（無印）",
+      "url": "https://www.tv-tokyo.co.jp/anime/pokemon/pokemon/episodes/epipoke/"
     },
     {
-      "title": "カードキャプターさくら"
+      "title": "カードキャプターさくら",
+      "url": "https://ccsakura-official.com/anime/index.html"
     },
     {
-      "title": "リトルウィッチアカデミア"
+      "title": "リトルウィッチアカデミア",
+      "url": "https://littlewitchacademia.jp/tv1st/"
     },
     {
-      "title": "宝石の国"
+      "title": "宝石の国",
+      "url": "https://www.mbs.jp/land-of-the-lustrous/"
     },
     {
-      "title": "魔法使いの嫁"
+      "title": "魔法使いの嫁",
+      "url": "https://www.witstudio.co.jp/works/mahoyome"
     }
   ],
   "manga": [
     {
-      "title": "宝石の国"
+      "title": "宝石の国",
+      "url": "https://afternoon.kodansha.co.jp/c/housekinokuni/"
     },
     {
-      "title": "気になってる人が男じゃなかった"
+      "title": "気になってる人が男じゃなかった",
+      "url": "https://www.kadokawa.co.jp/series/411030/"
     },
     {
-      "title": "カードキャプターさくら"
+      "title": "カードキャプターさくら",
+      "url": "https://nakayosi.kodansha.co.jp/c/CCsakura.html"
     }
   ],
   "books": [
     {
       "title": "ペンギン・ハイウェイ",
-      "creator": "森見登美彦"
+      "creator": "森見登美彦",
+      "url": "https://www.kadokawa.co.jp/product/201203000135/"
     },
     {
       "title": "有頂天家族",
-      "creator": "森見登美彦"
+      "creator": "森見登美彦",
+      "url": "https://www.gentosha.co.jp/book/detail/9784344415263/"
     },
     {
       "title": "ラン",
-      "creator": "森絵都"
+      "creator": "森絵都",
+      "url": "https://www.kadokawa.co.jp/product/322004000218/"
     },
     {
       "title": "モモ",
-      "creator": "ミヒャエル・エンデ"
+      "creator": "ミヒャエル・エンデ",
+      "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007815781"
     }
   ],
   "drama": [
     {
-      "title": "MIU404"
+      "title": "MIU404",
+      "url": "https://www.tbs.co.jp/MIU404_TBS/"
     },
     {
-      "title": "アンナチュラル"
+      "title": "アンナチュラル",
+      "url": "https://www.tbs.co.jp/unnatural2018/"
     },
     {
-      "title": "VIVANT"
+      "title": "VIVANT",
+      "url": "https://bs.tbs.co.jp/drama/VIVANT/"
     }
   ],
   "films": [
     {
-      "title": "夜は短し歩けよ乙女"
+      "title": "夜は短し歩けよ乙女",
+      "url": "https://kurokaminootome.com/"
     },
     {
-      "title": "超かぐや姫！"
+      "title": "超かぐや姫！",
+      "url": "https://www.cho-kaguyahime.com/"
     },
     {
-      "title": "ペンギン・ハイウェイ"
+      "title": "ペンギン・ハイウェイ",
+      "url": "https://penguin-highway.com/"
     }
   ]
 }
