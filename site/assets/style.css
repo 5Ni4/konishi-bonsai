@@ -77,12 +77,13 @@ main { flex: 1; padding-block: clamp(1.5rem, 4.25vw, 3.75rem); }
   text-decoration: none;
 }
 .tabs a:hover { border-color: var(--line); color: var(--text); }
-.tabs [aria-current="page"] { border-color: #4d6532; background: #232d18; color: var(--green); }
+.tabs [aria-current] { border-color: #4d6532; background: #232d18; color: var(--green); }
+.shelf-tabs { margin: 0 0 1rem; }
 
 .hero {
   position: relative;
   display: grid;
-  min-height: 29rem;
+  min-height: clamp(17rem, 33vw, 23rem);
   grid-template-columns: 1.1fr 1fr;
   align-items: center;
   overflow: hidden;
@@ -127,14 +128,14 @@ main { flex: 1; padding-block: clamp(1.5rem, 4.25vw, 3.75rem); }
 .hero-art picture { display: contents; }
 .hero-art img {
   display: block;
-  width: min(100%, 27rem);
+  width: min(100%, 21rem);
   height: auto;
   image-rendering: pixelated;
 }
 
 .home-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: .7rem;
   margin-top: .7rem;
   scroll-margin-top: .75rem;
@@ -165,6 +166,7 @@ main { flex: 1; padding-block: clamp(1.5rem, 4.25vw, 3.75rem); }
   margin-bottom: clamp(1rem, 3vw, 2rem);
 }
 .picks h1 { font-size: clamp(2.1rem, 7vw, 4.5rem); }
+.section-summary { margin: 0 0 1rem; color: var(--text); }
 .updated { margin: 0; color: var(--muted); font: .85rem/1.5 var(--pixel); }
 
 .jukebox {
@@ -435,12 +437,17 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   .brand img { width: 20px; height: 20px; }
   .tabs { flex: 0 0 auto; max-width: 100%; gap: .14rem; }
   .tabs a { padding-inline: .35rem; font-size: .79rem; }
+  .shelf-tabs { flex-wrap: nowrap; overflow-x: auto; padding: .2rem .2rem .38rem; }
+  .shelf-tabs a { flex: none; }
   .hero { min-height: 0; grid-template-columns: 1fr; }
   .hero-copy { padding: 1.65rem 1.25rem 0; }
   .hero p { margin: .9rem 0 1rem; }
   .hero-art { margin-top: -1rem; }
   .hero-art img { width: min(100%, 16rem); }
   .home-link { min-height: 6.15rem; padding: .7rem .65rem; }
+  .home-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-home .home-links { grid-template-columns: 1fr; }
+  .page-home .home-link { min-height: 4.9rem; }
   .home-link-caption { font-size: .74rem; }
   .page-videos .pick-list { grid-template-columns: 1fr; }
 }

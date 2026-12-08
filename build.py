@@ -19,6 +19,9 @@ SPOTIFY_THUMBNAIL = r"https://(?:i\.scdn\.co|image-cdn-ak\.spotifycdn\.com)/imag
 SITE_TITLE = "524の盆栽"
 PAGES = {
     "home": ("ホーム", ""),
+    "bonsai": ("盆栽", "bonsai"),
+    "timeline": ("年表", "timeline"),
+    "roots": ("根っこ", "roots"),
     "music": ("ONGAKU", "music"),
     "videos": ("DOUGA", "videos"),
     "favorite": ("お気に入り", "favorites"),
@@ -32,6 +35,23 @@ PAGES = {
 }
 SHELF_PAGES = {"books", "anime", "manga", "drama", "films", "games", "other"}
 ROMANIZED_PAGES = SHELF_PAGES | {"music", "videos"}
+SECTIONS = {
+    "bonsai": "最近見たもの、聴いたものと、いま好きなもの。",
+    "timeline": "これまでの出来事を、年ごとに。",
+    "roots": "これを見て、影響を受けたよ。",
+}
+SHELF_CAPTIONS = {
+    "music": "音楽とMV",
+    "videos": "ゲーム実況などの動画",
+    "anime": "アニメ",
+    "manga": "漫画",
+    "books": "本",
+    "drama": "ドラマ",
+    "films": "映画",
+    "games": "ゲーム",
+    "other": "その他",
+    "favorite": "好きなキャラクターや作家",
+}
 
 # Original, decorative pixel art; no reference imagery or external assets.
 FILM_SCENES = {
@@ -170,16 +190,31 @@ def validate_favorites(entries):
                 raise ValueError("キャラクター・作家さんの公開URLを確認してください")
 
 
-def render_navigation(active, prefix):
+def render_navigation(pages, active, prefix, *, parent=None):
     links = []
-    for key, (label, folder) in PAGES.items():
-        if key == "favorite":
-            continue
+    for key in pages:
+        label, folder = PAGES[key]
         current = ' aria-current="page"' if key == active else ""
+        if key == parent:
+            current = ' aria-current="location"'
         href = f"{prefix}{folder}/" if folder else prefix or "./"
         language = ' lang="ja-Latn"' if key in ROMANIZED_PAGES else ""
         links.append(f'<a href="{href}"{current}{language}>{label}</a>')
     return "\n".join(links)
+
+
+def render_shelf_links(prefix):
+    cards = []
+    for key, caption in SHELF_CAPTIONS.items():
+        label, folder = PAGES[key]
+        language = ' lang="ja-Latn"' if key in ROMANIZED_PAGES else ""
+        cards.append(
+            f'<a class="home-link" href="{prefix}{folder}/">'
+            f'<span class="home-link-title"{language}>{label}</span>'
+            f'<span class="home-link-caption">{caption}</span>'
+            '<span class="home-link-arrow" aria-hidden="true">→</span></a>'
+        )
+    return '<div class="home-links">\n' + "\n".join(cards) + "\n</div>"
 
 
 def render_collection(page, data):
@@ -259,6 +294,7 @@ def main():
     output = ROOT / "dist"
     template = (source / "index.html").read_text(encoding="utf-8")
     home = (source / "home.html").read_text(encoding="utf-8")
+    section = (source / "section.html").read_text(encoding="utf-8")
     collection = (source / "collection.html").read_text(encoding="utf-8")
     player = (source / "jukebox.html").read_text(encoding="utf-8")
     dialogue = (source / "track-dialogue.html").read_text(encoding="utf-8")
@@ -268,14 +304,23 @@ def main():
     for key, (label, folder) in PAGES.items():
         prefix = "../" if folder else ""
         heading = "最近のお気に入り" if key == "favorite" else label
-        body = home if key == "home" else (
-            collection.replace("{{HEADING}}", heading)
-            .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ROMANIZED_PAGES else "")
-            .replace("{{UPDATED}}", updated_text if key not in SHELF_PAGES | {"favorite"} else "")
-            .replace("{{PLAYER}}", player if key == "music" else "")
-            .replace("{{DIALOGUE}}", dialogue if key == "music" else "")
-            .replace("{{TILES}}", render_collection(key, data))
-        )
+        if key == "home":
+            body = home
+        elif key in SECTIONS:
+            contents = render_shelf_links(prefix) if key == "bonsai" else '<p class="empty">掲載準備中です。</p>'
+            body = section.replace("{{HEADING}}", heading).replace(
+                "{{SUMMARY}}", SECTIONS[key]
+            ).replace("{{CONTENTS}}", contents)
+        else:
+            body = (
+                collection.replace("{{SHELF_NAV}}", render_navigation(SHELF_CAPTIONS, key, prefix))
+                .replace("{{HEADING}}", heading)
+                .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ROMANIZED_PAGES else "")
+                .replace("{{UPDATED}}", updated_text if key not in SHELF_PAGES | {"favorite"} else "")
+                .replace("{{PLAYER}}", player if key == "music" else "")
+                .replace("{{DIALOGUE}}", dialogue if key == "music" else "")
+                .replace("{{TILES}}", render_collection(key, data))
+            )
         page = (
             template.replace("{{BODY}}", body)
             .replace("{{ASSET_PREFIX}}", prefix)
@@ -284,7 +329,10 @@ def main():
             .replace("{{PAGE_TITLE}}", f"{heading}｜{SITE_TITLE}" if folder else SITE_TITLE)
             .replace("{{SITE_TITLE}}", SITE_TITLE)
             .replace("{{PAGE}}", key)
-            .replace("{{NAVIGATION}}", render_navigation(key, prefix))
+            .replace(
+                "{{NAVIGATION}}",
+                render_navigation(SECTIONS, key, prefix, parent="bonsai" if key in SHELF_CAPTIONS else None),
+            )
             .replace(
                 "{{SCRIPT}}",
                 '<script defer src="../assets/jukebox.js"></script>\n'
