@@ -19,6 +19,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 build.py
+        env:
+          BONSAI_LISTENBRAINZ_USER: ${{ vars.BONSAI_LISTENBRAINZ_USER }}
       - uses: actions/upload-pages-artifact@v4
         if: github.ref == 'refs/heads/main'
         with:

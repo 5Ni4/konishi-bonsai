@@ -170,6 +170,21 @@ main { flex: 1; padding-block: clamp(1.5rem, 4.25vw, 3.75rem); }
 .section-summary { margin: 0 0 1rem; color: var(--text); }
 .updated { margin: 0; color: var(--muted); font: .85rem/1.5 var(--pixel); }
 
+.now-playing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .2rem .75rem;
+  margin: 0 0 .8rem;
+  padding: .5rem .65rem;
+  border-inline-start: 2px solid var(--green);
+  background: var(--panel);
+  font-family: var(--pixel);
+  overflow-wrap: anywhere;
+}
+.now-playing-label { color: var(--green); font-size: .78rem; }
+.now-playing-artist { color: var(--muted); font-size: .85rem; }
+
 .timeline-period {
   padding: .25rem 0 0 clamp(.75rem, 2vw, 1.5rem);
   border-inline-start: 2px solid var(--line);
