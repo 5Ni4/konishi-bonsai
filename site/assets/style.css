@@ -211,6 +211,7 @@ main { flex: 1; padding-block: clamp(1.5rem, 4.25vw, 3.75rem); }
   overflow-wrap: anywhere;
 }
 .now-playing-label { color: #ffad9f; font-size: .78rem; white-space: nowrap; }
+.now-playing-song { display: contents; }
 .now-playing-title { color: var(--text); font-size: 1rem; }
 .now-playing-artist { color: #e2bdb4; font-size: .85rem; }
 
@@ -555,6 +556,20 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   .brand img { width: 20px; height: 20px; }
   .tabs { flex: 0 0 auto; max-width: 100%; gap: .14rem; }
   .tabs a { padding-inline: .35rem; font-size: .79rem; }
+  .now-playing-track {
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .25rem;
+  }
+  .now-playing-label { white-space: normal; }
+  .now-playing-song {
+    display: flex;
+    max-width: 100%;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .1rem .55rem;
+  }
   .shelf-tabs { flex-wrap: nowrap; overflow-x: auto; padding: .2rem .2rem .38rem; }
   .shelf-tabs a { flex: none; }
   .hero { min-height: 0; grid-template-columns: 1fr; }
