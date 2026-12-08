@@ -140,6 +140,7 @@ main { flex: 1; padding-block: clamp(1.5rem, 4.25vw, 3.75rem); }
   margin-top: .7rem;
   scroll-margin-top: .75rem;
 }
+.page-home .home-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .home-link {
   display: grid;
   min-height: 7.15rem;

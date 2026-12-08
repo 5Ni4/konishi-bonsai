@@ -197,6 +197,10 @@ def render_navigation(pages, active, prefix, *, parent=None):
         current = ' aria-current="page"' if key == active else ""
         if key == parent:
             current = ' aria-current="location"'
+        if key == "bonsai":
+            folder = PAGES["music"][1]
+            if key == active:
+                current = ' aria-current="location"'
         href = f"{prefix}{folder}/" if folder else prefix or "./"
         language = ' lang="ja-Latn"' if key in ROMANIZED_PAGES else ""
         links.append(f'<a href="{href}"{current}{language}>{label}</a>')
