@@ -284,37 +284,46 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   position: sticky;
   z-index: 3;
   bottom: max(.65rem, env(safe-area-inset-bottom));
-  display: grid;
-  grid-template-columns: clamp(3.3rem, 10vw, 4.9rem) minmax(0, 36rem);
-  align-items: end;
-  gap: .7rem;
   margin-top: .75rem;
   pointer-events: none;
 }
 .track-guide[data-color="lilac"] { --speech-accent: #dfcaf6; }
 .track-guide[data-color="peach"] { --speech-accent: #ffc592; }
-.track-guide-portrait { position: relative; }
+.track-guide-portrait {
+  position: relative;
+  align-self: start;
+  margin-block: .55rem;
+}
 .track-guide-portrait img {
   display: block;
   width: 100%;
   height: auto;
   image-rendering: pixelated;
 }
-.track-guide:has(.track-dialogue:not([hidden])) .track-guide-portrait::after {
+.track-guide-portrait::after {
   position: absolute;
-  inset: auto -.71rem 1.1rem auto;
-  width: .55rem;
-  height: .65rem;
-  background: var(--speech-accent);
-  clip-path: polygon(100% 0, 100% 100%, 70% 100%, 70% 72%, 38% 72%, 38% 46%, 0 46%, 0 21%, 70% 21%, 70% 0);
+  /* The mouth is centered at approximately (96, 134) in the 192 × 185 portrait. */
+  top: 72.25%;
+  left: 49.75%;
+  width: 9.6%;
+  height: 2.2%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  background: #401a12;
+  clip-path: polygon(0 0, 100% 0, 100% 60%, 85% 60%, 85% 100%, 15% 100%, 15% 60%, 0 60%);
   content: "";
 }
 .track-dialogue {
   position: relative;
+  display: grid;
+  grid-template-columns: clamp(3.3rem, 10vw, 4.9rem) minmax(0, 1fr);
+  align-items: center;
+  column-gap: .55rem;
   min-width: 0;
   max-width: 36rem;
   max-height: min(11rem, 40vh);
   overflow: auto;
+  padding-inline: .5rem .22rem;
   border: 1px solid var(--speech-accent);
   background: rgb(16 20 14 / 93%);
   box-shadow: 3px 3px 0 rgb(0 0 0 / 70%);
@@ -329,7 +338,6 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   justify-content: space-between;
   gap: .5rem;
   min-height: 2.75rem;
-  padding-inline: .8rem .2rem;
 }
 .track-speaker {
   padding: .12rem .32rem;
@@ -356,7 +364,7 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 }
 .track-dialogue-text {
   margin: 0;
-  padding: 0 .8rem .68rem;
+  padding: 0 .55rem .68rem 0;
   font: clamp(.94rem, 2.5vw, 1.12rem)/1.65 var(--pixel);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
@@ -366,6 +374,12 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   .track-dialogue[data-motion="slide"] { animation: track-dialogue-slide 165ms ease-out both; }
   .track-dialogue[data-motion="rise"] { animation: track-dialogue-rise 195ms ease-out both; }
   .track-dialogue-text span { animation: track-letter-in 50ms steps(1, end) both; }
+  .track-dialogue.is-speaking .track-guide-portrait::after { animation: track-pot-speech 230ms steps(1, end) infinite; }
+}
+@keyframes track-pot-speech {
+  0%, 83%, 100% { opacity: 0; transform: translate(-50%, -50%); }
+  24% { opacity: 1; transform: translate(-50%, -50%) scale(1.07, 3.4); }
+  60% { opacity: 1; transform: translate(-50%, -50%) scale(.94, 2.1); }
 }
 @keyframes track-dialogue-pop {
   from { opacity: 0; transform: scale(.94); }

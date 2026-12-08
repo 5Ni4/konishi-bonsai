@@ -30,6 +30,7 @@
 
   const finishTyping = () => {
     for (const letter of typedLetters) letter.style.animation = "none";
+    dialogue.classList.remove("is-speaking");
   };
 
   const speak = (track, index) => {
@@ -54,6 +55,7 @@
     if (reducedMotion.matches) {
       text.textContent = message;
       typedLetters = [];
+      dialogue.classList.remove("is-speaking");
       return;
     }
 
@@ -68,12 +70,14 @@
       typedLetters.push(letter);
       return letter;
     }));
+    dialogue.classList.add("is-speaking");
   };
 
   const dismiss = () => {
     window.clearTimeout(hoverTimer);
     if (dialogue.contains(document.activeElement)) currentTrack?.focus({ preventScroll: true });
     dialogue.hidden = true;
+    dialogue.classList.remove("is-speaking");
     announcement.textContent = "";
   };
 
@@ -91,6 +95,9 @@
   }
   close.addEventListener("click", dismiss);
   text.addEventListener("pointerdown", finishTyping);
+  text.addEventListener("animationend", event => {
+    if (event.target === typedLetters.at(-1)) dialogue.classList.remove("is-speaking");
+  });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && !dialogue.hidden) dismiss();
   });
