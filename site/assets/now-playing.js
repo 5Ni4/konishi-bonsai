@@ -12,7 +12,6 @@
   const user = encodeURIComponent(panel.dataset.listenbrainzUser);
   if (!user) return;
 
-  const trackInfo = panel.querySelector(".now-playing-track");
   const url = `https://api.listenbrainz.org/1/user/${user}/playing-now`;
   const title = panel.querySelector(".now-playing-title");
   const artist = panel.querySelector(".now-playing-artist");
@@ -21,7 +20,7 @@
   let request;
 
   const hide = () => {
-    trackInfo.hidden = true;
+    panel.hidden = true;
     title.textContent = "";
     artist.textContent = "";
   };
@@ -56,7 +55,7 @@
 
       title.textContent = track.track_name;
       artist.textContent = track.artist_name;
-      trackInfo.hidden = false;
+      panel.hidden = false;
     } catch {
       if (request === activeRequest) hide();
     } finally {
