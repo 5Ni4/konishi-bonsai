@@ -283,11 +283,31 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   position: sticky;
   z-index: 3;
   bottom: max(.65rem, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: clamp(3.3rem, 10vw, 4.9rem) minmax(0, 36rem);
+  align-items: end;
+  gap: .7rem;
   margin-top: .75rem;
   pointer-events: none;
 }
 .track-guide[data-color="lilac"] { --speech-accent: #dfcaf6; }
 .track-guide[data-color="peach"] { --speech-accent: #ffc592; }
+.track-guide-portrait { position: relative; }
+.track-guide-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.track-guide:has(.track-dialogue:not([hidden])) .track-guide-portrait::after {
+  position: absolute;
+  inset: auto -.71rem 1.1rem auto;
+  width: .55rem;
+  height: .65rem;
+  background: var(--speech-accent);
+  clip-path: polygon(100% 0, 100% 100%, 70% 100%, 70% 72%, 38% 72%, 38% 46%, 0 46%, 0 21%, 70% 21%, 70% 0);
+  content: "";
+}
 .track-dialogue {
   position: relative;
   min-width: 0;
