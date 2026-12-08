@@ -496,10 +496,29 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 .pick-tile-art .film-art { display: block; width: 100%; height: auto; }
 .pick-tile-art .pick-info { display: grid; flex: 1; width: 100%; min-height: 3.5rem; place-content: center; }
 
-.page-manga .pick-tile-image .pick-info {
+.pick-tile-captioned .pick-info {
   padding: clamp(.6rem, 1.5vw, 1.15rem);
   background: linear-gradient(transparent, rgb(12 14 11 / 90%));
   opacity: 1;
 }
-.page-manga .pick-title { font-size: clamp(.83rem, 1.65vw, 1.15rem); }
-.page-manga .pick-tile-image:hover .pick-title { text-decoration: underline; }
+.pick-tile-captioned .pick-title { font-size: clamp(.83rem, 1.65vw, 1.15rem); }
+.pick-tile-captioned:hover .pick-title { text-decoration: underline; }
+
+.timeline-shelf .pick-tile-image .pick-thumb {
+  position: static;
+  flex: 0 0 3rem;
+  width: 3rem;
+  height: 3rem;
+  margin: .3rem 0 .3rem .3rem;
+}
+.timeline-shelf .pick-tile-image .pick-info {
+  position: static;
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  max-height: none;
+  padding: .45rem .5rem;
+  background: none;
+  opacity: 1;
+}
+.timeline-shelf .pick-tile-image .pick-title { font-size: clamp(.72rem, 2.2vw, .88rem); }

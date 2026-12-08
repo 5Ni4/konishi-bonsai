@@ -73,24 +73,28 @@
   "characters": [
     {
       "name": "ウルフくん",
-      "url": "https://www.ingram.co.jp/properties/wolf_kun.php"
+      "url": "https://www.ingram.co.jp/properties/wolf_kun.php",
+      "thumbnail": "profiles-wolf.webp"
     }
   ],
   "creators": [
     {
       "name": "1041uuu",
       "url": "https://1041uuu.tumblr.com/tagged/animated%20gif",
-      "note": "日常の風景を描く、ドット絵のアニメーション。"
+      "note": "日常の風景を描く、ドット絵のアニメーション。",
+      "thumbnail": "profiles-everyday.webp"
     },
     {
       "name": "m7kenji",
       "url": "https://m7kenji-works.tumblr.com/tagged/m7kenji%20movie",
-      "note": "ドット絵が動く映像。MVやライブのオープニングも。"
+      "note": "ドット絵が動く映像。MVやライブのオープニングも。",
+      "thumbnail": "profiles-stage.webp"
     },
     {
       "name": "重田佑介",
       "url": "https://shigetayusuke.com/",
-      "note": "山水画をピクセルアニメーションで描き直した「画素山水」など。"
+      "note": "山水画をピクセルアニメーションで描き直した「画素山水」など。",
+      "thumbnail": "profiles-landscape.webp"
     }
   ]
 }

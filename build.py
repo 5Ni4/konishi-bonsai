@@ -117,6 +117,8 @@ def render_tile(title, *, url="", creator="", note="", thumbnail="", anchor="", 
         info = art + info
     if thumbnail:
         tile_class += " pick-tile-image"
+        if not service:
+            tile_class += " pick-tile-captioned"
         info = (
             f'<img class="pick-thumb" src="{escape(thumbnail)}" alt="" loading="lazy" '
             f'decoding="async" referrerpolicy="no-referrer">{info}'
@@ -130,7 +132,7 @@ def render_tile(title, *, url="", creator="", note="", thumbnail="", anchor="", 
     return f'<li class="pick"{tile_id}>{tile}{rendered_note}</li>'
 
 
-def render_pick(platform, pick, anchor, *, show_thumbnail=True):
+def render_pick(platform, pick, anchor):
     title, creator, url = (pick[field] for field in ("title", "creator", "url"))
     note = pick.get("note", "")
     if not all(isinstance(value, str) and value.strip() for value in (title, creator, url)):
@@ -138,8 +140,8 @@ def render_pick(platform, pick, anchor, *, show_thumbnail=True):
     match = re.fullmatch(PUBLIC_URLS[platform], url)
     if not match or any(char.isspace() for char in url):
         raise ValueError(f"作品の公開URLを確認してください: {url}")
-    thumbnail = pick.get("thumbnail", "") if show_thumbnail else ""
-    if platform == "youtube" and show_thumbnail:
+    thumbnail = pick.get("thumbnail", "")
+    if platform == "youtube":
         video_id = match.group("video_id")
         thumbnail = f"https://i.ytimg.com/vi/{video_id}/mqdefault.jpg"
     return render_tile(
@@ -177,7 +179,7 @@ def validate_favorites(entries):
     if not isinstance(entries, list):
         raise ValueError("キャラクター・作家さんの掲載データは配列で指定してください")
     for entry in entries:
-        if not isinstance(entry, dict) or set(entry) - {"name", "url", "note"}:
+        if not isinstance(entry, dict) or set(entry) - {"name", "url", "note", "thumbnail"}:
             raise ValueError("キャラクター・作家さんの掲載項目を確認してください")
         name, url, note = (entry.get(field, "") for field in ("name", "url", "note"))
         if not all(isinstance(value, str) for value in (name, url, note)) or not name.strip():
@@ -221,7 +223,18 @@ def render_shelf_links(prefix):
     return '<div class="home-links">\n' + "\n".join(cards) + "\n</div>"
 
 
-def render_collection(page, data, *, show_thumbnails=True):
+def local_thumbnail(entry):
+    if "thumbnail" not in entry:
+        return ""
+    thumbnail = entry["thumbnail"]
+    if not isinstance(thumbnail, str) or not re.fullmatch(r"[a-z0-9-]+\.webp", thumbnail):
+        raise ValueError("棚の画像ファイル名を確認してください")
+    if not (ROOT / "site" / "assets" / thumbnail).is_file():
+        raise ValueError(f"棚の画像ファイルがありません: {thumbnail}")
+    return f"../assets/{thumbnail}"
+
+
+def render_collection(page, data):
     if page in SHELF_PAGES:
         entries = data.get("shelves", {}).get(page, [])
         if not entries:
@@ -229,7 +242,7 @@ def render_collection(page, data, *, show_thumbnails=True):
         tiles = [
             render_tile(
                 entry["title"], url=entry["url"], creator=entry.get("creator", ""), note=entry.get("note", ""),
-                thumbnail=f'../assets/{entry["thumbnail"]}' if show_thumbnails and "thumbnail" in entry else "",
+                thumbnail=local_thumbnail(entry),
                 art=render_film_art(entry["title"]) if page == "films" else "",
             )
             for entry in entries
@@ -248,7 +261,7 @@ def render_collection(page, data, *, show_thumbnails=True):
                 continue
             anchor = category if category in remaining_anchors else ""
             remaining_anchors.discard(category)
-            tiles.append(render_pick(platform, entry, anchor, show_thumbnail=show_thumbnails))
+            tiles.append(render_pick(platform, entry, anchor))
     if page == "favorite":
         for category in PROFILE_CATEGORIES:
             for index, entry in enumerate(data.get(category, [])):
@@ -256,6 +269,7 @@ def render_collection(page, data, *, show_thumbnails=True):
                     entry["name"],
                     url=entry.get("url", ""),
                     note=entry.get("note", ""),
+                    thumbnail=local_thumbnail(entry),
                     anchor=category if index == 0 else "",
                 ))
     if not tiles:
@@ -275,7 +289,7 @@ def render_timeline(data):
         groups.append(
             f'<section class="timeline-shelf" aria-labelledby="timeline-{folder}">'
             f'<h3 id="timeline-{folder}" lang="ja-Latn">{label}</h3>'
-            f'{render_collection(key, data, show_thumbnails=False)}'
+            f'{render_collection(key, data)}'
             '</section>'
         )
     return (
@@ -324,10 +338,6 @@ def main():
                         or not all(isinstance(value, str) for value in entry.values())
                         or not re.fullmatch(r"https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?:[/?#][^\s]*)?", entry.get("url", ""))):
                     raise ValueError("棚の作品名・説明・リンクを確認してください")
-                if "thumbnail" in entry:
-                    thumbnail = entry["thumbnail"]
-                    if not re.fullmatch(r"[a-z0-9-]+\.webp", thumbnail) or not (ROOT / "site" / "assets" / thumbnail).is_file():
-                        raise ValueError("棚の画像ファイルを確認してください")
         data["shelves"] = shelves
     source = ROOT / "site"
     output = ROOT / "dist"

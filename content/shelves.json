@@ -2,27 +2,33 @@
   "anime": [
     {
       "title": "コードギアス",
-      "url": "https://www.sunrise-inc.co.jp/work/detail.php?cid=256"
+      "url": "https://www.sunrise-inc.co.jp/work/detail.php?cid=256",
+      "thumbnail": "anime-geass.webp"
     },
     {
       "title": "ポケットモンスター（無印）",
-      "url": "https://www.tv-tokyo.co.jp/anime/pokemon/pokemon/episodes/epipoke/"
+      "url": "https://www.tv-tokyo.co.jp/anime/pokemon/pokemon/episodes/epipoke/",
+      "thumbnail": "anime-pokemon.webp"
     },
     {
       "title": "カードキャプターさくら",
-      "url": "https://ccsakura-official.com/anime/index.html"
+      "url": "https://ccsakura-official.com/anime/index.html",
+      "thumbnail": "manga-petals.webp"
     },
     {
       "title": "リトルウィッチアカデミア",
-      "url": "https://littlewitchacademia.jp/tv1st/"
+      "url": "https://littlewitchacademia.jp/tv1st/",
+      "thumbnail": "anime-witch-academia.webp"
     },
     {
       "title": "宝石の国",
-      "url": "https://www.mbs.jp/land-of-the-lustrous/"
+      "url": "https://www.mbs.jp/land-of-the-lustrous/",
+      "thumbnail": "manga-crystals.webp"
     },
     {
       "title": "魔法使いの嫁",
-      "url": "https://www.witstudio.co.jp/works/mahoyome"
+      "url": "https://www.witstudio.co.jp/works/mahoyome",
+      "thumbnail": "anime-magus.webp"
     }
   ],
   "manga": [
@@ -46,36 +52,43 @@
     {
       "title": "ペンギン・ハイウェイ",
       "creator": "森見登美彦",
-      "url": "https://www.kadokawa.co.jp/product/201203000135/"
+      "url": "https://www.kadokawa.co.jp/product/201203000135/",
+      "thumbnail": "books-penguin.webp"
     },
     {
       "title": "有頂天家族",
       "creator": "森見登美彦",
-      "url": "https://www.gentosha.co.jp/book/detail/9784344415263/"
+      "url": "https://www.gentosha.co.jp/book/detail/9784344415263/",
+      "thumbnail": "books-lantern.webp"
     },
     {
       "title": "ラン",
       "creator": "森絵都",
-      "url": "https://www.kadokawa.co.jp/product/322004000218/"
+      "url": "https://www.kadokawa.co.jp/product/322004000218/",
+      "thumbnail": "books-run.webp"
     },
     {
       "title": "モモ",
       "creator": "ミヒャエル・エンデ",
-      "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007815781"
+      "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000007815781",
+      "thumbnail": "books-momo.webp"
     }
   ],
   "drama": [
     {
       "title": "MIU404",
-      "url": "https://www.tbs.co.jp/MIU404_TBS/"
+      "url": "https://www.tbs.co.jp/MIU404_TBS/",
+      "thumbnail": "drama-miu.webp"
     },
     {
       "title": "アンナチュラル",
-      "url": "https://www.tbs.co.jp/unnatural2018/"
+      "url": "https://www.tbs.co.jp/unnatural2018/",
+      "thumbnail": "drama-unnatural.webp"
     },
     {
       "title": "VIVANT",
-      "url": "https://bs.tbs.co.jp/drama/VIVANT/"
+      "url": "https://bs.tbs.co.jp/drama/VIVANT/",
+      "thumbnail": "drama-vivant.webp"
     }
   ],
   "films": [
