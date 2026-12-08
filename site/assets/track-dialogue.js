@@ -1,0 +1,87 @@
+(() => {
+  const guide = document.querySelector(".track-guide");
+  const tracks = [...document.querySelectorAll("button.pick-tile")];
+  if (!guide || !tracks.length) return;
+
+  const dialogue = guide.querySelector(".track-dialogue");
+  const announcement = guide.querySelector(".track-announcement");
+  const text = guide.querySelector(".track-dialogue-text");
+  const close = guide.querySelector(".track-dialogue-close");
+  const colors = ["lime", "lilac", "peach"];
+  const motions = ["pop", "slide", "rise"];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const segmenter = globalThis.Intl?.Segmenter ? new Intl.Segmenter("ja", { granularity: "grapheme" }) : null;
+  let previousMotion;
+  let currentTrack;
+  let hoverTimer;
+  let typedLetters = [];
+
+  const finishTyping = () => {
+    for (const letter of typedLetters) letter.style.animation = "none";
+  };
+
+  const speak = (track, index) => {
+    if (currentTrack === track && !dialogue.hidden) return;
+
+    const title = track.querySelector(".pick-title").textContent;
+    const artist = track.querySelector(".creator").textContent;
+    const note = track.closest(".pick").querySelector(".note")?.textContent.trim();
+    const quotedTitle = title.startsWith("「") ? title : `「${title}」`;
+    const introduction = `あ、${artist}の${quotedTitle}だね。`;
+    const message = note ? `${introduction}\n${note}` : introduction;
+
+    currentTrack = track;
+    guide.dataset.color = colors[index % colors.length];
+    const choices = motions.filter(motion => motion !== previousMotion);
+    previousMotion = choices[Math.floor(Math.random() * choices.length)];
+    dialogue.dataset.motion = previousMotion;
+    dialogue.hidden = false;
+    dialogue.scrollTop = 0;
+    announcement.textContent = message;
+
+    if (reducedMotion.matches) {
+      text.textContent = message;
+      typedLetters = [];
+      return;
+    }
+
+    const symbols = segmenter ? Array.from(segmenter.segment(message), part => part.segment) : Array.from(message);
+    const interval = Math.min(27, 1250 / symbols.length);
+    typedLetters = [];
+    text.replaceChildren(...symbols.map((symbol, position) => {
+      if (symbol === "\n") return document.createElement("br");
+      const letter = document.createElement("span");
+      letter.style.animationDelay = `${55 + position * interval}ms`;
+      letter.textContent = symbol;
+      typedLetters.push(letter);
+      return letter;
+    }));
+  };
+
+  const dismiss = () => {
+    window.clearTimeout(hoverTimer);
+    if (dialogue.contains(document.activeElement)) currentTrack?.focus({ preventScroll: true });
+    dialogue.hidden = true;
+    announcement.textContent = "";
+  };
+
+  for (const [index, track] of tracks.entries()) {
+    track.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+      window.clearTimeout(hoverTimer);
+      hoverTimer = window.setTimeout(() => speak(track, index), 100);
+    });
+    track.addEventListener("pointerleave", () => window.clearTimeout(hoverTimer));
+    track.addEventListener("focus", () => {
+      if (track.matches(":focus-visible")) speak(track, index);
+    });
+    track.addEventListener("click", () => speak(track, index));
+  }
+  close.addEventListener("click", dismiss);
+  text.addEventListener("pointerdown", finishTyping);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !dialogue.hidden) dismiss();
+  });
+  document.body.classList.add("track-guide-ready");
+  guide.hidden = false;
+})();

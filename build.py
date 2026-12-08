@@ -171,7 +171,9 @@ def main():
     home = (source / "home.html").read_text(encoding="utf-8")
     collection = (source / "collection.html").read_text(encoding="utf-8")
     player = (source / "jukebox.html").read_text(encoding="utf-8")
+    dialogue = (source / "track-dialogue.html").read_text(encoding="utf-8")
     style_revision = sha256((source / "assets" / "style.css").read_bytes()).hexdigest()[:12]
+    dialogue_revision = sha256((source / "assets" / "track-dialogue.js").read_bytes()).hexdigest()[:12]
     shutil.copytree(source / "assets", output / "assets", dirs_exist_ok=True)
     for key, (label, folder) in PAGES.items():
         prefix = "../" if folder else ""
@@ -181,6 +183,7 @@ def main():
             .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ("music", "videos") else "")
             .replace("{{UPDATED}}", updated_text if key != "favorite" else "")
             .replace("{{PLAYER}}", player if key == "music" else "")
+            .replace("{{DIALOGUE}}", dialogue if key == "music" else "")
             .replace("{{TILES}}", render_collection(key, data))
         )
         page = (
@@ -192,7 +195,12 @@ def main():
             .replace("{{SITE_TITLE}}", SITE_TITLE)
             .replace("{{PAGE}}", key)
             .replace("{{NAVIGATION}}", render_navigation(key, prefix))
-            .replace("{{SCRIPT}}", '<script defer src="../assets/jukebox.js"></script>' if key == "music" else "")
+            .replace(
+                "{{SCRIPT}}",
+                '<script defer src="../assets/jukebox.js"></script>\n'
+                f'  <script defer src="../assets/track-dialogue.js?v={dialogue_revision}"></script>'
+                if key == "music" else "",
+            )
         )
         destination = output / folder
         destination.mkdir(parents=True, exist_ok=True)
