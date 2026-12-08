@@ -9,12 +9,24 @@
   const close = guide.querySelector(".track-dialogue-close");
   const colors = ["lime", "lilac", "peach"];
   const motions = ["pop", "slide", "rise"];
+  const openings = [
+    (artist, title) => `あ、${artist}の${title}だね。`,
+    (artist, title) => `お、気になる？　これは${artist}の${title}。`,
+    (artist, title) => `ん、これね。${artist}の${title}だよ。`,
+    (artist, title) => `これ、${artist}の${title}っていうんだ。`,
+  ];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const segmenter = globalThis.Intl?.Segmenter ? new Intl.Segmenter("ja", { granularity: "grapheme" }) : null;
+  let previousOpening;
   let previousMotion;
   let currentTrack;
   let hoverTimer;
   let typedLetters = [];
+
+  const pickNext = (options, previous) => {
+    const choices = options.filter(option => option !== previous);
+    return choices[Math.floor(Math.random() * choices.length)];
+  };
 
   const finishTyping = () => {
     for (const letter of typedLetters) letter.style.animation = "none";
@@ -27,13 +39,13 @@
     const artist = track.querySelector(".creator").textContent;
     const note = track.closest(".pick").querySelector(".note")?.textContent.trim();
     const quotedTitle = title.startsWith("「") ? title : `「${title}」`;
-    const introduction = `あ、${artist}の${quotedTitle}だね。`;
+    previousOpening = pickNext(openings, previousOpening);
+    const introduction = previousOpening(artist, quotedTitle);
     const message = note ? `${introduction}\n${note}` : introduction;
 
     currentTrack = track;
     guide.dataset.color = colors[index % colors.length];
-    const choices = motions.filter(motion => motion !== previousMotion);
-    previousMotion = choices[Math.floor(Math.random() * choices.length)];
+    previousMotion = pickNext(motions, previousMotion);
     dialogue.dataset.motion = previousMotion;
     dialogue.hidden = false;
     dialogue.scrollTop = 0;
