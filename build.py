@@ -227,8 +227,11 @@ def render_collection(page, data, *, show_thumbnails=True):
         if not entries:
             return '<p class="empty">ゲームはこれから追加します。</p>' if page == "games" else '<p class="empty">準備中です。</p>'
         tiles = [
-            render_tile(entry["title"], url=entry["url"], creator=entry.get("creator", ""), note=entry.get("note", ""),
-                        art=render_film_art(entry["title"]) if page == "films" else "")
+            render_tile(
+                entry["title"], url=entry["url"], creator=entry.get("creator", ""), note=entry.get("note", ""),
+                thumbnail=f'../assets/{entry["thumbnail"]}' if show_thumbnails and "thumbnail" in entry else "",
+                art=render_film_art(entry["title"]) if page == "films" else "",
+            )
             for entry in entries
         ]
         return '<ul class="pick-list" role="list">\n' + "\n".join(tiles) + "\n</ul>"
@@ -316,11 +319,15 @@ def main():
             if not isinstance(entries, list):
                 raise ValueError("棚の作品は配列で指定してください")
             for entry in entries:
-                if (not isinstance(entry, dict) or entry.keys() - {"title", "creator", "note", "url"}
+                if (not isinstance(entry, dict) or entry.keys() - {"title", "creator", "note", "url", "thumbnail"}
                         or not isinstance(entry.get("title"), str) or not entry["title"].strip()
                         or not all(isinstance(value, str) for value in entry.values())
                         or not re.fullmatch(r"https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?:[/?#][^\s]*)?", entry.get("url", ""))):
                     raise ValueError("棚の作品名・説明・リンクを確認してください")
+                if "thumbnail" in entry:
+                    thumbnail = entry["thumbnail"]
+                    if not re.fullmatch(r"[a-z0-9-]+\.webp", thumbnail) or not (ROOT / "site" / "assets" / thumbnail).is_file():
+                        raise ValueError("棚の画像ファイルを確認してください")
         data["shelves"] = shelves
     source = ROOT / "site"
     output = ROOT / "dist"

@@ -495,3 +495,11 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 .pick-tile-art { display: flex; flex-direction: column; aspect-ratio: auto; justify-content: flex-start; height: 100%; }
 .pick-tile-art .film-art { display: block; width: 100%; height: auto; }
 .pick-tile-art .pick-info { display: grid; flex: 1; width: 100%; min-height: 3.5rem; place-content: center; }
+
+.page-manga .pick-tile-image .pick-info {
+  padding: clamp(.6rem, 1.5vw, 1.15rem);
+  background: linear-gradient(transparent, rgb(12 14 11 / 90%));
+  opacity: 1;
+}
+.page-manga .pick-title { font-size: clamp(.83rem, 1.65vw, 1.15rem); }
+.page-manga .pick-tile-image:hover .pick-title { text-decoration: underline; }

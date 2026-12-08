@@ -28,15 +28,18 @@
   "manga": [
     {
       "title": "宝石の国",
-      "url": "https://afternoon.kodansha.co.jp/c/housekinokuni/"
+      "url": "https://afternoon.kodansha.co.jp/c/housekinokuni/",
+      "thumbnail": "manga-crystals.webp"
     },
     {
       "title": "気になってる人が男じゃなかった",
-      "url": "https://www.kadokawa.co.jp/series/411030/"
+      "url": "https://www.kadokawa.co.jp/series/411030/",
+      "thumbnail": "manga-cd.webp"
     },
     {
       "title": "カードキャプターさくら",
-      "url": "https://nakayosi.kodansha.co.jp/c/CCsakura.html"
+      "url": "https://nakayosi.kodansha.co.jp/c/CCsakura.html",
+      "thumbnail": "manga-petals.webp"
     }
   ],
   "books": [
