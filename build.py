@@ -22,7 +22,11 @@ PAGES = {
     "music": ("ONGAKU", "music"),
     "videos": ("DOUGA", "videos"),
     "favorite": ("お気に入り", "favorites"),
+    "books": ("本", "books"),
+    "anime": ("アニメ", "anime"),
+    "manga": ("漫画", "manga"),
 }
+PLACEHOLDER_PAGES = {"books", "anime", "manga"}
 
 
 def render_tile(title, *, url="", creator="", note="", thumbnail="", anchor="", service=""):
@@ -118,6 +122,8 @@ def render_navigation(active, prefix):
 
 
 def render_collection(page, data):
+    if page in PLACEHOLDER_PAGES:
+        return '<p class="empty">準備中です。</p>'
     tiles = []
     remaining_anchors = VIDEO_CATEGORIES.copy()
     for platform in PUBLIC_URLS:
@@ -179,7 +185,7 @@ def main():
         body = home if key == "home" else (
             collection.replace("{{HEADING}}", heading)
             .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ("music", "videos") else "")
-            .replace("{{UPDATED}}", updated_text if key != "favorite" else "")
+            .replace("{{UPDATED}}", updated_text if key not in PLACEHOLDER_PAGES | {"favorite"} else "")
             .replace("{{PLAYER}}", player if key == "music" else "")
             .replace("{{TILES}}", render_collection(key, data))
         )
