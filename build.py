@@ -22,16 +22,79 @@ PAGES = {
     "music": ("ONGAKU", "music"),
     "videos": ("DOUGA", "videos"),
     "favorite": ("お気に入り", "favorites"),
+    "anime": ("ANIME", "anime"),
+    "manga": ("MANGA", "manga"),
+    "books": ("HON", "books"),
+    "drama": ("DORAMA", "drama"),
+    "films": ("EIGA", "films"),
+    "games": ("GAME", "games"),
+    "other": ("SONOTA", "other"),
+}
+SHELF_PAGES = {"books", "anime", "manga", "drama", "films", "games", "other"}
+ROMANIZED_PAGES = SHELF_PAGES | {"music", "videos"}
+
+# Original, decorative pixel art; no reference imagery or external assets.
+FILM_SCENES = {
+    "夜は短し歩けよ乙女": (
+        ("#141927", [(0,0,64,32)]),
+        ("#222941", [(0,21,64,11),(1,16,9,5),(5,12,3,6),(12,14,8,9),(48,16,8,9),(57,13,7,12)]),
+        ("#304054", [(0,25,64,7),(10,24,7,1),(19,28,8,1),(47,26,9,1)]),
+        ("#514151", [(26,9,15,12),(28,7,11,16),(24,12,19,6)]),
+        ("#8e5b4d", [(29,11,9,9),(27,13,13,5)]),
+        ("#0d121b", [(30,8,7,2),(29,10,9,2),(30,17,7,1),(33,18,1,10),(31,27,5,1)]),
+        ("#f0a35f", [(31,12,5,5),(4,18,2,2),(14,17,2,2),(51,18,2,2),(59,16,2,2),(30,29,7,1)]),
+        ("#ffe1a0", [(32,12,3,3),(8,6,1,1),(22,4,1,1),(47,7,1,1),(55,4,1,1),(41,9,1,1)]),
+    ),
+    "超かぐや姫！": (
+        ("#15122c", [(0,0,64,32)]),
+        ("#251844", [(0,19,64,13),(4,22,56,6),(13,25,38,5)]),
+        ("#54356c", [(27,3,11,22),(24,6,17,16),(22,9,21,10)]),
+        ("#ab7aba", [(29,5,7,17),(26,8,13,11),(24,11,17,5)]),
+        ("#fbd5a6", [(29,6,7,15),(27,8,11,11),(25,11,15,5)]),
+        ("#e3a8ac", [(27,14,3,3),(30,17,3,3),(35,11,3,2),(36,16,2,2)]),
+        ("#75599d", [(0,27,64,5),(5,20,2,8),(4,19,4,2),(13,23,2,6),(53,20,2,8),(54,18,4,2),(60,23,2,6)]),
+        ("#f4caeb", [(10,6,1,3),(9,7,3,1),(50,8,1,3),(49,9,3,1),(17,11,1,1),(45,4,1,1),(56,3,1,1),(20,22,1,1)]),
+    ),
+    "ペンギン・ハイウェイ": (
+        ("#a5d6d7", [(0,0,64,32)]),
+        ("#c1e8e3", [(0,6,64,3),(0,12,64,9),(2,25,60,3)]),
+        ("#e4f4e8", [(0,0,64,4),(4,5,13,2),(8,3,7,2),(43,7,15,2),(48,5,7,2),(0,22,64,3),(0,29,64,3)]),
+        ("#75b3bf", [(2,19,11,1),(10,20,13,1),(53,23,11,1),(45,26,8,1),(3,28,8,1),(48,12,13,1)]),
+        ("#427985", [(14,24,6,5),(22,19,5,4),(27,13,4,4),(35,10,4,3),(40,5,3,3),(47,3,2,2)]),
+        ("#315a68", [(13,23,2,2),(16,21,2,4),(19,22,2,3),(21,18,2,2),(24,17,1,3),(26,18,2,2),(27,12,1,2),(29,11,1,3),(31,12,1,2),(34,9,1,2),(36,8,1,3),(38,9,1,2),(42,4,1,2)]),
+        ("#f7f8df", [(2,13,2,1),(19,7,2,1),(50,16,2,1),(57,27,2,1),(34,25,1,1)]),
+    ),
 }
 
 
-def render_tile(title, *, url="", creator="", note="", thumbnail="", anchor="", service=""):
+def render_film_art(title):
+    layers = FILM_SCENES.get(title)
+    if layers is None:
+        return ""
+    pixels = "".join(
+        f'<g fill="{color}">' + "".join(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}"/>'
+            for x, y, w, h in rectangles
+        ) + "</g>"
+        for color, rectangles in layers
+    )
+    return (
+        '<svg class="film-art" width="64" height="32" viewBox="0 0 64 32" '
+        'shape-rendering="crispEdges" aria-hidden="true" focusable="false">'
+        + pixels + "</svg>"
+    )
+
+
+def render_tile(title, *, url="", creator="", note="", thumbnail="", anchor="", service="", art=""):
     label = f'<span class="pick-title">{escape(title)}</span>'
     attribution = f'<span class="creator">{escape(creator)}</span>' if creator else ""
     info = f'<span class="pick-info">{label}{attribution}</span>'
     if service:
         info = f'<span class="pick-service">{escape(service)}</span>{info}'
     tile_class = "pick-tile"
+    if art:
+        tile_class += " pick-tile-art"
+        info = art + info
     if thumbnail:
         tile_class += " pick-tile-image"
         info = (
@@ -110,14 +173,26 @@ def validate_favorites(entries):
 def render_navigation(active, prefix):
     links = []
     for key, (label, folder) in PAGES.items():
+        if key == "favorite":
+            continue
         current = ' aria-current="page"' if key == active else ""
         href = f"{prefix}{folder}/" if folder else prefix or "./"
-        language = ' lang="ja-Latn"' if key in ("music", "videos") else ""
+        language = ' lang="ja-Latn"' if key in ROMANIZED_PAGES else ""
         links.append(f'<a href="{href}"{current}{language}>{label}</a>')
     return "\n".join(links)
 
 
 def render_collection(page, data):
+    if page in SHELF_PAGES:
+        entries = data.get("shelves", {}).get(page, [])
+        if not entries:
+            return '<p class="empty">ゲームはこれから追加します。</p>' if page == "games" else '<p class="empty">準備中です。</p>'
+        tiles = [
+            render_tile(entry["title"], url=entry["url"], creator=entry.get("creator", ""), note=entry.get("note", ""),
+                        art=render_film_art(entry["title"]) if page == "films" else "")
+            for entry in entries
+        ]
+        return '<ul class="pick-list" role="list">\n' + "\n".join(tiles) + "\n</ul>"
     tiles = []
     remaining_anchors = VIDEO_CATEGORIES.copy()
     for platform in PUBLIC_URLS:
@@ -165,6 +240,21 @@ def main():
         validate_items(platform, data[platform])
     for category in PROFILE_CATEGORIES:
         validate_favorites(data.get(category, []))
+    shelf_file = ROOT / "content" / "shelves.json"
+    if shelf_file.is_file():
+        shelves = json.loads(shelf_file.read_text(encoding="utf-8"))
+        if not isinstance(shelves, dict) or shelves.keys() - SHELF_PAGES:
+            raise ValueError("本・アニメなどの棚のカテゴリを確認してください")
+        for entries in shelves.values():
+            if not isinstance(entries, list):
+                raise ValueError("棚の作品は配列で指定してください")
+            for entry in entries:
+                if (not isinstance(entry, dict) or entry.keys() - {"title", "creator", "note", "url"}
+                        or not isinstance(entry.get("title"), str) or not entry["title"].strip()
+                        or not all(isinstance(value, str) for value in entry.values())
+                        or not re.fullmatch(r"https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?:[/?#][^\s]*)?", entry.get("url", ""))):
+                    raise ValueError("棚の作品名・説明・リンクを確認してください")
+        data["shelves"] = shelves
     source = ROOT / "site"
     output = ROOT / "dist"
     template = (source / "index.html").read_text(encoding="utf-8")
@@ -180,8 +270,8 @@ def main():
         heading = "最近のお気に入り" if key == "favorite" else label
         body = home if key == "home" else (
             collection.replace("{{HEADING}}", heading)
-            .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ("music", "videos") else "")
-            .replace("{{UPDATED}}", updated_text if key != "favorite" else "")
+            .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ROMANIZED_PAGES else "")
+            .replace("{{UPDATED}}", updated_text if key not in SHELF_PAGES | {"favorite"} else "")
             .replace("{{PLAYER}}", player if key == "music" else "")
             .replace("{{DIALOGUE}}", dialogue if key == "music" else "")
             .replace("{{TILES}}", render_collection(key, data))
