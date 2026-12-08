@@ -22,11 +22,13 @@ PAGES = {
     "music": ("ONGAKU", "music"),
     "videos": ("DOUGA", "videos"),
     "favorite": ("お気に入り", "favorites"),
-    "books": ("本", "books"),
-    "anime": ("アニメ", "anime"),
-    "manga": ("漫画", "manga"),
+    "anime": ("ANIME", "anime"),
+    "manga": ("MANGA", "manga"),
+    "books": ("HON", "books"),
+    "other": ("SONOTA", "other"),
 }
-PLACEHOLDER_PAGES = {"books", "anime", "manga"}
+PLACEHOLDER_PAGES = {"books", "anime", "manga", "other"}
+ROMANIZED_PAGES = PLACEHOLDER_PAGES | {"music", "videos"}
 
 
 def render_tile(title, *, url="", creator="", note="", thumbnail="", anchor="", service=""):
@@ -114,9 +116,11 @@ def validate_favorites(entries):
 def render_navigation(active, prefix):
     links = []
     for key, (label, folder) in PAGES.items():
+        if key == "favorite":
+            continue
         current = ' aria-current="page"' if key == active else ""
         href = f"{prefix}{folder}/" if folder else prefix or "./"
-        language = ' lang="ja-Latn"' if key in ("music", "videos") else ""
+        language = ' lang="ja-Latn"' if key in ROMANIZED_PAGES else ""
         links.append(f'<a href="{href}"{current}{language}>{label}</a>')
     return "\n".join(links)
 
@@ -184,7 +188,7 @@ def main():
         heading = "最近のお気に入り" if key == "favorite" else label
         body = home if key == "home" else (
             collection.replace("{{HEADING}}", heading)
-            .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ("music", "videos") else "")
+            .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ROMANIZED_PAGES else "")
             .replace("{{UPDATED}}", updated_text if key not in PLACEHOLDER_PAGES | {"favorite"} else "")
             .replace("{{PLAYER}}", player if key == "music" else "")
             .replace("{{TILES}}", render_collection(key, data))
