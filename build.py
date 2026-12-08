@@ -25,10 +25,12 @@ PAGES = {
     "anime": ("ANIME", "anime"),
     "manga": ("MANGA", "manga"),
     "books": ("HON", "books"),
+    "drama": ("DORAMA", "drama"),
+    "films": ("EIGA", "films"),
     "other": ("SONOTA", "other"),
 }
-PLACEHOLDER_PAGES = {"books", "anime", "manga", "other"}
-ROMANIZED_PAGES = PLACEHOLDER_PAGES | {"music", "videos"}
+SHELF_PAGES = {"books", "anime", "manga", "drama", "films", "other"}
+ROMANIZED_PAGES = SHELF_PAGES | {"music", "videos"}
 
 
 def render_tile(title, *, url="", creator="", note="", thumbnail="", anchor="", service=""):
@@ -126,8 +128,15 @@ def render_navigation(active, prefix):
 
 
 def render_collection(page, data):
-    if page in PLACEHOLDER_PAGES:
-        return '<p class="empty">準備中です。</p>'
+    if page in SHELF_PAGES:
+        entries = data.get("shelves", {}).get(page, [])
+        if not entries:
+            return '<p class="empty">準備中です。</p>'
+        tiles = [
+            render_tile(entry["title"], creator=entry.get("creator", ""), note=entry.get("note", ""))
+            for entry in entries
+        ]
+        return '<ul class="pick-list" role="list">\n' + "\n".join(tiles) + "\n</ul>"
     tiles = []
     remaining_anchors = VIDEO_CATEGORIES.copy()
     for platform in PUBLIC_URLS:
@@ -175,6 +184,20 @@ def main():
         validate_items(platform, data[platform])
     for category in PROFILE_CATEGORIES:
         validate_favorites(data.get(category, []))
+    shelf_file = ROOT / "content" / "shelves.json"
+    if shelf_file.is_file():
+        shelves = json.loads(shelf_file.read_text(encoding="utf-8"))
+        if not isinstance(shelves, dict) or shelves.keys() - SHELF_PAGES:
+            raise ValueError("本・アニメなどの棚のカテゴリを確認してください")
+        for entries in shelves.values():
+            if not isinstance(entries, list):
+                raise ValueError("棚の作品は配列で指定してください")
+            for entry in entries:
+                if (not isinstance(entry, dict) or entry.keys() - {"title", "creator", "note"}
+                        or not isinstance(entry.get("title"), str) or not entry["title"].strip()
+                        or not all(isinstance(value, str) for value in entry.values())):
+                    raise ValueError("棚の作品名と説明を確認してください")
+        data["shelves"] = shelves
     source = ROOT / "site"
     output = ROOT / "dist"
     template = (source / "index.html").read_text(encoding="utf-8")
@@ -189,7 +212,7 @@ def main():
         body = home if key == "home" else (
             collection.replace("{{HEADING}}", heading)
             .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ROMANIZED_PAGES else "")
-            .replace("{{UPDATED}}", updated_text if key not in PLACEHOLDER_PAGES | {"favorite"} else "")
+            .replace("{{UPDATED}}", updated_text if key not in SHELF_PAGES | {"favorite"} else "")
             .replace("{{PLAYER}}", player if key == "music" else "")
             .replace("{{TILES}}", render_collection(key, data))
         )
