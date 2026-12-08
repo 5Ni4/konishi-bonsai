@@ -350,15 +350,32 @@ def main():
     player = (source / "jukebox.html").read_text(encoding="utf-8").replace(
         "{{FEATURED}}", json.dumps(featured, ensure_ascii=False).replace("<", "\\u003c")
     )
-    dialogue = (source / "track-dialogue.html").read_text(encoding="utf-8")
+    dialogue_template = (source / "track-dialogue.html").read_text(encoding="utf-8")
+    portraits = {
+        "music": ("しゃべる鉢", "talking-pot.webp", 192, 185),
+        "videos": ("ちびテレビ", "talking-tv.webp", 32, 32),
+    }
+    dialogues = {
+        key: dialogue_template.replace("{{SPEAKER}}", speaker)
+        .replace("{{PORTRAIT}}", image)
+        .replace("{{PORTRAIT_WIDTH}}", str(width))
+        .replace("{{PORTRAIT_HEIGHT}}", str(height))
+        for key, (speaker, image, width, height) in portraits.items()
+    }
     style_revision = sha256((source / "assets" / "style.css").read_bytes()).hexdigest()[:12]
     jukebox_revision = sha256((source / "assets" / "jukebox.js").read_bytes()).hexdigest()[:12]
     dialogue_revision = sha256((source / "assets" / "track-dialogue.js").read_bytes()).hexdigest()[:12]
+    dialogue_script = f'<script defer src="../assets/track-dialogue.js?v={dialogue_revision}"></script>'
     shelf_tabs = tuple(key for key in SHELF_CAPTIONS if key != "favorite")
     shutil.copytree(source / "assets", output / "assets", dirs_exist_ok=True)
     for key, (label, folder) in PAGES.items():
         prefix = "../" if folder else ""
         heading = "最近のお気に入り" if key == "favorite" else label
+        scripts = []
+        if key == "music":
+            scripts.append(f'<script defer src="../assets/jukebox.js?v={jukebox_revision}"></script>')
+        if key in dialogues:
+            scripts.append(dialogue_script)
         if key == "home":
             body = home
         elif key in SECTIONS:
@@ -378,7 +395,7 @@ def main():
                 .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ROMANIZED_PAGES else "")
                 .replace("{{UPDATED}}", updated_text if key not in SHELF_PAGES | {"favorite"} else "")
                 .replace("{{PLAYER}}", player if key == "music" else "")
-                .replace("{{DIALOGUE}}", dialogue if key == "music" else "")
+                .replace("{{DIALOGUE}}", dialogues.get(key, ""))
                 .replace("{{TILES}}", render_collection(key, data))
             )
         page = (
@@ -393,12 +410,7 @@ def main():
                 "{{NAVIGATION}}",
                 render_navigation(SECTIONS, key, prefix, parent="bonsai" if key in SHELF_CAPTIONS else None),
             )
-            .replace(
-                "{{SCRIPT}}",
-                f'<script defer src="../assets/jukebox.js?v={jukebox_revision}"></script>\n'
-                f'  <script defer src="../assets/track-dialogue.js?v={dialogue_revision}"></script>'
-                if key == "music" else "",
-            )
+            .replace("{{SCRIPT}}", "\n  ".join(scripts))
         )
         destination = output / folder
         destination.mkdir(parents=True, exist_ok=True)

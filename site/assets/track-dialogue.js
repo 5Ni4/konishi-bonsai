@@ -1,15 +1,21 @@
 (() => {
   const guide = document.querySelector(".track-guide");
-  const tracks = [...document.querySelectorAll("button.pick-tile")];
+  const isVideo = document.body.classList.contains("page-videos");
+  const tracks = [...document.querySelectorAll(isVideo ? "a.pick-tile" : "button.pick-tile")];
   if (!guide || !tracks.length) return;
 
   const dialogue = guide.querySelector(".track-dialogue");
   const announcement = guide.querySelector(".track-announcement");
   const text = guide.querySelector(".track-dialogue-text");
   const close = guide.querySelector(".track-dialogue-close");
-  const colors = ["lime", "lilac", "peach"];
+  const colors = [isVideo ? "blue" : "lime", "lilac", "peach"];
   const motions = ["pop", "slide", "rise"];
-  const openings = [
+  const openings = isVideo ? [
+    (creator, title) => `あっ、${creator}の動画だ。${title}！`,
+    (creator, title) => `お、気になる？　${creator}の${title}だよ。`,
+    (creator, title) => `ピッ。${creator}の動画、${title}を見つけたよ。`,
+    (creator, title) => `おっ、これね。${title}。${creator}の動画だよ。`,
+  ] : [
     (artist, title) => `あ、${artist}の${title}だね。`,
     (artist, title) => `お、気になる？　これは${artist}の${title}。`,
     (artist, title) => `ん、これね。${artist}の${title}だよ。`,
@@ -20,6 +26,8 @@
   let previousOpening;
   let previousMotion;
   let currentTrack;
+  let currentTrigger;
+  let currentAction;
   let hoverTimer;
   let typedLetters = [];
 
@@ -33,7 +41,9 @@
     dialogue.classList.remove("is-speaking");
   };
 
-  const speak = (track, index) => {
+  const speak = (track, index, trigger, action) => {
+    window.clearTimeout(hoverTimer);
+    currentTrigger = trigger;
     if (currentTrack === track && !dialogue.hidden) return;
 
     const title = track.querySelector(".pick-title").textContent;
@@ -45,6 +55,9 @@
     const message = note ? `${introduction}\n${note}` : introduction;
 
     currentTrack = track;
+    currentAction?.setAttribute("aria-expanded", "false");
+    currentAction = action;
+    currentAction?.setAttribute("aria-expanded", "true");
     guide.dataset.color = colors[index % colors.length];
     previousMotion = pickNext(motions, previousMotion);
     dialogue.dataset.motion = previousMotion;
@@ -75,23 +88,39 @@
 
   const dismiss = () => {
     window.clearTimeout(hoverTimer);
-    if (dialogue.contains(document.activeElement)) currentTrack?.focus({ preventScroll: true });
+    if (dialogue.contains(document.activeElement)) currentTrigger?.focus({ preventScroll: true });
     dialogue.hidden = true;
     dialogue.classList.remove("is-speaking");
+    currentAction?.setAttribute("aria-expanded", "false");
     announcement.textContent = "";
   };
 
   for (const [index, track] of tracks.entries()) {
-    track.addEventListener("pointerenter", event => {
+    const hoverTarget = isVideo ? track.closest(".pick") : track;
+    let action;
+    if (isVideo) {
+      const title = track.querySelector(".pick-title").textContent;
+      action = document.createElement("button");
+      action.type = "button";
+      action.className = "track-dialogue-trigger";
+      action.textContent = "ひとこと";
+      action.setAttribute("aria-label", `${title}のひとこと`);
+      action.setAttribute("aria-controls", dialogue.id);
+      action.setAttribute("aria-expanded", "false");
+      action.addEventListener("click", () => speak(track, index, action, action));
+      track.after(action);
+    } else {
+      track.addEventListener("click", () => speak(track, index, track));
+    }
+    hoverTarget.addEventListener("pointerenter", event => {
       if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
       window.clearTimeout(hoverTimer);
-      hoverTimer = window.setTimeout(() => speak(track, index), 100);
+      hoverTimer = window.setTimeout(() => speak(track, index, track, action), 100);
     });
-    track.addEventListener("pointerleave", () => window.clearTimeout(hoverTimer));
+    hoverTarget.addEventListener("pointerleave", () => window.clearTimeout(hoverTimer));
     track.addEventListener("focus", () => {
-      if (track.matches(":focus-visible")) speak(track, index);
+      if (track.matches(":focus-visible")) speak(track, index, track, action);
     });
-    track.addEventListener("click", () => speak(track, index));
   }
   close.addEventListener("click", dismiss);
   text.addEventListener("pointerdown", finishTyping);

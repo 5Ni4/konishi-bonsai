@@ -325,6 +325,26 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 }
 .track-guide[data-color="lilac"] { --speech-accent: #dfcaf6; }
 .track-guide[data-color="peach"] { --speech-accent: #ffc592; }
+.track-guide[data-color="blue"] { --speech-accent: #92e5eb; }
+.page-videos main,
+.page-videos .picks { display: flex; flex-direction: column; }
+.page-videos .picks { flex: 1; }
+.page-videos .track-guide { margin-top: auto; padding-top: .75rem; }
+.page-videos .pick { position: relative; }
+.track-dialogue-trigger {
+  position: absolute;
+  z-index: 1;
+  inset: .4rem auto auto .4rem;
+  min-height: 44px;
+  padding: .25rem .55rem;
+  border: 1px solid #729b9c;
+  background: #101b1b;
+  color: #cceeed;
+  font: .82rem/1.3 var(--pixel);
+  cursor: pointer;
+}
+.track-dialogue-trigger:hover,
+.track-dialogue-trigger[aria-expanded="true"] { background: #cceeed; color: #101b1b; }
 .track-guide-portrait {
   position: relative;
   align-self: start;
@@ -348,6 +368,13 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   background: #401a12;
   clip-path: polygon(0 0, 100% 0, 100% 60%, 85% 60%, 85% 100%, 15% 100%, 15% 60%, 0 60%);
   content: "";
+}
+.page-videos .track-guide-portrait::after {
+  top: 60.94%;
+  left: 45.31%;
+  width: 15.63%;
+  height: 3.125%;
+  background: #9cebd9;
 }
 .track-dialogue {
   position: relative;
