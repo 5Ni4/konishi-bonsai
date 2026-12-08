@@ -27,9 +27,10 @@ PAGES = {
     "books": ("HON", "books"),
     "drama": ("DORAMA", "drama"),
     "films": ("EIGA", "films"),
+    "games": ("GAME", "games"),
     "other": ("SONOTA", "other"),
 }
-SHELF_PAGES = {"books", "anime", "manga", "drama", "films", "other"}
+SHELF_PAGES = {"books", "anime", "manga", "drama", "films", "games", "other"}
 ROMANIZED_PAGES = SHELF_PAGES | {"music", "videos"}
 
 # Original, decorative pixel art; no reference imagery or external assets.
@@ -185,7 +186,7 @@ def render_collection(page, data):
     if page in SHELF_PAGES:
         entries = data.get("shelves", {}).get(page, [])
         if not entries:
-            return '<p class="empty">準備中です。</p>'
+            return '<p class="empty">ゲームはこれから追加します。</p>' if page == "games" else '<p class="empty">準備中です。</p>'
         tiles = [
             render_tile(entry["title"], url=entry["url"], creator=entry.get("creator", ""), note=entry.get("note", ""),
                         art=render_film_art(entry["title"]) if page == "films" else "")
