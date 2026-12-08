@@ -328,3 +328,8 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   .home-link { grid-template-columns: 1fr; }
   .home-link-arrow { display: none; }
 }
+
+/* EIGA: artwork and title are visible together, without hovering. */
+.pick-tile-art { display: flex; flex-direction: column; aspect-ratio: auto; justify-content: flex-start; height: 100%; }
+.pick-tile-art .film-art { display: block; width: 100%; height: auto; }
+.pick-tile-art .pick-info { display: grid; flex: 1; width: 100%; min-height: 3.5rem; place-content: center; }
