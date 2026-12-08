@@ -64,6 +64,7 @@ main { flex: 1; padding-block: clamp(1.5rem, 4.25vw, 3.75rem); }
   text-decoration: none;
 }
 .brand img { display: block; image-rendering: pixelated; }
+.brand span { white-space: nowrap; }
 .tabs { display: flex; flex-wrap: wrap; gap: .3rem; }
 .tabs a {
   display: grid;
@@ -415,10 +416,10 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 
 @media (max-width: 39.99rem) {
   .frame { width: calc(100% - 1.5rem); }
-  .mast-inner { min-height: 3.8rem; gap: .4rem; }
+  .mast-inner { min-height: 3.8rem; flex-wrap: wrap; gap: 0 .4rem; }
   .brand { gap: .23rem; font-size: 1.05rem; }
   .brand img { width: 20px; height: 20px; }
-  .tabs { gap: .14rem; }
+  .tabs { flex: 0 0 auto; max-width: 100%; gap: .14rem; }
   .tabs a { padding-inline: .35rem; font-size: .79rem; }
   .hero { min-height: 0; grid-template-columns: 1fr; }
   .hero-copy { padding: 1.65rem 1.25rem 0; }
@@ -431,7 +432,6 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 }
 
 @media (max-width: 22rem) {
-  .brand span { display: none; }
   .home-link { grid-template-columns: 1fr; }
   .home-link-arrow { display: none; }
 }
