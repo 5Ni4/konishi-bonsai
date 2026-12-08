@@ -37,7 +37,7 @@ SHELF_PAGES = {"books", "anime", "manga", "drama", "films", "games", "other"}
 ROMANIZED_PAGES = SHELF_PAGES | {"music", "videos"}
 SECTIONS = {
     "bonsai": "最近見たもの、聴いたものと、いま好きなもの。",
-    "timeline": "これまでの出来事を、年ごとに。",
+    "timeline": "これまでの出来事と、好きだった本・ゲーム・音楽。",
     "roots": "これを見て、影響を受けたよ。",
 }
 SHELF_CAPTIONS = {
@@ -130,7 +130,7 @@ def render_tile(title, *, url="", creator="", note="", thumbnail="", anchor="", 
     return f'<li class="pick"{tile_id}>{tile}{rendered_note}</li>'
 
 
-def render_pick(platform, pick, anchor):
+def render_pick(platform, pick, anchor, *, show_thumbnail=True):
     title, creator, url = (pick[field] for field in ("title", "creator", "url"))
     note = pick.get("note", "")
     if not all(isinstance(value, str) and value.strip() for value in (title, creator, url)):
@@ -138,8 +138,8 @@ def render_pick(platform, pick, anchor):
     match = re.fullmatch(PUBLIC_URLS[platform], url)
     if not match or any(char.isspace() for char in url):
         raise ValueError(f"作品の公開URLを確認してください: {url}")
-    thumbnail = pick.get("thumbnail", "")
-    if platform == "youtube":
+    thumbnail = pick.get("thumbnail", "") if show_thumbnail else ""
+    if platform == "youtube" and show_thumbnail:
         video_id = match.group("video_id")
         thumbnail = f"https://i.ytimg.com/vi/{video_id}/mqdefault.jpg"
     return render_tile(
@@ -221,7 +221,7 @@ def render_shelf_links(prefix):
     return '<div class="home-links">\n' + "\n".join(cards) + "\n</div>"
 
 
-def render_collection(page, data):
+def render_collection(page, data, *, show_thumbnails=True):
     if page in SHELF_PAGES:
         entries = data.get("shelves", {}).get(page, [])
         if not entries:
@@ -245,7 +245,7 @@ def render_collection(page, data):
                 continue
             anchor = category if category in remaining_anchors else ""
             remaining_anchors.discard(category)
-            tiles.append(render_pick(platform, entry, anchor))
+            tiles.append(render_pick(platform, entry, anchor, show_thumbnail=show_thumbnails))
     if page == "favorite":
         for category in PROFILE_CATEGORIES:
             for index, entry in enumerate(data.get(category, [])):
@@ -263,6 +263,23 @@ def render_collection(page, data):
         }[page]
         return f'<p class="empty">{message}</p>'
     return '<ul class="pick-list" role="list">\n' + "\n".join(tiles) + '\n</ul>'
+
+
+def render_timeline(data):
+    groups = []
+    for key in ("books", "games", "music"):
+        label, folder = PAGES[key]
+        groups.append(
+            f'<section class="timeline-shelf" aria-labelledby="timeline-{folder}">'
+            f'<h3 id="timeline-{folder}" lang="ja-Latn">{label}</h3>'
+            f'{render_collection(key, data, show_thumbnails=False)}'
+            '</section>'
+        )
+    return (
+        '<section class="timeline-period" aria-labelledby="timeline-undated">'
+        '<h2 id="timeline-undated">時期未記録</h2>'
+        '<div class="timeline-shelves">' + "\n".join(groups) + '</div></section>'
+    )
 
 
 def main():
@@ -318,6 +335,7 @@ def main():
     style_revision = sha256((source / "assets" / "style.css").read_bytes()).hexdigest()[:12]
     jukebox_revision = sha256((source / "assets" / "jukebox.js").read_bytes()).hexdigest()[:12]
     dialogue_revision = sha256((source / "assets" / "track-dialogue.js").read_bytes()).hexdigest()[:12]
+    shelf_tabs = tuple(key for key in SHELF_CAPTIONS if key != "favorite")
     shutil.copytree(source / "assets", output / "assets", dirs_exist_ok=True)
     for key, (label, folder) in PAGES.items():
         prefix = "../" if folder else ""
@@ -325,13 +343,18 @@ def main():
         if key == "home":
             body = home
         elif key in SECTIONS:
-            contents = render_shelf_links(prefix) if key == "bonsai" else '<p class="empty">掲載準備中です。</p>'
+            if key == "bonsai":
+                contents = render_shelf_links(prefix)
+            elif key == "timeline":
+                contents = render_timeline(data)
+            else:
+                contents = '<p class="empty">掲載準備中です。</p>'
             body = section.replace("{{HEADING}}", heading).replace(
                 "{{SUMMARY}}", SECTIONS[key]
             ).replace("{{CONTENTS}}", contents)
         else:
             body = (
-                collection.replace("{{SHELF_NAV}}", render_navigation(SHELF_CAPTIONS, key, prefix))
+                collection.replace("{{SHELF_NAV}}", render_navigation(shelf_tabs, key, prefix))
                 .replace("{{HEADING}}", heading)
                 .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ROMANIZED_PAGES else "")
                 .replace("{{UPDATED}}", updated_text if key not in SHELF_PAGES | {"favorite"} else "")
