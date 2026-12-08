@@ -426,17 +426,23 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   clip-path: inset(50%);
 }
 .track-dialogue-text {
+  display: grid;
   margin: 0;
   padding: 0 .55rem .68rem 0;
   font: clamp(.94rem, 2.5vw, 1.12rem)/1.65 var(--pixel);
   overflow-wrap: anywhere;
   white-space: pre-wrap;
 }
+.track-dialogue-text::before,
+.track-dialogue-copy { grid-area: 1 / 1; min-width: 0; }
+.track-dialogue-text::before {
+  content: attr(data-message);
+  visibility: hidden;
+}
 @media (prefers-reduced-motion: no-preference) {
   .track-dialogue[data-motion="pop"] { animation: track-dialogue-pop 180ms ease-out both; }
   .track-dialogue[data-motion="slide"] { animation: track-dialogue-slide 165ms ease-out both; }
   .track-dialogue[data-motion="rise"] { animation: track-dialogue-rise 195ms ease-out both; }
-  .track-dialogue-text span { animation: track-letter-in 50ms steps(1, end) both; }
   .track-dialogue.is-speaking .track-guide-portrait::after { animation: track-pot-speech 230ms steps(1, end) infinite; }
 }
 @keyframes track-pot-speech {
@@ -445,21 +451,17 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   60% { opacity: 1; transform: translate(-50%, -50%) scale(.94, 2.1); }
 }
 @keyframes track-dialogue-pop {
-  from { opacity: 0; transform: scale(.94); }
+  from { transform: scale(.94); }
   70% { opacity: 1; transform: scale(1.012); }
-  to { opacity: 1; transform: scale(1); }
+  to { transform: scale(1); }
 }
 @keyframes track-dialogue-slide {
-  from { opacity: 0; transform: translateX(-6px); }
-  to { opacity: 1; transform: translateX(0); }
+  from { transform: translateX(-6px); }
+  to { transform: translateX(0); }
 }
 @keyframes track-dialogue-rise {
-  from { opacity: 0; transform: translateY(7px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes track-letter-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from { transform: translateY(7px); }
+  to { transform: translateY(0); }
 }
 
 .footer {
@@ -485,7 +487,10 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   .pick-tile-image .pick-info { opacity: 0; }
   .pick-tile-image:hover .pick-info,
   .pick-tile-image:focus .pick-info,
-  .pick-tile-image[aria-pressed="true"] .pick-info { opacity: 1; }
+  .pick-tile-image[aria-pressed="true"] .pick-info,
+  .page-videos .pick:hover .pick-tile-image .pick-info,
+  .page-videos .pick:focus-within .pick-tile-image .pick-info,
+  .page-videos .pick:has(.track-dialogue-trigger[aria-expanded="true"]) .pick-tile-image .pick-info { opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .pick-tile-image .pick-info { transition: opacity 140ms ease-out; }

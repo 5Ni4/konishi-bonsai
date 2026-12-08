@@ -7,6 +7,7 @@
   const dialogue = guide.querySelector(".track-dialogue");
   const announcement = guide.querySelector(".track-announcement");
   const text = guide.querySelector(".track-dialogue-text");
+  const copy = text.querySelector(".track-dialogue-copy");
   const close = guide.querySelector(".track-dialogue-close");
   const colors = [isVideo ? "blue" : "lime", "lilac", "peach"];
   const motions = ["pop", "slide", "rise"];
@@ -29,7 +30,7 @@
   let currentTrigger;
   let currentAction;
   let hoverTimer;
-  let typedLetters = [];
+  let typingFrame = 0;
 
   const pickNext = (options, previous) => {
     const choices = options.filter(option => option !== previous);
@@ -37,8 +38,37 @@
   };
 
   const finishTyping = () => {
-    for (const letter of typedLetters) letter.style.animation = "none";
+    window.cancelAnimationFrame(typingFrame);
+    copy.textContent = text.dataset.message;
     dialogue.classList.remove("is-speaking");
+  };
+
+  const typeMessage = message => {
+    text.dataset.message = message;
+    window.cancelAnimationFrame(typingFrame);
+    if (reducedMotion.matches) {
+      finishTyping();
+      return;
+    }
+
+    const symbols = segmenter ? Array.from(segmenter.segment(message), part => part.segment) : Array.from(message);
+    const offsets = [0];
+    for (const symbol of symbols) offsets.push(offsets.at(-1) + symbol.length);
+    const interval = Math.min(27, 1250 / symbols.length);
+    const start = performance.now();
+    copy.textContent = "";
+    dialogue.classList.add("is-speaking");
+
+    const reveal = now => {
+      const count = Math.max(0, 1 + Math.floor((now - start - 55) / interval));
+      if (count >= symbols.length) {
+        finishTyping();
+        return;
+      }
+      copy.textContent = message.slice(0, offsets[count]);
+      typingFrame = window.requestAnimationFrame(reveal);
+    };
+    typingFrame = window.requestAnimationFrame(reveal);
   };
 
   const speak = (track, index, trigger, action) => {
@@ -64,30 +94,12 @@
     dialogue.hidden = false;
     dialogue.scrollTop = 0;
     announcement.textContent = message;
-
-    if (reducedMotion.matches) {
-      text.textContent = message;
-      typedLetters = [];
-      dialogue.classList.remove("is-speaking");
-      return;
-    }
-
-    const symbols = segmenter ? Array.from(segmenter.segment(message), part => part.segment) : Array.from(message);
-    const interval = Math.min(27, 1250 / symbols.length);
-    typedLetters = [];
-    text.replaceChildren(...symbols.map((symbol, position) => {
-      if (symbol === "\n") return document.createElement("br");
-      const letter = document.createElement("span");
-      letter.style.animationDelay = `${55 + position * interval}ms`;
-      letter.textContent = symbol;
-      typedLetters.push(letter);
-      return letter;
-    }));
-    dialogue.classList.add("is-speaking");
+    typeMessage(message);
   };
 
   const dismiss = () => {
     window.clearTimeout(hoverTimer);
+    window.cancelAnimationFrame(typingFrame);
     if (dialogue.contains(document.activeElement)) currentTrigger?.focus({ preventScroll: true });
     dialogue.hidden = true;
     dialogue.classList.remove("is-speaking");
@@ -124,8 +136,8 @@
   }
   close.addEventListener("click", dismiss);
   text.addEventListener("pointerdown", finishTyping);
-  text.addEventListener("animationend", event => {
-    if (event.target === typedLetters.at(-1)) dialogue.classList.remove("is-speaking");
+  reducedMotion.addEventListener("change", event => {
+    if (event.matches && !dialogue.hidden) finishTyping();
   });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && !dialogue.hidden) dismiss();
