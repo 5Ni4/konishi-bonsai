@@ -14,6 +14,9 @@
   --text: #edf4e2;
   --muted: #a9b69b;
   --green: #c6fa64;
+  --footer-inset: env(safe-area-inset-bottom, 0px);
+  --footer-height: calc(3.9rem + var(--footer-inset));
+  scroll-padding-block-end: var(--footer-height);
   --pixel: "DotGothic16", system-ui, sans-serif;
   --sans: system-ui, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
 }
@@ -24,6 +27,7 @@ body {
   min-height: 100vh;
   flex-direction: column;
   margin: 0;
+  padding-block-end: var(--footer-height);
   background: var(--black);
   color: var(--text);
   font: 1rem/1.65 var(--sans);
@@ -372,7 +376,7 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   --speech-accent: #c6fa64;
   position: sticky;
   z-index: 3;
-  bottom: max(.65rem, env(safe-area-inset-bottom));
+  bottom: calc(var(--footer-height) + .65rem);
   margin-top: .75rem;
   pointer-events: none;
 }
@@ -518,11 +522,20 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 }
 
 .footer {
+  position: fixed;
+  z-index: 4;
+  inset-inline: 0;
+  bottom: 0;
+  height: var(--footer-height);
+  padding-block-end: var(--footer-inset);
+  background: var(--black);
+}
+.footer-inner {
   display: flex;
+  height: 100%;
   align-items: center;
   justify-content: space-between;
   gap: .8rem;
-  padding-block: .35rem .75rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font: .84rem/1.4 var(--pixel);
