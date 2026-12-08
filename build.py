@@ -229,9 +229,11 @@ def local_thumbnail(entry):
     thumbnail = entry["thumbnail"]
     if not isinstance(thumbnail, str) or not re.fullmatch(r"[a-z0-9-]+\.webp", thumbnail):
         raise ValueError("棚の画像ファイル名を確認してください")
-    if not (ROOT / "site" / "assets" / thumbnail).is_file():
+    source = ROOT / "site" / "assets" / thumbnail
+    if not source.is_file():
         raise ValueError(f"棚の画像ファイルがありません: {thumbnail}")
-    return f"../assets/{thumbnail}"
+    revision = sha256(source.read_bytes()).hexdigest()[:12]
+    return f"../assets/{thumbnail}?v={revision}"
 
 
 def render_collection(page, data):

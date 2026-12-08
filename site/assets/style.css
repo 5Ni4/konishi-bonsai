@@ -491,19 +491,30 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   .home-link-arrow { display: none; }
 }
 
-/* EIGA: artwork and title are visible together, without hovering. */
-.pick-tile-art { display: flex; flex-direction: column; aspect-ratio: auto; justify-content: flex-start; height: 100%; }
+/* Show the illustration and its caption together, including on touch screens. */
+:is(.pick-tile-art, .pick-tile-captioned) { flex-direction: column; aspect-ratio: auto; justify-content: flex-start; height: 100%; }
 .pick-tile-art .film-art { display: block; width: 100%; height: auto; }
-.pick-tile-art .pick-info { display: grid; flex: 1; width: 100%; min-height: 3.5rem; place-content: center; }
-
-.pick-tile-captioned .pick-info {
-  padding: clamp(.6rem, 1.5vw, 1.15rem);
-  background: linear-gradient(transparent, rgb(12 14 11 / 90%));
+.pick-tile-captioned .pick-thumb {
+  position: static;
+  aspect-ratio: 2 / 1;
+  height: auto;
+  image-rendering: pixelated;
+}
+:is(.pick-tile-art, .pick-tile-captioned) .pick-info {
+  position: static;
+  display: grid;
+  flex: 1;
+  width: 100%;
+  min-height: 3.5rem;
+  place-content: center;
+  text-align: center;
+  background: none;
   opacity: 1;
 }
 .pick-tile-captioned .pick-title { font-size: clamp(.83rem, 1.65vw, 1.15rem); }
 .pick-tile-captioned:hover .pick-title { text-decoration: underline; }
 
+.timeline-shelf .pick-tile-image { flex-direction: row; }
 .timeline-shelf .pick-tile-image .pick-thumb {
   position: static;
   flex: 0 0 3rem;
@@ -511,13 +522,17 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   height: 3rem;
   margin: .3rem 0 .3rem .3rem;
 }
+.timeline-shelf .pick-tile-captioned .pick-thumb { height: 1.5rem; }
 .timeline-shelf .pick-tile-image .pick-info {
   position: static;
+  display: block;
   flex: 1;
   width: auto;
   min-width: 0;
+  min-height: 0;
   max-height: none;
   padding: .45rem .5rem;
+  text-align: left;
   background: none;
   opacity: 1;
 }
