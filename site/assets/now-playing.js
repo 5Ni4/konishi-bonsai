@@ -2,7 +2,17 @@
   const panel = document.querySelector(".now-playing[data-listenbrainz-user]");
   if (!panel) return;
 
+  const mast = panel.closest(".mast");
+  const setScrollPadding = () => {
+    document.documentElement.style.setProperty("--mast-offset", `${mast.getBoundingClientRect().height}px`);
+  };
+  setScrollPadding();
+  new ResizeObserver(setScrollPadding).observe(mast);
+
   const user = encodeURIComponent(panel.dataset.listenbrainzUser);
+  if (!user) return;
+
+  const trackInfo = panel.querySelector(".now-playing-track");
   const url = `https://api.listenbrainz.org/1/user/${user}/playing-now`;
   const title = panel.querySelector(".now-playing-title");
   const artist = panel.querySelector(".now-playing-artist");
@@ -11,7 +21,7 @@
   let request;
 
   const hide = () => {
-    panel.hidden = true;
+    trackInfo.hidden = true;
     title.textContent = "";
     artist.textContent = "";
   };
@@ -46,7 +56,7 @@
 
       title.textContent = track.track_name;
       artist.textContent = track.artist_name;
-      panel.hidden = false;
+      trackInfo.hidden = false;
     } catch {
       if (request === activeRequest) hide();
     } finally {

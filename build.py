@@ -352,14 +352,10 @@ def main():
         "{{FEATURED}}", json.dumps(featured, ensure_ascii=False).replace("<", "\\u003c")
     )
     now_playing_user = getenv("BONSAI_LISTENBRAINZ_USER", "").strip()
-    now_playing = ""
-    now_playing_script = ""
-    if now_playing_user:
-        now_playing = (source / "now-playing.html").read_text(encoding="utf-8").replace(
-            "{{LISTENBRAINZ_USER}}", escape(now_playing_user)
-        )
-        revision = sha256((source / "assets" / "now-playing.js").read_bytes()).hexdigest()[:12]
-        now_playing_script = f'<script defer src="../assets/now-playing.js?v={revision}"></script>'
+    now_playing = (source / "now-playing.html").read_text(encoding="utf-8").replace(
+        "{{LISTENBRAINZ_USER}}", escape(now_playing_user)
+    )
+    now_playing_revision = sha256((source / "assets" / "now-playing.js").read_bytes()).hexdigest()[:12]
     dialogue_template = (source / "track-dialogue.html").read_text(encoding="utf-8")
     portraits = {
         "music": ("しゃべる鉢", "talking-pot.webp", 192, 185),
@@ -384,8 +380,7 @@ def main():
         scripts = []
         if key == "music":
             scripts.append(f'<script defer src="../assets/jukebox.js?v={jukebox_revision}"></script>')
-            if now_playing_script:
-                scripts.append(now_playing_script)
+            scripts.append(f'<script defer src="../assets/now-playing.js?v={now_playing_revision}"></script>')
         if key in dialogues:
             scripts.append(dialogue_script)
         if key == "home":
@@ -406,7 +401,6 @@ def main():
                 .replace("{{HEADING}}", heading)
                 .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ROMANIZED_PAGES else "")
                 .replace("{{UPDATED}}", updated_text if key not in SHELF_PAGES | {"favorite"} else "")
-                .replace("{{NOW_PLAYING}}", now_playing if key == "music" else "")
                 .replace("{{PLAYER}}", player if key == "music" else "")
                 .replace("{{DIALOGUE}}", dialogues.get(key, ""))
                 .replace("{{TILES}}", render_collection(key, data))
@@ -423,6 +417,7 @@ def main():
                 "{{NAVIGATION}}",
                 render_navigation(SECTIONS, key, prefix, parent="bonsai" if key in SHELF_CAPTIONS else None),
             )
+            .replace("{{NOW_PLAYING}}", now_playing if key == "music" else "")
             .replace("{{SCRIPT}}", "\n  ".join(scripts))
         )
         destination = output / folder
