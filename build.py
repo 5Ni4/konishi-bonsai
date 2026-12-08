@@ -275,6 +275,17 @@ def main():
         validate_items(platform, data[platform])
     for category in PROFILE_CATEGORIES:
         validate_favorites(data.get(category, []))
+    featured_file = ROOT / "content" / "featured.json"
+    featured = json.loads(featured_file.read_text(encoding="utf-8")) if featured_file.is_file() else []
+    if not isinstance(featured, list) or not all(
+        isinstance(entry, dict) and entry.keys() == {"label", "url"}
+        and all(isinstance(value, str) and value.strip() for value in entry.values())
+        and any(re.fullmatch(pattern, entry["url"]) for pattern in PUBLIC_URLS.values())
+        for entry in featured
+    ):
+        raise ValueError("PICK UPの見出しと作品リンクを確認してください")
+    if len({entry["url"] for entry in featured}) != len(featured):
+        raise ValueError("PICK UPに同じ作品が複数入っています")
     shelf_file = ROOT / "content" / "shelves.json"
     if shelf_file.is_file():
         shelves = json.loads(shelf_file.read_text(encoding="utf-8"))
@@ -296,9 +307,12 @@ def main():
     home = (source / "home.html").read_text(encoding="utf-8")
     section = (source / "section.html").read_text(encoding="utf-8")
     collection = (source / "collection.html").read_text(encoding="utf-8")
-    player = (source / "jukebox.html").read_text(encoding="utf-8")
+    player = (source / "jukebox.html").read_text(encoding="utf-8").replace(
+        "{{FEATURED}}", json.dumps(featured, ensure_ascii=False).replace("<", "\\u003c")
+    )
     dialogue = (source / "track-dialogue.html").read_text(encoding="utf-8")
     style_revision = sha256((source / "assets" / "style.css").read_bytes()).hexdigest()[:12]
+    jukebox_revision = sha256((source / "assets" / "jukebox.js").read_bytes()).hexdigest()[:12]
     dialogue_revision = sha256((source / "assets" / "track-dialogue.js").read_bytes()).hexdigest()[:12]
     shutil.copytree(source / "assets", output / "assets", dirs_exist_ok=True)
     for key, (label, folder) in PAGES.items():
@@ -335,7 +349,7 @@ def main():
             )
             .replace(
                 "{{SCRIPT}}",
-                '<script defer src="../assets/jukebox.js"></script>\n'
+                f'<script defer src="../assets/jukebox.js?v={jukebox_revision}"></script>\n'
                 f'  <script defer src="../assets/track-dialogue.js?v={dialogue_revision}"></script>'
                 if key == "music" else "",
             )

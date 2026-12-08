@@ -8,6 +8,8 @@
 
 聴いた曲を掲載する場合は、同じ曲の公式MVを `youtube` の `music` に追加する。公式MVが見つからない場合は、同じ音源のSpotify曲ページを `spotify` に追加する。ジャケット画像を使う場合は、SpotifyのoEmbedが返す `thumbnail_url` を `thumbnail` に記入する。
 
+ONGAKUのPICK UPは `content/featured.json` の順に表示する。各項目には曲の `url` と掲示板に出す `label` を記入する。ONGAKUに掲載中の曲が対象で、本人の `note` がある曲はセリフを添える。
+
 本人が「最近のお気に入り」に選んだ作品には `"favorite": true` を付ける。ONGAKU・DOUGAから外してお気に入りに残す場合は `"recent": false` を付ける。掲載を変えた日は `updated` を日本時間の日付にする。
 
 本人が選んだキャラクターは `characters`、作家さんは `creators` に追加する。項目は `name` と、必要に応じて公式ページへの `url`、本人のひとことや作品名を添える `note`。「最近のお気に入り」のタイルとして表示する。

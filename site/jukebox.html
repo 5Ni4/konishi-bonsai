@@ -7,10 +7,20 @@
       <span id="jukebox-label">PICK UP !!</span>
       <span class="jukebox-hot">HOT !!</span>
     </div>
-    <div class="selection" aria-live="polite" aria-atomic="true">
+    <div class="selection" aria-live="off" aria-atomic="true">
+      <p class="jukebox-topic" hidden></p>
       <h2></h2>
-      <p></p>
+      <p class="jukebox-artist"></p>
+      <p class="jukebox-note" hidden></p>
     </div>
-    <a class="pixel-button"></a>
+    <div class="jukebox-actions">
+      <a class="pixel-button"></a>
+      <div class="jukebox-controls" aria-label="PICK UPの切り替え" role="group" hidden>
+        <button type="button" class="jukebox-previous">前へ</button>
+        <button type="button" class="jukebox-rotation"></button>
+        <button type="button" class="jukebox-next">次へ</button>
+      </div>
+    </div>
   </div>
+  <script type="application/json" class="jukebox-featured">{{FEATURED}}</script>
 </section>
