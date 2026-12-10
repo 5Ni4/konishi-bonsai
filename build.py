@@ -36,6 +36,7 @@ PAGES = {
     "other": ("SONOTA", "other"),
 }
 SHELF_PAGES = {"books", "anime", "manga", "drama", "films", "games", "other"}
+OPEN_SHELF_TABS = {"music", "videos"}
 ROMANIZED_PAGES = SHELF_PAGES | {"music", "videos"}
 SECTIONS = {
     "bonsai": "最近見たもの、聴いたものと、いま好きなもの。",
@@ -194,7 +195,7 @@ def validate_favorites(entries):
                 raise ValueError("キャラクター・作家さんの公開URLを確認してください")
 
 
-def render_navigation(pages, active, prefix, *, parent=None):
+def render_navigation(pages, active, prefix, *, parent=None, shelf=False):
     links = []
     for key in pages:
         label, folder = PAGES[key]
@@ -207,6 +208,12 @@ def render_navigation(pages, active, prefix, *, parent=None):
                 current = ' aria-current="location"'
         href = f"{prefix}{folder}/" if folder else prefix or "./"
         language = ' lang="ja-Latn"' if key in ROMANIZED_PAGES else ""
+        if shelf and key not in OPEN_SHELF_TABS:
+            links.append(
+                f'<button type="button" data-shelf-coming-soon aria-controls="track-dialogue"'
+                f' aria-expanded="false"{language}>{label}</button>'
+            )
+            continue
         links.append(f'<a href="{href}"{current}{language}>{label}</a>')
     return "\n".join(links)
 
@@ -358,17 +365,11 @@ def main():
     )
     now_playing_revision = sha256((source / "assets" / "now-playing.js").read_bytes()).hexdigest()[:12]
     dialogue_template = (source / "track-dialogue.html").read_text(encoding="utf-8")
-    portraits = {
-        "music": ("しゃべる鉢", "talking-pot.webp", 192, 185),
-        "videos": ("ちびテレビ", "talking-tv.webp", 32, 32),
-    }
-    dialogues = {
-        key: dialogue_template.replace("{{SPEAKER}}", speaker)
-        .replace("{{PORTRAIT}}", image)
-        .replace("{{PORTRAIT_WIDTH}}", str(width))
-        .replace("{{PORTRAIT_HEIGHT}}", str(height))
-        for key, (speaker, image, width, height) in portraits.items()
-    }
+    video_portrait = (
+        '<div class="track-guide-portrait" data-portrait="tv" hidden>'
+        '<img src="../assets/talking-tv.webp" alt="" width="32" height="32"></div>'
+    )
+    timeline_preparation = (source / "timeline-preparation.html").read_text(encoding="utf-8")
     style_revision = sha256((source / "assets" / "style.css").read_bytes()).hexdigest()[:12]
     jukebox_revision = sha256((source / "assets" / "jukebox.js").read_bytes()).hexdigest()[:12]
     dialogue_revision = sha256((source / "assets" / "track-dialogue.js").read_bytes()).hexdigest()[:12]
@@ -382,29 +383,34 @@ def main():
         if key == "music":
             scripts.append(f'<script defer src="../assets/jukebox.js?v={jukebox_revision}"></script>')
             scripts.append(f'<script defer src="../assets/now-playing.js?v={now_playing_revision}"></script>')
-        if key in dialogues:
+        if key in SHELF_CAPTIONS:
             scripts.append(dialogue_script)
         if key == "home":
             body = home.replace("{{TIMELINE_CAPTION}}", "これまでのこと" if SHOW_TIMELINE else "準備中")
         elif key in SECTIONS:
             if key == "bonsai":
                 contents = render_shelf_links(prefix)
-            elif key == "timeline" and SHOW_TIMELINE:
-                contents = render_timeline(data)
+            elif key == "timeline":
+                contents = render_timeline(data) if SHOW_TIMELINE else timeline_preparation
             else:
                 contents = '<p class="empty">掲載準備中です。</p>'
             body = section.replace("{{HEADING}}", heading).replace(
                 "{{SUMMARY}}", SECTIONS[key]
             ).replace("{{CONTENTS}}", contents)
         else:
+            dialogue = dialogue_template.replace("{{VIDEO_PORTRAIT}}", video_portrait if key == "videos" else "")
+            if key in SHELF_PAGES and key not in OPEN_SHELF_TABS:
+                tiles = '<p class="empty">掲載準備中です。</p>'
+            else:
+                tiles = render_collection(key, data)
             body = (
-                collection.replace("{{SHELF_NAV}}", render_navigation(shelf_tabs, key, prefix))
+                collection.replace("{{SHELF_NAV}}", render_navigation(shelf_tabs, key, prefix, shelf=True))
                 .replace("{{HEADING}}", heading)
                 .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ROMANIZED_PAGES else "")
                 .replace("{{UPDATED}}", updated_text if key not in SHELF_PAGES | {"favorite"} else "")
                 .replace("{{PLAYER}}", player if key == "music" else "")
-                .replace("{{DIALOGUE}}", dialogues.get(key, ""))
-                .replace("{{TILES}}", render_collection(key, data))
+                .replace("{{DIALOGUE}}", dialogue)
+                .replace("{{TILES}}", tiles)
             )
         page = (
             template.replace("{{BODY}}", body)

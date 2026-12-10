@@ -78,17 +78,20 @@ main { flex: 1; padding-block: clamp(1.5rem, 4.25vw, 3.75rem); }
 .brand img { display: block; image-rendering: pixelated; }
 .brand span { white-space: nowrap; }
 .tabs { display: flex; flex-wrap: wrap; gap: .3rem; }
-.tabs a {
+.tabs :is(a, button) {
   display: grid;
   min-height: 44px;
   place-items: center;
   padding: .25rem .9rem;
   border: 1px solid transparent;
+  background: transparent;
   color: var(--muted);
   font: .97rem/1.4 var(--pixel);
   text-decoration: none;
 }
-.tabs a:hover { border-color: var(--line); color: var(--text); }
+.tabs button { cursor: pointer; }
+.tabs :is(a, button):hover { border-color: var(--line); color: var(--text); }
+.tabs button:focus-visible { outline-offset: -2px; }
 .tabs [aria-current] { border-color: #4d6532; background: #232d18; color: var(--green); }
 .shelf-tabs { margin: 0 0 1rem; }
 
@@ -413,6 +416,8 @@ button.pick-tile { cursor: pointer; font: inherit; }
 a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline; }
 .note { margin: .4rem 0 0; color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; white-space: pre-wrap; }
 .empty { margin: 0; color: var(--muted); }
+.timeline-preparation { display: flex; align-items: center; gap: .8rem; }
+.timeline-preparation img { display: block; image-rendering: pixelated; }
 
 .track-guide-ready .pick .note { display: none; }
 .track-guide {
@@ -476,7 +481,7 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   clip-path: polygon(0 0, 100% 0, 100% 60%, 85% 60%, 85% 100%, 15% 100%, 15% 60%, 0 60%);
   content: "";
 }
-.page-videos .track-guide-portrait::after {
+.track-guide-portrait[data-portrait="tv"]::after {
   top: 60.94%;
   left: 45.31%;
   width: 15.63%;
@@ -643,7 +648,7 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   .brand { gap: .23rem; font-size: 1.05rem; }
   .brand img { width: 20px; height: 20px; }
   .tabs { flex: 0 0 auto; max-width: 100%; gap: .14rem; }
-  .tabs a { padding-inline: .35rem; font-size: .79rem; }
+  .tabs :is(a, button) { padding-inline: .35rem; font-size: .79rem; }
   .now-playing-track {
     flex-basis: 100%;
     flex-direction: column;
@@ -659,7 +664,7 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
     gap: .1rem .55rem;
   }
   .shelf-tabs { flex-wrap: nowrap; overflow-x: auto; padding: .2rem .2rem .38rem; }
-  .shelf-tabs a { flex: none; }
+  .shelf-tabs :is(a, button) { flex: none; }
   .hero { min-height: 0; grid-template-columns: 1fr; }
   .hero-copy { padding: 1.65rem 1.25rem 0; }
   .hero p { margin: .9rem 0 1rem; }

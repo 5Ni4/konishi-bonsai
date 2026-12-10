@@ -1,10 +1,14 @@
 (() => {
   const guide = document.querySelector(".track-guide");
   const isVideo = document.body.classList.contains("page-videos");
-  const tracks = [...document.querySelectorAll(isVideo ? "a.pick-tile" : "button.pick-tile")];
-  if (!guide || !tracks.length) return;
+  const tracks = [...document.querySelectorAll(isVideo ? "a.pick-tile" : ".page-music button.pick-tile")];
+  const shelfButtons = document.querySelectorAll("[data-shelf-coming-soon]");
+  if (!guide) return;
 
   const dialogue = guide.querySelector(".track-dialogue");
+  const speaker = guide.querySelector(".track-speaker");
+  const bonsaiPortrait = guide.querySelector('[data-portrait="bonsai"]');
+  const tvPortrait = guide.querySelector('[data-portrait="tv"]');
   const announcement = guide.querySelector(".track-announcement");
   const text = guide.querySelector(".track-dialogue-text");
   const copy = text.querySelector(".track-dialogue-copy");
@@ -72,6 +76,26 @@
     typingFrame = window.requestAnimationFrame(reveal);
   };
 
+  const showMessage = (message, trigger, action, color, shelfNotice = false) => {
+    window.clearTimeout(hoverTimer);
+    currentTrigger = trigger;
+    currentAction?.setAttribute("aria-expanded", "false");
+    currentAction = action;
+    currentAction?.setAttribute("aria-expanded", "true");
+
+    const useTv = isVideo && !shelfNotice;
+    bonsaiPortrait.hidden = useTv;
+    if (tvPortrait) tvPortrait.hidden = !useTv;
+    speaker.textContent = shelfNotice ? "盆栽" : (useTv ? "ちびテレビ" : "しゃべる鉢");
+    guide.dataset.color = color;
+    previousMotion = pickNext(motions, previousMotion);
+    dialogue.dataset.motion = previousMotion;
+    dialogue.hidden = false;
+    dialogue.scrollTop = 0;
+    announcement.textContent = message;
+    typeMessage(message);
+  };
+
   const speak = (track, index, trigger, action) => {
     window.clearTimeout(hoverTimer);
     currentTrigger = trigger;
@@ -86,16 +110,7 @@
     const message = note ? `${introduction}\n${note}` : introduction;
 
     currentTrack = track;
-    currentAction?.setAttribute("aria-expanded", "false");
-    currentAction = action;
-    currentAction?.setAttribute("aria-expanded", "true");
-    guide.dataset.color = colors[index % colors.length];
-    previousMotion = pickNext(motions, previousMotion);
-    dialogue.dataset.motion = previousMotion;
-    dialogue.hidden = false;
-    dialogue.scrollTop = 0;
-    announcement.textContent = message;
-    typeMessage(message);
+    showMessage(message, trigger, action, colors[index % colors.length]);
   };
 
   const dismiss = () => {
@@ -107,6 +122,13 @@
     currentAction?.setAttribute("aria-expanded", "false");
     announcement.textContent = "";
   };
+
+  for (const button of shelfButtons) {
+    button.addEventListener("click", () => {
+      currentTrack = undefined;
+      showMessage("まだ準備中だってさ", button, button, "lime", true);
+    });
+  }
 
   for (const [index, track] of tracks.entries()) {
     const hoverTarget = isVideo ? track.closest(".pick") : track;
@@ -146,6 +168,6 @@
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && !dialogue.hidden) dismiss();
   });
-  document.body.classList.add("track-guide-ready");
+  if (tracks.length) document.body.classList.add("track-guide-ready");
   guide.hidden = false;
 })();

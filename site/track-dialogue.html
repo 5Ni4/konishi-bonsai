@@ -1,12 +1,13 @@
-<aside class="track-guide" aria-label="{{SPEAKER}}のひとこと" hidden>
+<aside class="track-guide" aria-label="ひとこと" hidden>
   <p class="track-announcement" aria-live="polite" aria-atomic="true"></p>
   <div class="track-dialogue" id="track-dialogue" hidden>
-    <div class="track-guide-portrait">
-      <img src="../assets/{{PORTRAIT}}" alt="" width="{{PORTRAIT_WIDTH}}" height="{{PORTRAIT_HEIGHT}}">
+    <div class="track-guide-portrait" data-portrait="bonsai">
+      <img src="../assets/talking-pot.webp" alt="" width="192" height="185">
     </div>
+    {{VIDEO_PORTRAIT}}
     <div class="track-dialogue-content">
       <div class="track-dialogue-heading">
-        <span class="track-speaker">{{SPEAKER}}</span>
+        <span class="track-speaker"></span>
         <button class="track-dialogue-close" type="button" aria-label="会話を閉じる">×</button>
       </div>
       <p class="track-dialogue-text" aria-hidden="true"><span class="track-dialogue-copy"></span></p>
