@@ -23,6 +23,7 @@
     (artist, title) => `これ、${artist}の${title}っていうんだ。`,
   ];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const tapLayout = window.matchMedia("(max-width: 39.99rem), (hover: none)");
   const segmenter = globalThis.Intl?.Segmenter ? new Intl.Segmenter("ja", { granularity: "grapheme" }) : null;
   let previousOpening;
   let previousMotion;
@@ -115,7 +116,9 @@
       action = document.createElement("button");
       action.type = "button";
       action.className = "track-dialogue-trigger";
-      action.textContent = "ひとこと";
+      const label = document.createElement("span");
+      label.textContent = "ひとこと";
+      action.append(label);
       action.setAttribute("aria-label", `${title}のひとこと`);
       action.setAttribute("aria-controls", dialogue.id);
       action.setAttribute("aria-expanded", "false");
@@ -125,6 +128,7 @@
       track.addEventListener("click", () => speak(track, index, track));
     }
     hoverTarget.addEventListener("pointerenter", event => {
+      if (isVideo && tapLayout.matches) return;
       if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
       window.clearTimeout(hoverTimer);
       hoverTimer = window.setTimeout(() => speak(track, index, track, action), 100);
