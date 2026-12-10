@@ -18,6 +18,7 @@ VIDEO_CATEGORIES = {"gaming", "other", "music"}
 PROFILE_CATEGORIES = ("characters", "creators")
 SPOTIFY_THUMBNAIL = r"https://(?:i\.scdn\.co|image-cdn-ak\.spotifycdn\.com)/image/[a-f0-9]{40}"
 SITE_TITLE = "524の盆栽"
+SHOW_TIMELINE = False
 PAGES = {
     "home": ("ホーム", ""),
     "bonsai": ("盆栽", "bonsai"),
@@ -384,11 +385,11 @@ def main():
         if key in dialogues:
             scripts.append(dialogue_script)
         if key == "home":
-            body = home
+            body = home.replace("{{TIMELINE_CAPTION}}", "これまでのこと" if SHOW_TIMELINE else "準備中")
         elif key in SECTIONS:
             if key == "bonsai":
                 contents = render_shelf_links(prefix)
-            elif key == "timeline":
+            elif key == "timeline" and SHOW_TIMELINE:
                 contents = render_timeline(data)
             else:
                 contents = '<p class="empty">掲載準備中です。</p>'
