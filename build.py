@@ -254,7 +254,7 @@ def render_collection(page, data):
             rows = [
                 f'<li><a href="{escape(entry["url"])}">{escape(entry["title"])}</a>'
                 f'<span class="anime-type" data-type="{escape(entry.get("type", "").partition("（")[0])}">'
-                f'TYPE / {escape(entry.get("type", ""))}</span></li>'
+                f'{escape(entry.get("type", ""))}</span></li>'
                 for entry in entries
             ]
             return '<ul class="anime-list" role="list">\n' + "\n".join(rows) + '</ul>'
