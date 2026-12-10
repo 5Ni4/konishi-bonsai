@@ -759,6 +759,7 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 .anime-type[data-type="冒険"] { background: #4b681e; }
 .anime-type[data-type="魔法"] { background: #684694; }
 .anime-type[data-type="アクション"] { background: #9a4a22; }
+.anime-type[data-type="ケモノ"] { background: #8b405c; }
 
 @media (max-width: 39.99rem) {
   .anime-list li {
