@@ -749,3 +749,7 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 }
 .anime-list a { font: 1.1rem/1.5 var(--pixel); }
 .anime-type { color: var(--green); font: .82rem/1.5 var(--pixel); }
+.anime-type[data-type="未来演算"] { color: #8cdfef; }
+.anime-type[data-type="異界探訪"] { color: #c4ed8c; }
+.anime-type[data-type="魔法展開"] { color: #d7b2ff; }
+.anime-type[data-type="都市制圧"] { color: #ffc090; }
