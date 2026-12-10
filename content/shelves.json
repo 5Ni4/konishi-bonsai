@@ -3,32 +3,63 @@
     {
       "title": "コードギアス",
       "url": "https://www.sunrise-inc.co.jp/work/detail.php?cid=256",
-      "thumbnail": "anime-geass.webp"
+      "thumbnail": "anime-geass.webp",
+      "type": "絶対命令"
     },
     {
       "title": "ポケットモンスター（無印）",
       "url": "https://www.tv-tokyo.co.jp/anime/pokemon/pokemon/episodes/epipoke/",
-      "thumbnail": "anime-pokemon.webp"
+      "thumbnail": "anime-pokemon.webp",
+      "type": "冒険進化"
     },
     {
       "title": "カードキャプターさくら",
       "url": "https://ccsakura-official.com/anime/index.html",
-      "thumbnail": "manga-petals.webp"
+      "thumbnail": "manga-petals.webp",
+      "type": "封印解除"
     },
     {
       "title": "リトルウィッチアカデミア",
       "url": "https://littlewitchacademia.jp/tv1st/",
-      "thumbnail": "anime-witch-academia.webp"
+      "thumbnail": "anime-witch-academia.webp",
+      "type": "魔法開花"
     },
     {
       "title": "宝石の国",
       "url": "https://www.mbs.jp/land-of-the-lustrous/",
-      "thumbnail": "manga-crystals.webp"
+      "thumbnail": "manga-crystals.webp",
+      "type": "結晶共鳴"
     },
     {
       "title": "魔法使いの嫁",
       "url": "https://www.witstudio.co.jp/works/mahoyome",
-      "thumbnail": "anime-magus.webp"
+      "thumbnail": "anime-magus.webp",
+      "type": "妖精契約"
+    },
+    {
+      "title": "フールナイト",
+      "url": "https://www.foolnight.com/",
+      "type": "転花覚醒"
+    },
+    {
+      "title": "リコリス・リコイル",
+      "url": "https://lycoris-recoil.com/",
+      "type": "双花連撃"
+    },
+    {
+      "title": "BEASTARS",
+      "url": "https://bst-anime.com/",
+      "type": "本能共鳴"
+    },
+    {
+      "title": "ソウルイーター",
+      "url": "https://www.bones.co.jp/work/soul-eater/",
+      "type": "魂の共鳴"
+    },
+    {
+      "title": "BNA ビー・エヌ・エー",
+      "url": "https://bna-anime.com/",
+      "type": "獣化変幻"
     }
   ],
   "manga": [

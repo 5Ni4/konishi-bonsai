@@ -730,3 +730,22 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   opacity: 1;
 }
 .timeline-shelf .pick-tile-image .pick-title { font-size: clamp(.72rem, 2.2vw, .88rem); }
+
+.anime-list {
+  max-width: 42rem;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.anime-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .2rem 1rem;
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.anime-list a { font: 1.1rem/1.5 var(--pixel); }
+.anime-type { color: var(--green); font: .82rem/1.5 var(--pixel); }

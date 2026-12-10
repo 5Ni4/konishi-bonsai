@@ -36,7 +36,7 @@ PAGES = {
     "other": ("SONOTA", "other"),
 }
 SHELF_PAGES = {"books", "anime", "manga", "drama", "films", "games", "other"}
-OPEN_SHELF_TABS = {"music", "videos"}
+OPEN_SHELF_TABS = {"music", "videos", "anime"}
 ROMANIZED_PAGES = SHELF_PAGES | {"music", "videos"}
 SECTIONS = {
     "bonsai": "最近見たもの、聴いたものと、いま好きなもの。",
@@ -250,6 +250,13 @@ def render_collection(page, data):
         entries = data.get("shelves", {}).get(page, [])
         if not entries:
             return '<p class="empty">ゲームはこれから追加します。</p>' if page == "games" else '<p class="empty">準備中です。</p>'
+        if page == "anime":
+            rows = [
+                f'<li><a href="{escape(entry["url"])}">{escape(entry["title"])}</a>'
+                f'<span class="anime-type">TYPE / {escape(entry.get("type", ""))}</span></li>'
+                for entry in entries
+            ]
+            return '<ul class="anime-list" role="list">\n' + "\n".join(rows) + '</ul>'
         tiles = [
             render_tile(
                 entry["title"], url=entry["url"], creator=entry.get("creator", ""), note=entry.get("note", ""),
@@ -344,7 +351,7 @@ def main():
             if not isinstance(entries, list):
                 raise ValueError("棚の作品は配列で指定してください")
             for entry in entries:
-                if (not isinstance(entry, dict) or entry.keys() - {"title", "creator", "note", "url", "thumbnail"}
+                if (not isinstance(entry, dict) or entry.keys() - {"title", "creator", "note", "url", "thumbnail", "type"}
                         or not isinstance(entry.get("title"), str) or not entry["title"].strip()
                         or not all(isinstance(value, str) for value in entry.values())
                         or not re.fullmatch(r"https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?:[/?#][^\s]*)?", entry.get("url", ""))):
