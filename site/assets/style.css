@@ -750,7 +750,7 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 .anime-type {
   max-width: 100%;
   padding: .22rem .65rem;
-  border-radius: .25rem;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 2px 4px, 2px 2px, 4px 2px);
   background: #424a56;
   color: #fff;
   font: .82rem/1.5 var(--pixel);
