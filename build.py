@@ -369,7 +369,7 @@ def main():
         '<div class="track-guide-portrait" data-portrait="tv" hidden>'
         '<img src="../assets/talking-tv.webp" alt="" width="32" height="32"></div>'
     )
-    timeline_preparation = (source / "timeline-preparation.html").read_text(encoding="utf-8")
+    section_preparation = (source / "section-preparation.html").read_text(encoding="utf-8")
     style_revision = sha256((source / "assets" / "style.css").read_bytes()).hexdigest()[:12]
     jukebox_revision = sha256((source / "assets" / "jukebox.js").read_bytes()).hexdigest()[:12]
     dialogue_revision = sha256((source / "assets" / "track-dialogue.js").read_bytes()).hexdigest()[:12]
@@ -390,10 +390,10 @@ def main():
         elif key in SECTIONS:
             if key == "bonsai":
                 contents = render_shelf_links(prefix)
-            elif key == "timeline":
-                contents = render_timeline(data) if SHOW_TIMELINE else timeline_preparation
+            elif key == "timeline" and SHOW_TIMELINE:
+                contents = render_timeline(data)
             else:
-                contents = '<p class="empty">掲載準備中です。</p>'
+                contents = section_preparation
             body = section.replace("{{HEADING}}", heading).replace(
                 "{{SUMMARY}}", SECTIONS[key]
             ).replace("{{CONTENTS}}", contents)

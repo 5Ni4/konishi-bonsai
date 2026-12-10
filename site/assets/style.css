@@ -416,8 +416,8 @@ button.pick-tile { cursor: pointer; font: inherit; }
 a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline; }
 .note { margin: .4rem 0 0; color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; white-space: pre-wrap; }
 .empty { margin: 0; color: var(--muted); }
-.timeline-preparation { display: flex; align-items: center; gap: .8rem; }
-.timeline-preparation img { display: block; image-rendering: pixelated; }
+.section-preparation { display: flex; align-items: center; gap: .8rem; }
+.section-preparation img { display: block; image-rendering: pixelated; }
 
 .track-guide-ready .pick .note { display: none; }
 .track-guide {
@@ -437,6 +437,7 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 .page-videos .track-guide { margin-top: auto; padding-top: .75rem; }
 .page-videos .pick { position: relative; }
 .track-dialogue-trigger {
+  display: none;
   position: absolute;
   z-index: 1;
   inset: .4rem auto auto .4rem;
