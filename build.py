@@ -390,7 +390,8 @@ def main():
         scripts = []
         if key == "music":
             scripts.append(f'<script defer src="../assets/jukebox.js?v={jukebox_revision}"></script>')
-            scripts.append(f'<script defer src="../assets/now-playing.js?v={now_playing_revision}"></script>')
+        if key != "home":
+            scripts.append(f'<script defer src="{prefix}assets/now-playing.js?v={now_playing_revision}"></script>')
         if key in SHELF_CAPTIONS:
             scripts.append(dialogue_script)
         if key == "home":
@@ -432,7 +433,7 @@ def main():
                 "{{NAVIGATION}}",
                 render_navigation(SECTIONS, key, prefix, parent="bonsai" if key in SHELF_CAPTIONS else None),
             )
-            .replace("{{NOW_PLAYING}}", now_playing if key == "music" else "")
+            .replace("{{NOW_PLAYING}}", now_playing if key != "home" else "")
             .replace("{{SCRIPT}}", "\n  ".join(scripts))
         )
         destination = output / folder
