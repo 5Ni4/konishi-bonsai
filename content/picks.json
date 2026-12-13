@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-13",
   "youtube": [
     {
       "title": "「永遠のファミレス」でうだうだするゲーム｜ファミレスを享受せよ #1",
@@ -65,6 +65,18 @@
       "title": "「バッハの旋律を夜に聴いたせいです。」MV",
       "creator": "サカナクション",
       "url": "https://www.youtube.com/watch?v=DHMhz2Adois",
+      "category": "music"
+    },
+    {
+      "title": "「ミュージック」MV",
+      "creator": "サカナクション",
+      "url": "https://www.youtube.com/watch?v=z2TNnnQbGJs",
+      "category": "music"
+    },
+    {
+      "title": "「アルクアラウンド」MV",
+      "creator": "サカナクション",
+      "url": "https://www.youtube.com/watch?v=cADu9rtlZGQ",
       "category": "music"
     }
   ],
