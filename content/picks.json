@@ -126,6 +126,12 @@
       "creator": "サカナクション",
       "url": "https://www.youtube.com/watch?v=NIOiwV1qj-k",
       "category": "music"
+    },
+    {
+      "title": "「八月、某、月明かり」MV",
+      "creator": "ヨルシカ",
+      "url": "https://www.youtube.com/watch?v=Vs5NViM8TSY",
+      "category": "music"
     }
   ],
   "spotify": [
@@ -139,6 +145,36 @@
       "title": "ポスト春",
       "creator": "ヨルシカ",
       "url": "https://open.spotify.com/track/5A82kTVYFGf6nVXlqpcJxp",
+      "thumbnail": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02872720120ae663afd14b77b3"
+    },
+    {
+      "title": "レプリカント",
+      "creator": "ヨルシカ",
+      "url": "https://open.spotify.com/track/4QJndoYmN9io3P7l3dAGyt",
+      "thumbnail": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e022794743c6eb13addc2b01420"
+    },
+    {
+      "title": "負け犬にアンコールはいらない",
+      "creator": "ヨルシカ",
+      "url": "https://open.spotify.com/track/1fooGB6yJLKiOk8jW3thn6",
+      "thumbnail": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0228b535c92629e3c8d20ec242"
+    },
+    {
+      "title": "うめき",
+      "creator": "ヨルシカ",
+      "url": "https://open.spotify.com/track/5KJNBojaUGEfEEdqQ5InQS",
+      "thumbnail": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02872720120ae663afd14b77b3"
+    },
+    {
+      "title": "花も騒めく",
+      "creator": "ヨルシカ",
+      "url": "https://open.spotify.com/track/5IqdmPAkcUVKrKgShlBKRR",
+      "thumbnail": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02872720120ae663afd14b77b3"
+    },
+    {
+      "title": "魔性",
+      "creator": "ヨルシカ",
+      "url": "https://open.spotify.com/track/3fHEu6oWkIQKl6llskFvSQ",
       "thumbnail": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02872720120ae663afd14b77b3"
     }
   ],
