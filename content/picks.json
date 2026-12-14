@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "youtube": [
     {
       "title": "「永遠のファミレス」でうだうだするゲーム｜ファミレスを享受せよ #1",
@@ -132,6 +132,18 @@
       "creator": "ヨルシカ",
       "url": "https://www.youtube.com/watch?v=Vs5NViM8TSY",
       "category": "music"
+    },
+    {
+      "title": "「春雷」MV",
+      "creator": "米津玄師",
+      "url": "https://www.youtube.com/watch?v=zkNzxsaCunU",
+      "category": "music"
+    },
+    {
+      "title": "「orion」MV",
+      "creator": "米津玄師",
+      "url": "https://www.youtube.com/watch?v=lzAyrgSqeeE",
+      "category": "music"
     }
   ],
   "spotify": [
@@ -182,6 +194,12 @@
       "creator": "ヨルシカ",
       "url": "https://open.spotify.com/track/3fHEu6oWkIQKl6llskFvSQ",
       "thumbnail": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02872720120ae663afd14b77b3"
+    },
+    {
+      "title": "Blue Jasmine",
+      "creator": "米津玄師",
+      "url": "https://open.spotify.com/track/3IzGYNIVbV5poQURuMWzkb",
+      "thumbnail": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02f840731c1b6e8d1843f9e101"
     }
   ],
   "characters": [
