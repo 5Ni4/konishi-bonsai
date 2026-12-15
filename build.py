@@ -337,7 +337,6 @@ def render_live_history():
         'aria-controls="live-dialog" '
         f'data-live="{escape(json.dumps(entry, ensure_ascii=False), quote=True)}">'
         f'<strong>{escape(entry.get("title", entry["artist"]))}</strong>'
-        f'<span>{escape(entry["venue"])} · {escape(entry["detail"])}</span>'
         '<span class="live-card-arrow" aria-hidden="true">↗</span></button></li>'
         for entry in entries
     )
