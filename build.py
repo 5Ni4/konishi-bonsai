@@ -253,6 +253,7 @@ def render_collection(page, data):
         if page == "anime":
             rows = [
                 f'<li><a href="{escape(entry["url"])}">{escape(entry["title"])}</a>'
+                + (f'<span class="anime-year">{escape(entry["year"])} {escape(entry.get("release", ""))}</span>' if entry.get("year") else '') +
                 f'<span class="anime-type" data-type="{escape(entry.get("type", ""))}">'
                 f'{escape(entry.get("type", ""))}</span></li>'
                 for entry in entries
@@ -382,7 +383,7 @@ def main():
             if not isinstance(entries, list):
                 raise ValueError("棚の作品は配列で指定してください")
             for entry in entries:
-                if (not isinstance(entry, dict) or entry.keys() - {"title", "creator", "note", "url", "thumbnail", "type"}
+                if (not isinstance(entry, dict) or entry.keys() - {"title", "creator", "note", "url", "thumbnail", "type", "year", "release"}
                         or not isinstance(entry.get("title"), str) or not entry["title"].strip()
                         or not all(isinstance(value, str) for value in entry.values())
                         or not re.fullmatch(r"https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?:[/?#][^\s]*)?", entry.get("url", ""))):

@@ -4,62 +4,74 @@
       "title": "コードギアス",
       "url": "https://www.sunrise-inc.co.jp/work/detail.php?cid=256",
       "thumbnail": "anime-geass.webp",
-      "type": "SF"
+      "type": "SF",
+      "year": "2006"
     },
     {
       "title": "ポケットモンスター（無印）",
       "url": "https://www.tv-tokyo.co.jp/anime/pokemon/pokemon/episodes/epipoke/",
       "thumbnail": "anime-pokemon.webp",
-      "type": "冒険"
+      "type": "冒険",
+      "year": "1997"
     },
     {
       "title": "カードキャプターさくら",
       "url": "https://ccsakura-official.com/anime/index.html",
       "thumbnail": "manga-petals.webp",
-      "type": "魔法"
+      "type": "魔法",
+      "year": "1998"
     },
     {
       "title": "リトルウィッチアカデミア",
       "url": "https://littlewitchacademia.jp/tv1st/",
       "thumbnail": "anime-witch-academia.webp",
-      "type": "魔法"
+      "type": "魔法",
+      "year": "2017"
     },
     {
       "title": "宝石の国",
       "url": "https://www.mbs.jp/land-of-the-lustrous/",
       "thumbnail": "manga-crystals.webp",
-      "type": "冒険"
+      "type": "冒険",
+      "year": "2017"
     },
     {
       "title": "魔法使いの嫁",
       "url": "https://www.witstudio.co.jp/works/mahoyome",
       "thumbnail": "anime-magus.webp",
-      "type": "魔法"
+      "type": "魔法",
+      "year": "2017"
     },
     {
       "title": "フールナイト",
       "url": "https://www.foolnight.com/",
-      "type": "SF"
+      "type": "SF",
+      "year": "2026",
+      "release": "配信"
     },
     {
       "title": "リコリス・リコイル",
       "url": "https://lycoris-recoil.com/",
-      "type": "アクション"
+      "type": "アクション",
+      "year": "2022"
     },
     {
       "title": "BEASTARS",
       "url": "https://bst-anime.com/",
-      "type": "ケモノ"
+      "type": "ケモノ",
+      "year": "2019"
     },
     {
       "title": "ソウルイーター",
       "url": "https://www.bones.co.jp/work/soul-eater/",
-      "type": "冒険"
+      "type": "冒険",
+      "year": "2008"
     },
     {
       "title": "BNA ビー・エヌ・エー",
       "url": "https://bna-anime.com/",
-      "type": "ケモノ"
+      "type": "ケモノ",
+      "year": "2020"
     }
   ],
   "manga": [
