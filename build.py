@@ -367,7 +367,7 @@ def main():
     player = (source / "jukebox.html").read_text(encoding="utf-8").replace(
         "{{FEATURED}}", json.dumps(featured, ensure_ascii=False).replace("<", "\\u003c")
     )
-    now_playing_user = getenv("BONSAI_LISTENBRAINZ_USER", "").strip()
+    now_playing_user = getenv("BONSAI_LISTENBRAINZ_USER", "524").strip() or "524"
     now_playing = (source / "now-playing.html").read_text(encoding="utf-8").replace(
         "{{LISTENBRAINZ_USER}}", escape(now_playing_user)
     )
