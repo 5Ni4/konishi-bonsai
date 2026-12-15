@@ -56,27 +56,21 @@ SHELF_CAPTIONS = {
     "favorite": "好きなキャラクターや作家",
 }
 
-# Original poster motifs, drawn from simple geometry; no third-party artwork.
-FILM_POSTERS = {
-    "harbor": '<circle cx="67" cy="21" r="14"/><path d="M0 62 37 34l25 16 38-12v58H0z" opacity=".55"/><path d="M13 75h74M18 85h54M41 95h40" fill="none" stroke="currentColor" stroke-width="2"/><path d="m46 65 11-17v17zm-9 3h27l-5 4H42z"/>',
-    "broom": '<circle cx="36" cy="42" r="24" opacity=".35"/><path d="m13 82 68-44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="m13 82-8 13 18-6 14-17-7-3z"/><path d="m73 22 3 7 7 3-7 3-3 7-3-7-7-3 7-3zM86 64l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',
-    "rail": '<circle cx="72" cy="28" r="15" opacity=".48"/><path d="M0 66q24-11 48 0t52 0M0 79q24-11 48 0t52 0M23 108 48 71m30 37L54 71M42 83h18m-24 9h30m-38 9h45" fill="none" stroke="currentColor" stroke-width="2"/><path d="M0 56h28v9H0z" opacity=".5"/>',
-    "comet": '<path d="M8 83 84 18 29 89z" opacity=".3"/><path d="M20 82 84 18 31 75z"/><circle cx="21" cy="81" r="4"/><path d="m67 55 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><circle cx="27" cy="24" r="2"/><circle cx="45" cy="54" r="1.4"/><circle cx="78" cy="92" r="2"/>',
-    "lantern": '<path d="M22 30h55M50 13v10M50 86v13M28 100h44" fill="none" stroke="currentColor" stroke-width="2"/><rect x="29" y="30" width="42" height="51" rx="18" opacity=".36"/><path d="M38 32c-5 16-5 32 0 47m24-47c5 16 5 32 0 47M50 30v50" fill="none" stroke="currentColor" stroke-width="2"/><path d="m18 49 2 4 4 2-4 2-2 4-2-4-4-2 4-2zm66 11 2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/>',
-}
+# Original pixel-art files; source: art/render_film_posters.py.
+FILM_POSTERS = {"harbor", "broom", "rail", "comet", "lantern"}
 
 
 def render_film_poster(entry):
     title = escape(entry["title"])
     url = escape(entry["url"])
     poster = entry.get("poster", "")
-    motif = FILM_POSTERS.get(poster)
-    if motif is None:
+    if poster not in FILM_POSTERS:
         return render_tile(entry["title"], url=entry["url"])
+    asset = f"film-pixel-{poster}.png"
+    revision = sha256((ROOT / "site" / "assets" / asset).read_bytes()).hexdigest()[:12]
     return (
         f'<li class="pick"><a class="pick-tile film-poster film-poster--{poster}" href="{url}">'
-        '<svg class="film-poster-art" viewBox="0 0 100 110" fill="currentColor" '
-        'aria-hidden="true" focusable="false">' + motif + '</svg>'
+        f'<img class="film-poster-art" src="../assets/{asset}?v={revision}" width="80" height="88" alt="">'
         f'<span class="pick-title film-poster-title">{title}</span>'
         '<span class="film-poster-arrow" aria-hidden="true">↗</span></a></li>'
     )
