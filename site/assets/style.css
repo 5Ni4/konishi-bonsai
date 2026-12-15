@@ -794,6 +794,11 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 .anime-type[data-type="魔法"] { background: #684694; }
 .anime-type[data-type="アクション"] { background: #9a4a22; }
 .anime-type[data-type="ケモノ"] { background: #8b405c; }
+.anime-type[data-type="群像劇"] { background: #395d78; }
+.anime-type[data-type="青春"] { background: #306a65; }
+.anime-type[data-type="妖怪"] { background: #765087; }
+.anime-type[data-type="創作"] { background: #82502c; }
+.anime-type[data-type="音楽"] { background: #874368; }
 
 @media (max-width: 39.99rem) {
   .anime-list li {
