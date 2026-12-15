@@ -162,6 +162,54 @@
       "url": "https://bocchi.rocks/tv/",
       "type": "音楽",
       "year": "2022"
+    },
+    {
+      "title": "スキップとローファー",
+      "url": "https://skip-and-loafer.com/1st/index.html",
+      "type": "青春",
+      "year": "2023"
+    },
+    {
+      "title": "サマータイムレンダ",
+      "url": "https://summertime-anime.com/",
+      "type": "ミステリー",
+      "year": "2022"
+    },
+    {
+      "title": "かぐや様は告らせたい",
+      "url": "https://kaguya.love/1st/onair/",
+      "type": "青春",
+      "year": "2019"
+    },
+    {
+      "title": "ハイキュー!!",
+      "url": "https://haikyu.jp/",
+      "type": "スポーツ",
+      "year": "2014"
+    },
+    {
+      "title": "SPY×FAMILY",
+      "url": "https://spy-family.net/tvseries/",
+      "type": "アクション",
+      "year": "2022"
+    },
+    {
+      "title": "進撃の巨人",
+      "url": "https://www.shingeki.tv/season1/",
+      "type": "アクション",
+      "year": "2013"
+    },
+    {
+      "title": "チェンソーマン",
+      "url": "https://www.chainsawman.dog/tvseries/",
+      "type": "アクション",
+      "year": "2022"
+    },
+    {
+      "title": "呪術廻戦",
+      "url": "https://jujutsukaisen.jp/",
+      "type": "アクション",
+      "year": "2020"
     }
   ],
   "manga": [

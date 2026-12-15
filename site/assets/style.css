@@ -799,6 +799,8 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 .anime-type[data-type="妖怪"] { background: #765087; }
 .anime-type[data-type="創作"] { background: #82502c; }
 .anime-type[data-type="音楽"] { background: #874368; }
+.anime-type[data-type="スポーツ"] { background: #74521f; }
+.anime-type[data-type="ミステリー"] { background: #554b83; }
 
 @media (max-width: 39.99rem) {
   .anime-list li {
