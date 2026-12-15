@@ -70,7 +70,7 @@ def render_film_poster(entry):
     revision = sha256((ROOT / "site" / "assets" / asset).read_bytes()).hexdigest()[:12]
     return (
         f'<li class="pick"><a class="pick-tile film-poster film-poster--{poster}" href="{url}">'
-        f'<img class="film-poster-art" src="../assets/{asset}?v={revision}" width="128" height="168" alt="">'
+        f'<img class="film-poster-art" src="../assets/{asset}?v={revision}" width="88" height="116" alt="">'
         f'<span class="pick-title film-poster-title">{title}</span>'
         '<span class="film-poster-arrow" aria-hidden="true">↗</span></a></li>'
     )
