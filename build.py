@@ -306,9 +306,9 @@ def render_live_history():
         + '</li>' for entry in entries
     )
     return ('<div class="live-history">'
-            '<button type="button" class="live-card" aria-haspopup="dialog" aria-controls="live-dialog" aria-label="LIVE 参戦歴を見る">'
-            '<img src="../assets/live-guitar-pixel.png" alt="" width="34" height="64">'
-            '<span class="live-speech" aria-hidden="true">LIVE 参戦歴みるか？</span></button>'
+            '<button type="button" class="live-card" aria-haspopup="dialog" aria-controls="live-dialog" aria-label="LIVE 参戦歴はこちら">'
+            '<img src="../assets/live-guitar-instrument.webp" alt="" width="34" height="64">'
+            '<span class="live-speech" aria-hidden="true">LIVE 参戦歴はこちら</span></button>'
             '<dialog id="live-dialog" aria-labelledby="live-dialog-title">'
             '<div class="live-dialog-top"><h2 id="live-dialog-title">LIVE 参戦歴</h2>'
             '<form method="dialog"><button aria-label="閉じる">×</button></form></div>'
