@@ -338,14 +338,14 @@ def render_live_history():
         + "".join(f'<p>{escape(entry[key])}</p>' for key in ("date", "note") if key in entry)
         + '</li>' for entry in entries
     )
-    return ('<section class="live-history" aria-labelledby="live-history-title">'
-            '<h2 id="live-history-title">LIVE <span>参戦歴</span></h2>'
-            '<button type="button" class="live-card" aria-haspopup="dialog" aria-controls="live-dialog">'
-            '参戦歴を見る <span class="live-card-arrow" aria-hidden="true">↗</span></button>'
+    return ('<div class="live-history">'
+            '<button type="button" class="live-card" aria-haspopup="dialog" aria-controls="live-dialog" aria-label="LIVE 参戦歴を見る">'
+            '<img src="../assets/live-guitar.png" alt="" width="80" height="80">'
+            '<span>LIVE</span></button>'
             '<dialog id="live-dialog" aria-labelledby="live-dialog-title">'
             '<div class="live-dialog-top"><h2 id="live-dialog-title">LIVE 参戦歴</h2>'
             '<form method="dialog"><button aria-label="閉じる">×</button></form></div>'
-            f'<ul class="live-dialog-list" role="list">{rows}</ul></dialog></section>')
+            f'<ul class="live-dialog-list" role="list">{rows}</ul></dialog></div>')
 
 
 def main():
