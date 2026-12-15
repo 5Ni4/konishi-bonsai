@@ -268,16 +268,34 @@
   ],
   "films": [
     {
+      "title": "コクリコ坂から",
+      "url": "https://www.ghibli.jp/works/kokurikozaka/"
+    },
+    {
+      "title": "魔女の宅急便",
+      "url": "https://www.ghibli.jp/works/majo/"
+    },
+    {
+      "title": "千と千尋の神隠し",
+      "url": "https://www.ghibli.jp/works/chihiro/"
+    },
+    {
+      "title": "君の名は。",
+      "url": "https://www.kiminona.com/"
+    },
+    {
       "title": "夜は短し歩けよ乙女",
       "url": "https://kurokaminootome.com/"
     },
     {
       "title": "超かぐや姫！",
-      "url": "https://www.cho-kaguyahime.com/"
+      "url": "https://www.cho-kaguyahime.com/",
+      "draft": true
     },
     {
       "title": "ペンギン・ハイウェイ",
-      "url": "https://penguin-highway.com/"
+      "url": "https://penguin-highway.com/",
+      "draft": true
     }
   ]
 }

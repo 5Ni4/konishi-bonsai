@@ -14,6 +14,8 @@ ONGAKUのPICK UPは `content/featured.json` の順に表示する。各項目に
 
 本人が選んだキャラクターは `characters`、作家さんは `creators` に追加する。項目は `name` と、必要に応じて公式ページへの `url`、本人のひとことや作品名を添える `note`。「最近のお気に入り」のタイルとして表示する。
 
+映画などの棚は `content/shelves.json` を編集する。掲載を保留する項目は `"draft": true` を付けると、サイトには表示しない。
+
 `python3 build.py` で公開用HTMLを生成する。`python3 -m http.server 8000 --directory dist` でプレビューを開ける。レビューを終えた変更を `main` に反映すると GitHub Actions がビルドし、GitHub Pages へ公開する。
 
 ドット書体は [DotGothic16](https://github.com/fontworks-fonts/DotGothic16) を使用。ライセンスは [SIL Open Font License](site/assets/dotgothic16-OFL.txt)。
