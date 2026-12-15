@@ -324,7 +324,8 @@ def render_live_history():
         return ""
     entries = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(entries, list) or not all(
-        isinstance(entry, dict) and entry.keys() == {"artist", "venue", "detail"}
+        isinstance(entry, dict) and {"artist", "venue", "detail"} <= entry.keys()
+        and not entry.keys() - {"artist", "venue", "detail", "title", "date", "note"}
         and all(isinstance(value, str) and value.strip() for value in entry.values())
         for entry in entries
     ):
@@ -332,13 +333,23 @@ def render_live_history():
     if not entries:
         return ""
     rows = "".join(
-        f'<li><strong>{escape(entry["artist"])}</strong>'
-        f'<span>{escape(entry["venue"])} · {escape(entry["detail"])}</span></li>'
+        '<li><button type="button" class="live-card" aria-haspopup="dialog" '
+        'aria-controls="live-dialog" '
+        f'data-live="{escape(json.dumps(entry, ensure_ascii=False), quote=True)}">'
+        f'<strong>{escape(entry["artist"])}</strong>'
+        f'<span>{escape(entry["venue"])} · {escape(entry["detail"])}</span>'
+        '<span class="live-card-arrow" aria-hidden="true">↗</span></button></li>'
         for entry in entries
     )
     return ('<section class="live-history" aria-labelledby="live-history-title">'
             '<h2 id="live-history-title">LIVE <span>参戦歴</span></h2>'
-            f'<ul role="list">{rows}</ul></section>')
+            f'<ul role="list">{rows}</ul>'
+            '<dialog id="live-dialog" aria-labelledby="live-dialog-title">'
+            '<div class="live-dialog-top"><span>LIVE 参戦歴</span>'
+            '<form method="dialog"><button aria-label="閉じる">×</button></form></div>'
+            '<h3 id="live-dialog-title"></h3>'
+            '<p id="live-dialog-location"></p><p id="live-dialog-date" hidden></p>'
+            '<p id="live-dialog-note" hidden></p></dialog></section>')
 
 
 def main():
@@ -404,6 +415,7 @@ def main():
     style_revision = sha256((source / "assets" / "style.css").read_bytes()).hexdigest()[:12]
     jukebox_revision = sha256((source / "assets" / "jukebox.js").read_bytes()).hexdigest()[:12]
     dialogue_revision = sha256((source / "assets" / "track-dialogue.js").read_bytes()).hexdigest()[:12]
+    live_revision = sha256((source / "assets" / "live-history.js").read_bytes()).hexdigest()[:12]
     dialogue_script = f'<script defer src="../assets/track-dialogue.js?v={dialogue_revision}"></script>'
     shelf_tabs = tuple(key for key in SHELF_CAPTIONS if key != "favorite")
     shutil.copytree(source / "assets", output / "assets", dirs_exist_ok=True)
@@ -413,6 +425,7 @@ def main():
         scripts = []
         if key == "music":
             scripts.append(f'<script defer src="../assets/jukebox.js?v={jukebox_revision}"></script>')
+            scripts.append(f'<script defer src="../assets/live-history.js?v={live_revision}"></script>')
         if key != "home":
             scripts.append(f'<script defer src="{prefix}assets/now-playing.js?v={now_playing_revision}"></script>')
         if key in SHELF_CAPTIONS:
