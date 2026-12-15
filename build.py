@@ -57,7 +57,7 @@ SHELF_CAPTIONS = {
 }
 
 # The 32-color film-pixel-*.png files in site/assets are the original artwork.
-FILM_POSTERS = {"harbor", "broom", "rail", "comet", "lantern"}
+FILM_POSTERS = {"harbor", "broom", "rail", "comet", "lantern", "summer"}
 
 
 def render_film_poster(entry):
