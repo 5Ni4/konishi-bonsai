@@ -447,8 +447,8 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 .live-dialog-list li { padding: .7rem 0; border-top: 1px solid var(--line); }
 .live-dialog-top form { margin: 0; }
 .live-dialog-top button { width: 2.5rem; height: 2.5rem; border: 1px solid var(--line); background: transparent; color: var(--green); font-size: 1.5rem; cursor: pointer; }
-#live-dialog h3 { margin: 1rem 0 .3rem; font-size: 1.5rem; }
-#live-dialog p { margin: .4rem 0; color: var(--muted); white-space: pre-wrap; }
+#live-dialog h3 { margin: 1rem 0 .3rem; font: 400 1.5rem/1.45 var(--pixel); overflow-wrap: anywhere; }
+#live-dialog p { margin: .4rem 0; color: var(--muted); font: 400 1rem/1.7 var(--pixel); overflow-wrap: anywhere; white-space: pre-wrap; }
 .section-preparation { display: flex; align-items: center; gap: .8rem; }
 .section-preparation img { display: block; image-rendering: pixelated; }
 
