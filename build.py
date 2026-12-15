@@ -333,22 +333,19 @@ def render_live_history():
     if not entries:
         return ""
     rows = "".join(
-        '<li><button type="button" class="live-card" aria-haspopup="dialog" '
-        'aria-controls="live-dialog" '
-        f'data-live="{escape(json.dumps(entry, ensure_ascii=False), quote=True)}">'
-        f'<strong>{escape(entry.get("title", entry["artist"]))}</strong>'
-        '<span class="live-card-arrow" aria-hidden="true">↗</span></button></li>'
-        for entry in entries
+        f'<li><h3>{escape(entry.get("title", entry["artist"]))}</h3>'
+        f'<p>{escape(entry["artist"])} · {escape(entry["venue"])} · {escape(entry["detail"])}</p>'
+        + "".join(f'<p>{escape(entry[key])}</p>' for key in ("date", "note") if key in entry)
+        + '</li>' for entry in entries
     )
     return ('<section class="live-history" aria-labelledby="live-history-title">'
             '<h2 id="live-history-title">LIVE <span>参戦歴</span></h2>'
-            f'<ul role="list">{rows}</ul>'
+            '<button type="button" class="live-card" aria-haspopup="dialog" aria-controls="live-dialog">'
+            '参戦歴を見る <span class="live-card-arrow" aria-hidden="true">↗</span></button>'
             '<dialog id="live-dialog" aria-labelledby="live-dialog-title">'
-            '<div class="live-dialog-top"><span>LIVE 参戦歴</span>'
+            '<div class="live-dialog-top"><h2 id="live-dialog-title">LIVE 参戦歴</h2>'
             '<form method="dialog"><button aria-label="閉じる">×</button></form></div>'
-            '<h3 id="live-dialog-title"></h3>'
-            '<p id="live-dialog-location"></p><p id="live-dialog-date" hidden></p>'
-            '<p id="live-dialog-note" hidden></p></dialog></section>')
+            f'<ul class="live-dialog-list" role="list">{rows}</ul></dialog></section>')
 
 
 def main():
