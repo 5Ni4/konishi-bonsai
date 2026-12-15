@@ -340,8 +340,7 @@ def render_live_history():
     )
     return ('<div class="live-history">'
             '<button type="button" class="live-card" aria-haspopup="dialog" aria-controls="live-dialog" aria-label="LIVE 参戦歴を見る">'
-            '<img src="../assets/live-guitar.png" alt="" width="80" height="80">'
-            '<span>LIVE</span></button>'
+            '<img src="../assets/live-guitar.png" alt="" width="80" height="80"></button>'
             '<dialog id="live-dialog" aria-labelledby="live-dialog-title">'
             '<div class="live-dialog-top"><h2 id="live-dialog-title">LIVE 参戦歴</h2>'
             '<form method="dialog"><button aria-label="閉じる">×</button></form></div>'

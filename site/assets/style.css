@@ -421,6 +421,16 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 .live-card { display: inline-flex; align-items: center; min-height: 44px; gap: .1rem; padding: 0 .35rem 0 0; border: 1px solid transparent; background: transparent; color: var(--muted); font: 1rem/1.2 var(--pixel); cursor: pointer; }
 .live-card img { display: block; width: 80px; height: 80px; object-fit: contain; image-rendering: pixelated; }
 .live-card:hover, .live-card:focus-visible { border-color: var(--line); color: var(--green); }
+@media (prefers-reduced-motion: no-preference) {
+  .live-card:hover img, .live-card:focus-visible img {
+    transform-origin: 50% 85%;
+    animation: live-guitar-rock .55s steps(3, end) infinite alternate;
+  }
+}
+@keyframes live-guitar-rock {
+  from { transform: rotate(-7deg); }
+  to { transform: rotate(7deg); }
+}
 #live-dialog { width: min(30rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto; padding: 1.25rem; border: 1px solid var(--green); background: var(--panel); color: var(--text); box-shadow: 5px 5px 0 #354923; }
 #live-dialog::backdrop { background: rgb(0 0 0 / .72); }
 .live-dialog-top { display: flex; align-items: center; justify-content: space-between; color: var(--green); font: .9rem/1.4 var(--pixel); }
