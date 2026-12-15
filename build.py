@@ -56,7 +56,7 @@ SHELF_CAPTIONS = {
     "favorite": "好きなキャラクターや作家",
 }
 
-# Original pixel-art files; source: art/render_film_posters.py.
+# The 32-color film-pixel-*.png files in site/assets are the original artwork.
 FILM_POSTERS = {"harbor", "broom", "rail", "comet", "lantern"}
 
 
@@ -70,7 +70,7 @@ def render_film_poster(entry):
     revision = sha256((ROOT / "site" / "assets" / asset).read_bytes()).hexdigest()[:12]
     return (
         f'<li class="pick"><a class="pick-tile film-poster film-poster--{poster}" href="{url}">'
-        f'<img class="film-poster-art" src="../assets/{asset}?v={revision}" width="80" height="88" alt="">'
+        f'<img class="film-poster-art" src="../assets/{asset}?v={revision}" width="44" height="58" alt="">'
         f'<span class="pick-title film-poster-title">{title}</span>'
         '<span class="film-poster-arrow" aria-hidden="true">↗</span></a></li>'
     )

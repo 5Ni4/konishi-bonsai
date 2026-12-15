@@ -1,9 +1,12 @@
-"""Original 80×88 pixel-art scenes; regenerate from repository root with Pillow."""
+"""Render the 80×88 posters from 52ddf46 beside this script for comparison.
+
+The current EIGA artwork lives in site/assets and is edited as indexed PNGs.
+"""
 from pathlib import Path
 from random import Random
 from PIL import Image, ImageDraw
 
-OUT = Path(__file__).resolve().parents[1] / 'site/assets'
+OUT = Path(__file__).resolve().parent
 W, H = 80, 88
 r = Random(524)
 def scene(waterline, bands):
