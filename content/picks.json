@@ -2,9 +2,15 @@
   "updated": "2026-12-16",
   "youtube": [
     {
-      "title": "「COLORS」MV（Short Ver.）",
+      "title": "「プラチナ」歌ってみた",
+      "creator": "ダズビー",
+      "url": "https://www.youtube.com/watch?v=M7PIyyGYNO0",
+      "category": "music"
+    },
+    {
+      "title": "「COLORS」 / THE FIRST TAKE",
       "creator": "FLOW",
-      "url": "https://www.youtube.com/watch?v=B5mySEakSRM",
+      "url": "https://www.youtube.com/watch?v=t4r9boEAlZk",
       "category": "music"
     },
     {
@@ -255,6 +261,12 @@
     }
   ],
   "spotify": [
+    {
+      "title": "プラチナ",
+      "creator": "坂本真綾",
+      "url": "https://open.spotify.com/track/1OugCc4G4lXxSrDXahmdXL",
+      "thumbnail": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02c9d5b0a7dc4e8a1dbcf0bb59"
+    },
     {
       "title": "三日月サンセット -Rearrange 2020-",
       "creator": "サカナクション",
