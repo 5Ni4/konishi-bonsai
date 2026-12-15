@@ -1,12 +1,21 @@
 [
   {
     "artist": "米津玄師",
+    "title": "2017 LIVE / RESCUE",
     "venue": "東京",
-    "detail": "ワンマン"
+    "detail": "東京国際フォーラム ホールA"
   },
   {
     "artist": "米津玄師",
+    "title": "2022 TOUR / 変身",
     "venue": "大阪",
-    "detail": "公演（複数回）"
+    "detail": "大阪城ホール"
+  },
+  {
+    "artist": "米津玄師",
+    "title": "2025 TOUR / JUNK",
+    "venue": "大阪",
+    "detail": "京セラドーム大阪",
+    "date": "2025年2月15日・16日（両日）"
   }
 ]
