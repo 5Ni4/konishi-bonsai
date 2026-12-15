@@ -269,23 +269,28 @@
   "films": [
     {
       "title": "コクリコ坂から",
-      "url": "https://www.ghibli.jp/works/kokurikozaka/"
+      "url": "https://www.ghibli.jp/works/kokurikozaka/",
+      "poster": "harbor"
     },
     {
       "title": "魔女の宅急便",
-      "url": "https://www.ghibli.jp/works/majo/"
+      "url": "https://www.ghibli.jp/works/majo/",
+      "poster": "broom"
     },
     {
       "title": "千と千尋の神隠し",
-      "url": "https://www.ghibli.jp/works/chihiro/"
+      "url": "https://www.ghibli.jp/works/chihiro/",
+      "poster": "rail"
     },
     {
       "title": "君の名は。",
-      "url": "https://www.kiminona.com/"
+      "url": "https://www.kiminona.com/",
+      "poster": "comet"
     },
     {
       "title": "夜は短し歩けよ乙女",
-      "url": "https://kurokaminootome.com/"
+      "url": "https://kurokaminootome.com/",
+      "poster": "lantern"
     },
     {
       "title": "超かぐや姫！",

@@ -56,68 +56,39 @@ SHELF_CAPTIONS = {
     "favorite": "好きなキャラクターや作家",
 }
 
-# Original, decorative pixel art; no reference imagery or external assets.
-FILM_SCENES = {
-    "夜は短し歩けよ乙女": (
-        ("#141927", [(0,0,64,32)]),
-        ("#222941", [(0,21,64,11),(1,16,9,5),(5,12,3,6),(12,14,8,9),(48,16,8,9),(57,13,7,12)]),
-        ("#304054", [(0,25,64,7),(10,24,7,1),(19,28,8,1),(47,26,9,1)]),
-        ("#514151", [(26,9,15,12),(28,7,11,16),(24,12,19,6)]),
-        ("#8e5b4d", [(29,11,9,9),(27,13,13,5)]),
-        ("#0d121b", [(30,8,7,2),(29,10,9,2),(30,17,7,1),(33,18,1,10),(31,27,5,1)]),
-        ("#f0a35f", [(31,12,5,5),(4,18,2,2),(14,17,2,2),(51,18,2,2),(59,16,2,2),(30,29,7,1)]),
-        ("#ffe1a0", [(32,12,3,3),(8,6,1,1),(22,4,1,1),(47,7,1,1),(55,4,1,1),(41,9,1,1)]),
-    ),
-    "超かぐや姫！": (
-        ("#15122c", [(0,0,64,32)]),
-        ("#251844", [(0,19,64,13),(4,22,56,6),(13,25,38,5)]),
-        ("#54356c", [(27,3,11,22),(24,6,17,16),(22,9,21,10)]),
-        ("#ab7aba", [(29,5,7,17),(26,8,13,11),(24,11,17,5)]),
-        ("#fbd5a6", [(29,6,7,15),(27,8,11,11),(25,11,15,5)]),
-        ("#e3a8ac", [(27,14,3,3),(30,17,3,3),(35,11,3,2),(36,16,2,2)]),
-        ("#75599d", [(0,27,64,5),(5,20,2,8),(4,19,4,2),(13,23,2,6),(53,20,2,8),(54,18,4,2),(60,23,2,6)]),
-        ("#f4caeb", [(10,6,1,3),(9,7,3,1),(50,8,1,3),(49,9,3,1),(17,11,1,1),(45,4,1,1),(56,3,1,1),(20,22,1,1)]),
-    ),
-    "ペンギン・ハイウェイ": (
-        ("#a5d6d7", [(0,0,64,32)]),
-        ("#c1e8e3", [(0,6,64,3),(0,12,64,9),(2,25,60,3)]),
-        ("#e4f4e8", [(0,0,64,4),(4,5,13,2),(8,3,7,2),(43,7,15,2),(48,5,7,2),(0,22,64,3),(0,29,64,3)]),
-        ("#75b3bf", [(2,19,11,1),(10,20,13,1),(53,23,11,1),(45,26,8,1),(3,28,8,1),(48,12,13,1)]),
-        ("#427985", [(14,24,6,5),(22,19,5,4),(27,13,4,4),(35,10,4,3),(40,5,3,3),(47,3,2,2)]),
-        ("#315a68", [(13,23,2,2),(16,21,2,4),(19,22,2,3),(21,18,2,2),(24,17,1,3),(26,18,2,2),(27,12,1,2),(29,11,1,3),(31,12,1,2),(34,9,1,2),(36,8,1,3),(38,9,1,2),(42,4,1,2)]),
-        ("#f7f8df", [(2,13,2,1),(19,7,2,1),(50,16,2,1),(57,27,2,1),(34,25,1,1)]),
-    ),
+# Original poster motifs, drawn from simple geometry; no third-party artwork.
+FILM_POSTERS = {
+    "harbor": '<circle cx="67" cy="21" r="14"/><path d="M0 62 37 34l25 16 38-12v58H0z" opacity=".55"/><path d="M13 75h74M18 85h54M41 95h40" fill="none" stroke="currentColor" stroke-width="2"/><path d="m46 65 11-17v17zm-9 3h27l-5 4H42z"/>',
+    "broom": '<circle cx="36" cy="42" r="24" opacity=".35"/><path d="m13 82 68-44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="m13 82-8 13 18-6 14-17-7-3z"/><path d="m73 22 3 7 7 3-7 3-3 7-3-7-7-3 7-3zM86 64l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',
+    "rail": '<circle cx="72" cy="28" r="15" opacity=".48"/><path d="M0 66q24-11 48 0t52 0M0 79q24-11 48 0t52 0M23 108 48 71m30 37L54 71M42 83h18m-24 9h30m-38 9h45" fill="none" stroke="currentColor" stroke-width="2"/><path d="M0 56h28v9H0z" opacity=".5"/>',
+    "comet": '<path d="M8 83 84 18 29 89z" opacity=".3"/><path d="M20 82 84 18 31 75z"/><circle cx="21" cy="81" r="4"/><path d="m67 55 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><circle cx="27" cy="24" r="2"/><circle cx="45" cy="54" r="1.4"/><circle cx="78" cy="92" r="2"/>',
+    "lantern": '<path d="M22 30h55M50 13v10M50 86v13M28 100h44" fill="none" stroke="currentColor" stroke-width="2"/><rect x="29" y="30" width="42" height="51" rx="18" opacity=".36"/><path d="M38 32c-5 16-5 32 0 47m24-47c5 16 5 32 0 47M50 30v50" fill="none" stroke="currentColor" stroke-width="2"/><path d="m18 49 2 4 4 2-4 2-2 4-2-4-4-2 4-2zm66 11 2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/>',
 }
 
 
-def render_film_art(title):
-    layers = FILM_SCENES.get(title)
-    if layers is None:
-        return ""
-    pixels = "".join(
-        f'<g fill="{color}">' + "".join(
-            f'<rect x="{x}" y="{y}" width="{w}" height="{h}"/>'
-            for x, y, w, h in rectangles
-        ) + "</g>"
-        for color, rectangles in layers
-    )
+def render_film_poster(entry):
+    title = escape(entry["title"])
+    url = escape(entry["url"])
+    poster = entry.get("poster", "")
+    motif = FILM_POSTERS.get(poster)
+    if motif is None:
+        return render_tile(entry["title"], url=entry["url"])
     return (
-        '<svg class="film-art" width="64" height="32" viewBox="0 0 64 32" '
-        'shape-rendering="crispEdges" aria-hidden="true" focusable="false">'
-        + pixels + "</svg>"
+        f'<li class="pick"><a class="pick-tile film-poster film-poster--{poster}" href="{url}">'
+        '<svg class="film-poster-art" viewBox="0 0 100 110" fill="currentColor" '
+        'aria-hidden="true" focusable="false">' + motif + '</svg>'
+        f'<span class="pick-title film-poster-title">{title}</span>'
+        '<span class="film-poster-arrow" aria-hidden="true">↗</span></a></li>'
     )
 
 
-def render_tile(title, *, url="", creator="", note="", thumbnail="", anchor="", service="", art=""):
+def render_tile(title, *, url="", creator="", note="", thumbnail="", anchor="", service=""):
     label = f'<span class="pick-title">{escape(title)}</span>'
     attribution = f'<span class="creator">{escape(creator)}</span>' if creator else ""
     info = f'<span class="pick-info">{label}{attribution}</span>'
     if service:
         info = f'<span class="pick-service">{escape(service)}</span>{info}'
     tile_class = "pick-tile"
-    if art:
-        tile_class += " pick-tile-art"
-        info = art + info
     if thumbnail:
         tile_class += " pick-tile-image"
         if not service:
@@ -259,11 +230,12 @@ def render_collection(page, data):
                 for entry in entries
             ]
             return '<ul class="anime-list" role="list">\n' + "\n".join(rows) + '</ul>'
+        if page == "films":
+            return '<ul class="pick-list film-poster-list" role="list">\n' + "\n".join(map(render_film_poster, entries)) + "\n</ul>"
         tiles = [
             render_tile(
                 entry["title"], url=entry["url"], creator=entry.get("creator", ""), note=entry.get("note", ""),
                 thumbnail=local_thumbnail(entry),
-                art=render_film_art(entry["title"]) if page == "films" else "",
             )
             for entry in entries
         ]
@@ -379,14 +351,15 @@ def main():
         shelves = json.loads(shelf_file.read_text(encoding="utf-8"))
         if not isinstance(shelves, dict) or shelves.keys() - SHELF_PAGES:
             raise ValueError("本・アニメなどの棚のカテゴリを確認してください")
-        for entries in shelves.values():
+        for page, entries in shelves.items():
             if not isinstance(entries, list):
                 raise ValueError("棚の作品は配列で指定してください")
             for entry in entries:
-                if (not isinstance(entry, dict) or entry.keys() - {"title", "creator", "note", "url", "thumbnail", "type", "year", "release", "draft"}
+                if (not isinstance(entry, dict) or entry.keys() - {"title", "creator", "note", "url", "thumbnail", "type", "year", "release", "draft", "poster"}
                         or not isinstance(entry.get("title"), str) or not entry["title"].strip()
                         or not isinstance(entry.get("draft", False), bool)
                         or not all(isinstance(value, str) for key, value in entry.items() if key != "draft")
+                        or ("poster" in entry and (page != "films" or entry["poster"] not in FILM_POSTERS))
                         or not re.fullmatch(r"https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(?:[/?#][^\s]*)?", entry.get("url", ""))):
                     raise ValueError("棚の作品名・説明・リンクを確認してください")
         data["shelves"] = shelves
