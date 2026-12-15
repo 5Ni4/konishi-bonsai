@@ -416,6 +416,18 @@ button.pick-tile { cursor: pointer; font: inherit; }
 a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline; }
 .note { margin: .4rem 0 0; color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; white-space: pre-wrap; }
 .empty { margin: 0; color: var(--muted); }
+
+.live-history {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+.live-history h2 { margin: 0 0 .75rem; color: var(--green); font: 1.4rem/1.3 var(--pixel); }
+.live-history h2 span { font-size: .85rem; }
+.live-history ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.live-history li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .8rem; padding: .65rem .8rem; border: 1px solid var(--line); }
+.live-history li span { color: var(--muted); }
 .section-preparation { display: flex; align-items: center; gap: .8rem; }
 .section-preparation img { display: block; image-rendering: pixelated; }
 

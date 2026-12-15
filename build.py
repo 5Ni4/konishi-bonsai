@@ -318,6 +318,29 @@ def render_timeline(data):
     )
 
 
+def render_live_history():
+    path = ROOT / "content" / "live-history.json"
+    if not path.is_file():
+        return ""
+    entries = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(entries, list) or not all(
+        isinstance(entry, dict) and entry.keys() == {"artist", "venue", "detail"}
+        and all(isinstance(value, str) and value.strip() for value in entry.values())
+        for entry in entries
+    ):
+        raise ValueError("ライブ参戦歴のアーティスト、公演地、内容を確認してください")
+    if not entries:
+        return ""
+    rows = "".join(
+        f'<li><strong>{escape(entry["artist"])}</strong>'
+        f'<span>{escape(entry["venue"])} · {escape(entry["detail"])}</span></li>'
+        for entry in entries
+    )
+    return ('<section class="live-history" aria-labelledby="live-history-title">'
+            '<h2 id="live-history-title">LIVE <span>参戦歴</span></h2>'
+            f'<ul role="list">{rows}</ul></section>')
+
+
 def main():
     data = json.loads((ROOT / "content" / "picks.json").read_text(encoding="utf-8"))
     required_fields = {"updated", *PUBLIC_URLS}
@@ -418,6 +441,7 @@ def main():
                 .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ROMANIZED_PAGES else "")
                 .replace("{{UPDATED}}", updated_text if key not in SHELF_PAGES | {"favorite"} else "")
                 .replace("{{PLAYER}}", player if key == "music" else "")
+                .replace("{{LIVE_HISTORY}}", render_live_history() if key == "music" else "")
                 .replace("{{DIALOGUE}}", dialogue)
                 .replace("{{TILES}}", tiles)
             )
