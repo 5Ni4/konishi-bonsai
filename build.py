@@ -119,7 +119,8 @@ def render_pick(platform, pick, anchor):
 
 
 def validate_items(key, entries):
-    fields = {"title", "creator", "url", "note", "recent", "favorite", "music_last"}
+    flags = ("recent", "favorite", "music_first", "music_last")
+    fields = {"title", "creator", "url", "note", *flags}
     if key == "youtube":
         fields.add("category")
     if key == "spotify":
@@ -137,8 +138,8 @@ def validate_items(key, entries):
             thumbnail = entry["thumbnail"]
             if not isinstance(thumbnail, str) or not re.fullmatch(SPOTIFY_THUMBNAIL, thumbnail):
                 raise ValueError("Spotifyのジャケット画像URLを確認してください")
-        if not all(isinstance(entry.get(flag, False), bool) for flag in ("recent", "favorite", "music_last")):
-            raise ValueError("recent、favorite、music_last には真偽値を指定してください")
+        if not all(isinstance(entry.get(flag, False), bool) for flag in flags):
+            raise ValueError("recent、favorite、music_first、music_last には真偽値を指定してください")
         if not entry.get("recent", True) and not entry.get("favorite", False):
             raise ValueError("作品は「ONGAKU」「DOUGA」「最近のお気に入り」のいずれかに掲載してください")
 
@@ -260,7 +261,10 @@ def render_collection(page, data):
             if include:
                 picks.append((platform, entry, category))
     if page == "music":
-        picks = sorted(spread_music_picks(picks), key=lambda pick: pick[1].get("music_last", False))
+        picks = sorted(
+            spread_music_picks(picks),
+            key=lambda pick: (not pick[1].get("music_first", False), pick[1].get("music_last", False)),
+        )
 
     tiles = []
     remaining_anchors = VIDEO_CATEGORIES.copy()
