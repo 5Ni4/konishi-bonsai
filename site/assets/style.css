@@ -419,29 +419,66 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 
 .page-music .picks-header { justify-content: flex-start; align-items: center; }
 .page-music .picks-header .updated { margin-inline-start: auto; }
-.playlist-link {
+.playlist-trigger {
   display: inline-grid;
   justify-items: center;
   gap: .15rem;
   min-width: 44px;
   min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
   color: var(--muted);
   font: .68rem/1.2 var(--pixel);
-  text-decoration: none;
+  cursor: pointer;
 }
-.playlist-link:hover, .playlist-link:focus-visible { color: var(--green); }
-.playlist-link:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.playlist-trigger:hover, .playlist-trigger:focus-visible { color: var(--green); }
+.playlist-trigger:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
 .playlist-icon {
-  width: 3rem;
-  aspect-ratio: 480 / 585;
-  /* Frame the jukebox on the right side of the original sprite sheet. */
-  background: url("./playlist-sprites.webp") 75.73% 48.01% / 369.58% auto no-repeat;
+  display: block;
+  width: 4rem;
+  height: auto;
   image-rendering: pixelated;
-  mix-blend-mode: lighten;
+  /* Follow the stepped casing to hide the light matte outside the sprite. */
+  clip-path: polygon(
+    31.4% 6.2%, 68.6% 6.2%, 68.6% 8.7%, 71% 8.7%, 71% 11%, 73.6% 11%,
+    73.6% 13.6%, 75.8% 13.6%, 75.8% 90.4%, 74% 90.4%, 74% 93%, 71% 93%, 71% 95.7%,
+    29% 95.7%, 29% 93%, 26.6% 93%, 26.6% 90.4%, 24.2% 90.4%, 24.2% 13.6%,
+    26.6% 13.6%, 26.6% 11%, 29% 11%, 29% 8.7%, 31.4% 8.7%
+  );
 }
+.playlist-list { margin: .75rem 0 0; padding: 0; list-style: none; }
+.playlist-item {
+  display: grid;
+  grid-template-columns: clamp(5rem, 26vw, 8rem) minmax(0, 1fr);
+  align-items: center;
+  gap: .875rem;
+  padding-block: .875rem 0;
+  border-top: 1px solid var(--line);
+}
+.playlist-cover { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.playlist-details h3 {
+  margin: 0 0 .6rem;
+  color: var(--text);
+  font: 400 clamp(1.1rem, 4.5vw, 1.4rem)/1.45 var(--pixel);
+  overflow-wrap: anywhere;
+}
+.playlist-details .pixel-button { font-size: .84rem; padding-inline: .65rem; }
 .live-history { position: relative; }
 .live-card { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--muted); font: 1rem/1.2 var(--pixel); cursor: pointer; }
-.live-card img { display: block; width: 44px; height: auto; object-fit: contain; image-rendering: pixelated; }
+.live-portrait { position: relative; display: block; width: 3.5rem; }
+.live-portrait img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.live-portrait::after {
+  content: "";
+  position: absolute;
+  top: 68.7%;
+  left: 47.4%;
+  width: 6%;
+  height: 2.1%;
+  transform: translate(-50%, -50%);
+  background: #3b170e;
+  opacity: 0;
+}
 .live-card:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .live-speech { position: absolute; z-index: 5; top: calc(100% + .25rem); left: 50%; width: max-content; max-width: 80vw; padding: .5rem .65rem; border: 1px solid var(--green); background: #151d12; color: var(--text); font: .8rem/1.4 var(--pixel); opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(-50%); }
 .live-speech::before { content: ""; position: absolute; bottom: 100%; left: 50%; border: .35rem solid transparent; border-bottom-color: var(--green); transform: translateX(-50%); }
@@ -450,23 +487,19 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   .live-card:hover .live-speech { opacity: 1; visibility: visible; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .live-card:hover img, .live-card:focus-visible img {
-    transform-origin: 50% 85%;
-    animation: live-guitar-rock .55s steps(3, end) infinite alternate;
-  }
+  .live-card:focus-visible .live-portrait::after { animation: track-pot-speech 230ms steps(1, end) 7; }
 }
-@keyframes live-guitar-rock {
-  from { transform: rotate(-7deg); }
-  to { transform: rotate(7deg); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .live-card:hover .live-portrait::after { animation: track-pot-speech 230ms steps(1, end) 7; }
 }
-#live-dialog { width: min(30rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto; padding: 1.25rem; border: 1px solid var(--green); background: var(--panel); color: var(--text); box-shadow: 5px 5px 0 #354923; }
-#live-dialog::backdrop { background: rgb(0 0 0 / .72); }
-.live-dialog-top { display: flex; align-items: center; justify-content: space-between; color: var(--green); font: .9rem/1.4 var(--pixel); }
-.live-dialog-top h2 { margin: 0; font: inherit; }
+.collection-dialog { width: min(30rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); overflow: auto; padding: 1.25rem; border: 1px solid var(--green); background: var(--panel); color: var(--text); box-shadow: 5px 5px 0 #354923; }
+.collection-dialog::backdrop { background: rgb(0 0 0 / .72); }
+.collection-dialog-top { display: flex; align-items: center; justify-content: space-between; color: var(--green); font: .9rem/1.4 var(--pixel); }
+.collection-dialog-top h2 { margin: 0; font: inherit; }
 .live-dialog-list { list-style: none; padding: 0; margin: .75rem 0 0; }
 .live-dialog-list li { padding: .7rem 0; border-top: 1px solid var(--line); }
-.live-dialog-top form { margin: 0; }
-.live-dialog-top button { width: 2.5rem; height: 2.5rem; border: 1px solid var(--line); background: transparent; color: var(--green); font-size: 1.5rem; cursor: pointer; }
+.collection-dialog-top form { margin: 0; }
+.collection-dialog-top button { width: 2.5rem; height: 2.5rem; border: 1px solid var(--line); background: transparent; color: var(--green); font-size: 1.5rem; cursor: pointer; }
 #live-dialog h3 { margin: 1rem 0 .3rem; font: 400 1.5rem/1.45 var(--pixel); overflow-wrap: anywhere; }
 #live-dialog p { margin: .4rem 0; color: var(--muted); font: 400 1rem/1.7 var(--pixel); overflow-wrap: anywhere; white-space: pre-wrap; }
 .section-preparation { display: flex; align-items: center; gap: .8rem; }

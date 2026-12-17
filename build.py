@@ -306,11 +306,11 @@ def render_live_history():
         + '</li>' for entry in entries
     )
     return ('<div class="live-history">'
-            '<button type="button" class="live-card" aria-haspopup="dialog" aria-controls="live-dialog" aria-label="LIVE 参戦歴はこちら">'
-            '<img src="../assets/live-guitar-instrument.webp" alt="" width="34" height="64">'
+            '<button type="button" class="live-card" data-dialog-trigger aria-haspopup="dialog" aria-controls="live-dialog" aria-label="LIVE 参戦歴はこちら">'
+            '<span class="live-portrait"><img src="../assets/live-wristbands.webp" alt="" width="192" height="185"></span>'
             '<span class="live-speech" aria-hidden="true">LIVE 参戦歴はこちら</span></button>'
-            '<dialog id="live-dialog" aria-labelledby="live-dialog-title">'
-            '<div class="live-dialog-top"><h2 id="live-dialog-title">LIVE 参戦歴</h2>'
+            '<dialog class="collection-dialog" id="live-dialog" aria-labelledby="live-dialog-title">'
+            '<div class="collection-dialog-top"><h2 id="live-dialog-title">LIVE 参戦歴</h2>'
             '<form method="dialog"><button aria-label="閉じる">×</button></form></div>'
             f'<ul class="live-dialog-list" role="list">{rows}</ul></dialog></div>')
 
@@ -371,7 +371,7 @@ def main():
         "{{LISTENBRAINZ_USER}}", escape(now_playing_user)
     )
     now_playing_revision = sha256((source / "assets" / "now-playing.js").read_bytes()).hexdigest()[:12]
-    playlist_link = (source / "playlist-link.html").read_text(encoding="utf-8")
+    playlist_dialog = (source / "playlist-dialog.html").read_text(encoding="utf-8")
     dialogue_template = (source / "track-dialogue.html").read_text(encoding="utf-8")
     video_portrait = (
         '<div class="track-guide-portrait" data-portrait="tv" hidden>'
@@ -381,7 +381,7 @@ def main():
     style_revision = sha256((source / "assets" / "style.css").read_bytes()).hexdigest()[:12]
     jukebox_revision = sha256((source / "assets" / "jukebox.js").read_bytes()).hexdigest()[:12]
     dialogue_revision = sha256((source / "assets" / "track-dialogue.js").read_bytes()).hexdigest()[:12]
-    live_revision = sha256((source / "assets" / "live-history.js").read_bytes()).hexdigest()[:12]
+    collection_dialogs_revision = sha256((source / "assets" / "collection-dialogs.js").read_bytes()).hexdigest()[:12]
     dialogue_script = f'<script defer src="../assets/track-dialogue.js?v={dialogue_revision}"></script>'
     shelf_tabs = tuple(key for key in SHELF_CAPTIONS if key != "favorite")
     shutil.copytree(source / "assets", output / "assets", dirs_exist_ok=True)
@@ -391,7 +391,7 @@ def main():
         scripts = []
         if key == "music":
             scripts.append(f'<script defer src="../assets/jukebox.js?v={jukebox_revision}"></script>')
-            scripts.append(f'<script defer src="../assets/live-history.js?v={live_revision}"></script>')
+            scripts.append(f'<script defer src="../assets/collection-dialogs.js?v={collection_dialogs_revision}"></script>')
         if key != "home":
             scripts.append(f'<script defer src="{prefix}assets/now-playing.js?v={now_playing_revision}"></script>')
         if key in SHELF_CAPTIONS:
@@ -420,7 +420,7 @@ def main():
                 .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ROMANIZED_PAGES else "")
                 .replace("{{UPDATED}}", updated_text if key not in SHELF_PAGES | {"favorite"} else "")
                 .replace("{{PLAYER}}", player if key == "music" else "")
-                .replace("{{PLAYLIST_LINK}}", playlist_link if key == "music" else "")
+                .replace("{{PLAYLIST_DIALOG}}", playlist_dialog if key == "music" else "")
                 .replace("{{LIVE_HISTORY}}", render_live_history() if key == "music" else "")
                 .replace("{{DIALOGUE}}", dialogue)
                 .replace("{{TILES}}", tiles)
