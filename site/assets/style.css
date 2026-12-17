@@ -445,7 +445,6 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   padding: 0;
   list-style: none;
 }
-.playlist-item { border: 1px solid var(--line); }
 .playlist-choice {
   display: grid;
   justify-items: center;
@@ -460,7 +459,7 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 }
 .playlist-choice::-webkit-details-marker { display: none; }
 .playlist-choice:hover, .playlist-choice:focus-visible,
-.playlist-item details[open] .playlist-choice { color: var(--green); background: #1d2617; }
+.playlist-item details[open] .playlist-choice { color: var(--green); }
 .playlist-choice:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
 .playlist-cover { display: block; width: 96px; max-width: 100%; height: auto; image-rendering: pixelated; }
 .playlist-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; padding: .55rem; }
