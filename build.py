@@ -304,22 +304,28 @@ def render_playlists(source):
         cassette = entry.get("cassette")
         if not isinstance(title, str) or not title.strip() or cassette not in ("moon", "rust", "mint"):
             raise ValueError("プレイリストの名前とカセットを確認してください")
-        actions = []
+        links = []
         for key, (label, pattern) in services.items():
             if key not in entry:
                 continue
             url = entry[key]
             if not isinstance(url, str) or not re.fullmatch(pattern, url):
                 raise ValueError(f"{label}のプレイリストURLを確認してください")
-            actions.append(f'<a class="pixel-button" href="{escape(url)}">{label}で聴く ↗</a>')
-        if not actions:
+            links.append((label, escape(url)))
+        if not links:
             raise ValueError("プレイリストの再生先を指定してください")
+        label, url = links[0]
+        title = escape(title)
+        other_links = "".join(
+            f'<a class="playlist-service" href="{service_url}" '
+            f'aria-label="{title}を{service}で聴く">{service}で聴く ↗</a>'
+            for service, service_url in links[1:]
+        )
         rows.append(
-            '<li class="playlist-item"><details name="playlist-shelf">'
-            '<summary class="playlist-choice">'
+            '<li class="playlist-item">'
+            f'<a class="playlist-choice" href="{url}" aria-label="{title}を{label}で聴く">'
             f'<img class="playlist-cover" src="../assets/cassette-{cassette}.webp" alt="" width="48" height="32">'
-            f'<span>{escape(title)}</span></summary>'
-            f'<div class="playlist-actions">{"".join(actions)}</div></details></li>'
+            f'<span>{title}</span></a>{other_links}</li>'
         )
     template = (source / "playlist-dialog.html").read_text(encoding="utf-8")
     return template.replace("{{PLAYLIST_ITEMS}}", "\n    ".join(rows))

@@ -438,7 +438,7 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 }
 .playlist-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.25rem), 1fr));
   align-items: start;
   gap: .7rem;
   margin: .75rem 0 0;
@@ -454,16 +454,13 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   font: 400 .95rem/1.5 var(--pixel);
   text-align: center;
   overflow-wrap: anywhere;
-  list-style: none;
-  cursor: pointer;
+  text-decoration: none;
 }
-.playlist-choice::-webkit-details-marker { display: none; }
-.playlist-choice:hover, .playlist-choice:focus-visible,
-.playlist-item details[open] .playlist-choice { color: var(--green); }
+.playlist-choice:hover, .playlist-choice:focus-visible { color: var(--green); }
 .playlist-choice:focus-visible { outline: 2px solid var(--green); outline-offset: -2px; }
 .playlist-cover { display: block; width: 96px; max-width: 100%; height: auto; image-rendering: pixelated; }
-.playlist-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; padding: .55rem; }
-.playlist-actions .pixel-button { font-size: .84rem; padding-inline: .65rem; }
+.playlist-service { display: block; width: fit-content; margin: 0 auto; padding: .45rem; color: var(--muted); font: .8rem/1.4 var(--pixel); }
+.playlist-service:hover, .playlist-service:focus-visible { color: var(--green); }
 .live-history { position: relative; }
 .live-card { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--muted); font: 1rem/1.2 var(--pixel); cursor: pointer; }
 .live-portrait { position: relative; display: block; width: var(--music-icon-size); }
