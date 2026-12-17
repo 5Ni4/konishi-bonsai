@@ -371,6 +371,7 @@ def main():
         "{{LISTENBRAINZ_USER}}", escape(now_playing_user)
     )
     now_playing_revision = sha256((source / "assets" / "now-playing.js").read_bytes()).hexdigest()[:12]
+    playlist_link = (source / "playlist-link.html").read_text(encoding="utf-8")
     dialogue_template = (source / "track-dialogue.html").read_text(encoding="utf-8")
     video_portrait = (
         '<div class="track-guide-portrait" data-portrait="tv" hidden>'
@@ -419,6 +420,7 @@ def main():
                 .replace("{{HEADING_LANGUAGE}}", ' lang="ja-Latn"' if key in ROMANIZED_PAGES else "")
                 .replace("{{UPDATED}}", updated_text if key not in SHELF_PAGES | {"favorite"} else "")
                 .replace("{{PLAYER}}", player if key == "music" else "")
+                .replace("{{PLAYLIST_LINK}}", playlist_link if key == "music" else "")
                 .replace("{{LIVE_HISTORY}}", render_live_history() if key == "music" else "")
                 .replace("{{DIALOGUE}}", dialogue)
                 .replace("{{TILES}}", tiles)

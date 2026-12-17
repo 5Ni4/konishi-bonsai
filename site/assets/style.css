@@ -419,6 +419,26 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 
 .page-music .picks-header { justify-content: flex-start; align-items: center; }
 .page-music .picks-header .updated { margin-inline-start: auto; }
+.playlist-link {
+  display: inline-grid;
+  justify-items: center;
+  gap: .15rem;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--muted);
+  font: .68rem/1.2 var(--pixel);
+  text-decoration: none;
+}
+.playlist-link:hover, .playlist-link:focus-visible { color: var(--green); }
+.playlist-link:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.playlist-icon {
+  width: 3rem;
+  aspect-ratio: 480 / 585;
+  /* Frame the jukebox on the right side of the original sprite sheet. */
+  background: url("./playlist-sprites.webp") 75.73% 48.01% / 369.58% auto no-repeat;
+  image-rendering: pixelated;
+  mix-blend-mode: lighten;
+}
 .live-history { position: relative; }
 .live-card { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--muted); font: 1rem/1.2 var(--pixel); cursor: pointer; }
 .live-card img { display: block; width: 44px; height: auto; object-fit: contain; image-rendering: pixelated; }
