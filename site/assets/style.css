@@ -417,13 +417,13 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 .note { margin: .4rem 0 0; color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; white-space: pre-wrap; }
 .empty { margin: 0; color: var(--muted); }
 
-.page-music .picks-header { justify-content: flex-start; align-items: center; }
+.page-music .picks-header { --music-icon-size: 3.5rem; justify-content: flex-start; align-items: center; }
 .page-music .picks-header .updated { margin-inline-start: auto; }
 .playlist-trigger {
   display: grid;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: var(--music-icon-size);
+  height: var(--music-icon-size);
   padding: 0;
   border: 0;
   background: transparent;
@@ -432,17 +432,10 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 .playlist-trigger:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .playlist-icon {
   display: block;
-  width: 100%;
+  width: calc(var(--music-icon-size) * 39 / 48);
   height: auto;
-  filter: saturate(.54) brightness(.90);
+  transform: translateY(.22rem);
   image-rendering: pixelated;
-  /* Follow the stepped casing to hide the light matte outside the sprite. */
-  clip-path: polygon(
-    31.4% 6.2%, 68.6% 6.2%, 68.6% 8.7%, 71% 8.7%, 71% 11%, 73.6% 11%,
-    73.6% 13.6%, 75.8% 13.6%, 75.8% 90.4%, 74% 90.4%, 74% 93%, 71% 93%, 71% 95.7%,
-    29% 95.7%, 29% 93%, 26.6% 93%, 26.6% 90.4%, 24.2% 90.4%, 24.2% 13.6%,
-    26.6% 13.6%, 26.6% 11%, 29% 11%, 29% 8.7%, 31.4% 8.7%
-  );
 }
 .playlist-list {
   display: grid;
@@ -475,7 +468,7 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 .playlist-actions .pixel-button { font-size: .84rem; padding-inline: .65rem; }
 .live-history { position: relative; }
 .live-card { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--muted); font: 1rem/1.2 var(--pixel); cursor: pointer; }
-.live-portrait { position: relative; display: block; width: 3.5rem; }
+.live-portrait { position: relative; display: block; width: var(--music-icon-size); }
 .live-portrait img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .live-portrait::after {
   content: "";
