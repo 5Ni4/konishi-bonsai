@@ -434,7 +434,6 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   display: block;
   width: calc(var(--music-icon-size) * 39 / 48);
   height: auto;
-  transform: translateY(.22rem);
   image-rendering: pixelated;
 }
 .playlist-list {
