@@ -420,6 +420,7 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 .page-music .picks-header { --music-icon-size: 3.5rem; justify-content: flex-start; align-items: center; }
 .page-music .picks-header .updated { margin-inline-start: auto; }
 .playlist-trigger {
+  position: relative;
   display: grid;
   place-items: center;
   width: var(--music-icon-size);
@@ -477,11 +478,11 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   opacity: 0;
 }
 .live-card:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-.live-speech { position: absolute; z-index: 5; top: calc(100% + .25rem); left: 50%; width: max-content; max-width: 80vw; padding: .5rem .65rem; border: 1px solid var(--green); background: #151d12; color: var(--text); font: .8rem/1.4 var(--pixel); opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(-50%); }
-.live-speech::before { content: ""; position: absolute; bottom: 100%; left: 50%; border: .35rem solid transparent; border-bottom-color: var(--green); transform: translateX(-50%); }
-.live-card:focus-visible .live-speech { opacity: 1; visibility: visible; }
+.collection-speech { position: absolute; z-index: 5; top: calc(100% + .25rem); left: 50%; width: max-content; max-width: 80vw; padding: .5rem .65rem; border: 1px solid var(--green); background: #151d12; color: var(--text); font: .8rem/1.4 var(--pixel); opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(-50%); }
+.collection-speech::before { content: ""; position: absolute; bottom: 100%; left: 50%; border: .35rem solid transparent; border-bottom-color: var(--green); transform: translateX(-50%); }
+[data-dialog-trigger]:focus-visible > .collection-speech { opacity: 1; visibility: visible; }
 @media (hover: hover) {
-  .live-card:hover .live-speech { opacity: 1; visibility: visible; }
+  [data-dialog-trigger]:hover > .collection-speech { opacity: 1; visibility: visible; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .live-card:focus-visible .live-portrait::after { animation: track-pot-speech 230ms steps(1, end) 7; }

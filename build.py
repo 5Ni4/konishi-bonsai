@@ -357,7 +357,7 @@ def render_live_history():
     return ('<div class="live-history">'
             '<button type="button" class="live-card" data-dialog-trigger aria-haspopup="dialog" aria-controls="live-dialog" aria-label="LIVE 参戦歴はこちら">'
             '<span class="live-portrait"><img src="../assets/live-wristbands-pixel.webp" alt="" width="48" height="46"></span>'
-            '<span class="live-speech" aria-hidden="true">LIVE 参戦歴はこちら</span></button>'
+            '<span class="collection-speech" aria-hidden="true">LIVE 参戦歴はこちら</span></button>'
             '<dialog class="collection-dialog" id="live-dialog" aria-labelledby="live-dialog-title">'
             '<div class="collection-dialog-top"><h2 id="live-dialog-title">LIVE 参戦歴</h2>'
             '<form method="dialog"><button aria-label="閉じる">×</button></form></div>'
