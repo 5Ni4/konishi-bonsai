@@ -302,7 +302,9 @@ def render_playlists(source):
             raise ValueError("プレイリストの項目を確認してください")
         title = entry.get("title")
         cassette = entry.get("cassette")
-        if not isinstance(title, str) or not title.strip() or cassette not in ("moon", "rust", "mint", "jasmine", "cream", "ray"):
+        if not isinstance(title, str) or not title.strip() or cassette not in (
+            "moon", "rust", "mint", "jasmine", "cream", "ray", "tsukimi", "itami", "iris", "nige",
+        ):
             raise ValueError("プレイリストの名前とカセットを確認してください")
         links = []
         for key, (label, pattern) in services.items():
