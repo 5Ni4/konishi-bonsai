@@ -210,6 +210,21 @@ def local_thumbnail(entry):
     return f"../assets/{thumbnail}?v={revision}"
 
 
+def spread_music_picks(picks):
+    by_artist = {}
+    for pick in picks:
+        by_artist.setdefault(pick[1]["creator"], []).append(pick)
+
+    slots = []
+    for artist, tracks in by_artist.items():
+        # Give each artist a stable starting point and spread their tracks across the shelf.
+        offset = sha256(artist.encode()).digest()[0] / 256
+        tracks.sort(key=lambda pick: sha256(pick[1]["url"].encode()).digest())
+        for index, pick in enumerate(tracks):
+            slots.append(((index + offset) / len(tracks), pick))
+    return [pick for _, pick in sorted(slots, key=lambda slot: slot[0])]
+
+
 def render_collection(page, data):
     if page in SHELF_PAGES:
         entries = [entry for entry in data.get("shelves", {}).get(page, []) if not entry.get("draft", False)]
@@ -234,8 +249,7 @@ def render_collection(page, data):
             for entry in entries
         ]
         return '<ul class="pick-list" role="list">\n' + "\n".join(tiles) + "\n</ul>"
-    tiles = []
-    remaining_anchors = VIDEO_CATEGORIES.copy()
+    picks = []
     for platform in PUBLIC_URLS:
         for entry in data[platform]:
             category = entry.get("category", "other") if platform == "youtube" else "music"
@@ -243,11 +257,17 @@ def render_collection(page, data):
                 include = entry.get("favorite", False)
             else:
                 include = entry.get("recent", True) and (category == "music") == (page == "music")
-            if not include:
-                continue
-            anchor = category if category in remaining_anchors else ""
-            remaining_anchors.discard(category)
-            tiles.append(render_pick(platform, entry, anchor))
+            if include:
+                picks.append((platform, entry, category))
+    if page == "music":
+        picks = spread_music_picks(picks)
+
+    tiles = []
+    remaining_anchors = VIDEO_CATEGORIES.copy()
+    for platform, entry, category in picks:
+        anchor = category if category in remaining_anchors else ""
+        remaining_anchors.discard(category)
+        tiles.append(render_pick(platform, entry, anchor))
     if page == "favorite":
         for category in PROFILE_CATEGORIES:
             for index, entry in enumerate(data.get(category, [])):
