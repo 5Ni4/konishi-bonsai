@@ -420,10 +420,6 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 .page-music .picks-header { justify-content: flex-start; align-items: center; }
 .page-music .picks-header .updated { margin-inline-start: auto; }
 .playlist-trigger {
-  position: fixed;
-  z-index: 4;
-  inset-inline-end: max(.75rem, env(safe-area-inset-right, 0px));
-  bottom: calc(var(--footer-height) + .65rem);
   display: grid;
   place-items: center;
   width: 3.5rem;
@@ -434,10 +430,6 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
   cursor: pointer;
 }
 .playlist-trigger:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-.page-music:has(.playlist-trigger) .picks { padding-block-end: 4.4rem; }
-@media (max-width: 48rem) {
-  .page-music:has(.playlist-trigger) .track-guide { bottom: calc(var(--footer-height) + 4.65rem); }
-}
 .playlist-icon {
   display: block;
   width: 100%;
