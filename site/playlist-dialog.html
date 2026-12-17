@@ -1,6 +1,5 @@
 <button type="button" class="playlist-trigger" data-dialog-trigger aria-haspopup="dialog" aria-controls="playlist-dialog" aria-label="プレイリストを開く">
   <img class="playlist-icon" src="../assets/playlist-player.webp" alt="" width="192" height="192">
-  <span lang="en" aria-hidden="true">PLAYLIST</span>
 </button>
 <dialog class="collection-dialog" id="playlist-dialog" aria-labelledby="playlist-dialog-title">
   <header class="collection-dialog-top">
@@ -8,12 +7,6 @@
     <form method="dialog"><button type="submit" aria-label="閉じる">×</button></form>
   </header>
   <ul class="playlist-list" role="list">
-    <li class="playlist-item">
-      <img class="playlist-cover" src="../assets/playlist-yorushika-cassette.webp" alt="" width="288" height="192">
-      <div class="playlist-details">
-        <h3>隠れたヨルシカ</h3>
-        <a class="pixel-button" href="https://open.spotify.com/playlist/6QEd19VCkgQjhJcCnbsAbH">Spotifyで聴く ↗</a>
-      </div>
-    </li>
+    {{PLAYLIST_ITEMS}}
   </ul>
 </dialog>

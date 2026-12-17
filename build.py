@@ -285,6 +285,46 @@ def render_timeline(data):
     )
 
 
+def render_playlists(source):
+    entries = json.loads((ROOT / "content" / "playlists.json").read_text(encoding="utf-8"))
+    if not isinstance(entries, list):
+        raise ValueError("プレイリストは配列で指定してください")
+    if not entries:
+        return ""
+
+    services = {
+        "spotify": ("Spotify", r"https://open\.spotify\.com/playlist/[A-Za-z0-9]{22}"),
+        "apple": ("Apple Music", r"https://music\.apple\.com/[a-z]{2}/playlist/(?:[^/?#\s]+/)?pl\.[A-Za-z0-9-]+"),
+    }
+    rows = []
+    for entry in entries:
+        if not isinstance(entry, dict) or entry.keys() - {"title", "cassette", *services}:
+            raise ValueError("プレイリストの項目を確認してください")
+        title = entry.get("title")
+        cassette = entry.get("cassette")
+        if not isinstance(title, str) or not title.strip() or cassette not in ("moon", "rust", "mint"):
+            raise ValueError("プレイリストの名前とカセットを確認してください")
+        actions = []
+        for key, (label, pattern) in services.items():
+            if key not in entry:
+                continue
+            url = entry[key]
+            if not isinstance(url, str) or not re.fullmatch(pattern, url):
+                raise ValueError(f"{label}のプレイリストURLを確認してください")
+            actions.append(f'<a class="pixel-button" href="{escape(url)}">{label}で聴く ↗</a>')
+        if not actions:
+            raise ValueError("プレイリストの再生先を指定してください")
+        rows.append(
+            '<li class="playlist-item"><details name="playlist-shelf">'
+            '<summary class="playlist-choice">'
+            f'<img class="playlist-cover" src="../assets/cassette-{cassette}.webp" alt="" width="48" height="32">'
+            f'<span>{escape(title)}</span></summary>'
+            f'<div class="playlist-actions">{"".join(actions)}</div></details></li>'
+        )
+    template = (source / "playlist-dialog.html").read_text(encoding="utf-8")
+    return template.replace("{{PLAYLIST_ITEMS}}", "\n    ".join(rows))
+
+
 def render_live_history():
     path = ROOT / "content" / "live-history.json"
     if not path.is_file():
@@ -307,7 +347,7 @@ def render_live_history():
     )
     return ('<div class="live-history">'
             '<button type="button" class="live-card" data-dialog-trigger aria-haspopup="dialog" aria-controls="live-dialog" aria-label="LIVE 参戦歴はこちら">'
-            '<span class="live-portrait"><img src="../assets/live-wristbands.webp" alt="" width="192" height="185"></span>'
+            '<span class="live-portrait"><img src="../assets/live-wristbands-pixel.webp" alt="" width="48" height="46"></span>'
             '<span class="live-speech" aria-hidden="true">LIVE 参戦歴はこちら</span></button>'
             '<dialog class="collection-dialog" id="live-dialog" aria-labelledby="live-dialog-title">'
             '<div class="collection-dialog-top"><h2 id="live-dialog-title">LIVE 参戦歴</h2>'
@@ -371,7 +411,7 @@ def main():
         "{{LISTENBRAINZ_USER}}", escape(now_playing_user)
     )
     now_playing_revision = sha256((source / "assets" / "now-playing.js").read_bytes()).hexdigest()[:12]
-    playlist_dialog = (source / "playlist-dialog.html").read_text(encoding="utf-8")
+    playlist_dialog = render_playlists(source)
     dialogue_template = (source / "track-dialogue.html").read_text(encoding="utf-8")
     video_portrait = (
         '<div class="track-guide-portrait" data-portrait="tv" hidden>'
