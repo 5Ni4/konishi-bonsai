@@ -303,7 +303,7 @@ def render_playlists(source):
         title = entry.get("title")
         cassette = entry.get("cassette")
         if not isinstance(title, str) or not title.strip() or cassette not in (
-            "moon", "rust", "mint", "jasmine", "cream", "ray", "tsukimi", "itami", "iris", "nige",
+            "moon", "mint", "jasmine-bremen", "cream-single", "ray", "tsukimi-yachiyo", "itami-kaiba", "iris-out", "nige",
         ):
             raise ValueError("プレイリストの名前とカセットを確認してください")
         links = []
@@ -319,13 +319,14 @@ def render_playlists(source):
         label, url = links[0]
         title = escape(title)
         other_links = "".join(
-            f'<a class="playlist-service" href="{service_url}" '
+            f'<a class="playlist-service" href="{service_url}" target="_blank" rel="noopener noreferrer" '
             f'aria-label="{title}を{service}で聴く">{service}で聴く ↗</a>'
             for service, service_url in links[1:]
         )
         rows.append(
             '<li class="playlist-item">'
-            f'<a class="playlist-choice" href="{url}" aria-label="{title}を{label}で聴く">'
+            f'<a class="playlist-choice" href="{url}" target="_blank" rel="noopener noreferrer" '
+            f'aria-label="{title}を{label}で聴く">'
             f'<img class="playlist-cover" src="../assets/cassette-{cassette}.webp" alt="" width="48" height="32">'
             f'<span>{title}</span></a>{other_links}</li>'
         )
