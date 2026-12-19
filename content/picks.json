@@ -2,6 +2,12 @@
   "updated": "2026-12-20",
   "youtube": [
     {
+      "title": "「オレンジ」MV",
+      "creator": "クリープハイプ",
+      "url": "https://www.youtube.com/watch?v=PO-IaIg_JuU",
+      "category": "music"
+    },
+    {
       "title": "「最高到達点」MV",
       "creator": "SEKAI NO OWARI",
       "url": "https://www.youtube.com/watch?v=BNguaY5exIk",
@@ -344,6 +350,18 @@
     }
   ],
   "spotify": [
+    {
+      "title": "DARMA GRAND PRIX",
+      "creator": "ヨルシカ",
+      "url": "https://open.spotify.com/track/3ObSLLg2RNv3vhL2fIB5EK",
+      "thumbnail": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02487107f9507633545cbc4f54"
+    },
+    {
+      "title": "憂、燦々",
+      "creator": "ヨルシカ",
+      "url": "https://open.spotify.com/track/65npSVkyhQVDDqOsbOW0Aa",
+      "thumbnail": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02996b972d33f77b9f8663a90e"
+    },
     {
       "title": "Error",
       "creator": "SEKAI NO OWARI",
