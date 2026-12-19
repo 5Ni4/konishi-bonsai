@@ -40,7 +40,7 @@ OPEN_SHELF_TABS = {"music", "videos", "anime", "films"}
 ROMANIZED_PAGES = SHELF_PAGES | {"music", "videos"}
 SECTIONS = {
     "bonsai": "最近見たもの、聴いたものと、いま好きなもの。",
-    "timeline": "これまでの出来事と、好きだった本・ゲーム・音楽。",
+    "timeline": "好きな作品を、発表された年でたどる。",
     "roots": "これを見て、影響を受けたよ。",
 }
 SHELF_CAPTIONS = {
@@ -122,7 +122,7 @@ def validate_items(key, entries):
     flags = ("recent", "favorite", "music_first", "music_last")
     fields = {"title", "creator", "url", "note", *flags}
     if key == "youtube":
-        fields.add("category")
+        fields.update(("category", "vocaloid_year", "vocaloid_source"))
     if key == "spotify":
         fields.add("thumbnail")
     urls = set()
@@ -134,6 +134,14 @@ def validate_items(key, entries):
         urls.add(entry["url"])
         if key == "youtube" and entry.get("category", "other") not in VIDEO_CATEGORIES:
             raise ValueError("YouTubeの掲載カテゴリを確認してください")
+        if "vocaloid_year" in entry:
+            year = entry["vocaloid_year"]
+            if (key != "youtube" or entry.get("category") != "music"
+                    or type(year) is not int or not 2000 <= year <= date.today().year):
+                raise ValueError("ボカロ年表には曲の初出年を指定してください")
+        if "vocaloid_source" in entry and ("vocaloid_year" not in entry or not re.fullmatch(
+                r"https://www\.nicovideo\.jp/watch/sm[0-9]+", entry["vocaloid_source"])):
+            raise ValueError("ボカロ年表の初出元URLを確認してください")
         if "thumbnail" in entry:
             thumbnail = entry["thumbnail"]
             if not isinstance(thumbnail, str) or not re.fullmatch(SPOTIFY_THUMBNAIL, thumbnail):
@@ -290,6 +298,39 @@ def render_collection(page, data):
         }[page]
         return f'<p class="empty">{message}</p>'
     return '<ul class="pick-list" role="list">\n' + "\n".join(tiles) + '\n</ul>'
+
+
+def render_vocaloid_timeline(data):
+    years = {}
+    for entry in data["youtube"]:
+        if "vocaloid_year" in entry:
+            years.setdefault(entry["vocaloid_year"], []).append(entry)
+
+    groups = []
+    for year, entries in sorted(years.items()):
+        cards = []
+        for entry in entries:
+            title = escape(entry["title"])
+            original = entry.get("vocaloid_source")
+            source = (f'<a class="vocaloid-source" href="{escape(original)}" '
+                      f'aria-label="{title}のニコニコ初出">初出</a>') if original else ""
+            cards.append(
+                f'<li class="vocaloid-track"><a class="vocaloid-track-link" href="{escape(entry["url"])}">'
+                f'<span class="vocaloid-track-title">{title}</span>'
+                f'<span class="vocaloid-track-artist">{escape(entry["creator"])}</span></a>{source}</li>'
+            )
+        groups.append(
+            f'<section class="vocaloid-year" aria-labelledby="vocaloid-{year}">'
+            f'<h3 id="vocaloid-{year}">{year}年</h3>'
+            '<ul class="vocaloid-tracks" role="list">' + "".join(cards) + '</ul></section>'
+        )
+    return (
+        '<section class="vocaloid-timeline" id="vocaloid" aria-labelledby="vocaloid-title">'
+        '<h2 id="vocaloid-title">ボカロ</h2>'
+        '<p class="vocaloid-note">歌声合成の曲を発表年順に。ニコニコ初出が先の曲はそちらの年、'
+        'CMで先に一部が流れた曲はフル版の公開・配信年で掲載しています。</p>'
+        + "".join(groups) + '</section>'
+    )
 
 
 def render_timeline(data):
@@ -470,12 +511,14 @@ def main():
         if key in SHELF_CAPTIONS:
             scripts.append(dialogue_script)
         if key == "home":
-            body = home.replace("{{TIMELINE_CAPTION}}", "これまでのこと" if SHOW_TIMELINE else "準備中")
+            body = home.replace("{{TIMELINE_CAPTION}}", "ボカロの発表年表")
         elif key in SECTIONS:
             if key == "bonsai":
                 contents = render_shelf_links(prefix)
-            elif key == "timeline" and SHOW_TIMELINE:
-                contents = render_timeline(data)
+            elif key == "timeline":
+                contents = render_vocaloid_timeline(data)
+                if SHOW_TIMELINE:
+                    contents += render_timeline(data)
             else:
                 contents = section_preparation
             body = section.replace("{{HEADING}}", heading).replace(

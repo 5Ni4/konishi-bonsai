@@ -19,3 +19,5 @@ ONGAKUのPICK UPは `content/featured.json` の順に表示する。各項目に
 `python3 build.py` で公開用HTMLを生成する。`python3 -m http.server 8000 --directory dist` でプレビューを開ける。レビューを終えた変更を `main` に反映すると GitHub Actions がビルドし、GitHub Pages へ公開する。
 
 ドット書体は [DotGothic16](https://github.com/fontworks-fonts/DotGothic16) を使用。ライセンスは [SIL Open Font License](site/assets/dotgothic16-OFL.txt)。
+
+年表の「ボカロ」に掲載する曲は、既存の YouTube 音楽項目に整数の `vocaloid_year` を指定します。後年の転載ではなく楽曲の初出（CM先行の曲はフル版の公開・配信年）を使用します。ニコニコの原投稿で確かめた場合は、任意で `vocaloid_source` にそのURLを追加します。同じ項目から年表とONGAKUを生成するため、曲を二重登録する必要はありません。

@@ -5,67 +5,80 @@
       "title": "「バレリーコ」MV",
       "creator": "みきとP",
       "url": "https://www.youtube.com/watch?v=4Ohpj2GDbRQ",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2014
     },
     {
       "title": "「ヒビカセ」MV",
       "creator": "Giga・れをる feat. 初音ミク",
       "url": "https://www.youtube.com/watch?v=TkroHwQYpFE",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2014
     },
     {
       "title": "「メーベル」MV",
       "creator": "バルーン feat. flower",
       "url": "https://www.youtube.com/watch?v=PfCcIsDmlfA",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2016
     },
     {
       "title": "「いーあるふぁんくらぶ」MV",
       "creator": "みきとP",
       "url": "https://www.youtube.com/watch?v=oBgADhsOoog",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2012,
+      "vocaloid_source": "https://www.nicovideo.jp/watch/sm18623327"
     },
     {
       "title": "「神っぽいな feat. 初音ミク」MV",
       "creator": "ピノキオピー",
       "url": "https://www.youtube.com/watch?v=EHBFKhLUVig",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2021
     },
     {
       "title": "「トンデモワンダーズ」MV",
       "creator": "sasakure.UK feat. 初音ミク (+KAITO)",
       "url": "https://www.youtube.com/watch?v=dBQg24mx45Y",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2021
     },
     {
       "title": "「独りんぼエンヴィー」MV",
       "creator": "koyori feat. 初音ミク",
       "url": "https://www.youtube.com/watch?v=UKVioegPPds",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2012,
+      "vocaloid_source": "https://www.nicovideo.jp/watch/sm19466301"
     },
     {
       "title": "「命ばっかり」MV",
       "creator": "ぬゆり feat. flower・結月ゆかり",
       "url": "https://www.youtube.com/watch?v=YDnZFwlZa1g",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2017
     },
     {
       "title": "「乙女解剖 feat. 初音ミク」MV",
       "creator": "DECO*27",
       "url": "https://www.youtube.com/watch?v=7zwCIz-Ohn4",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2019
     },
     {
       "title": "「いますぐ輪廻」MV",
       "creator": "なきそ feat. 初音ミク",
       "url": "https://www.youtube.com/watch?v=3iUgKH8c7p4",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2025
     },
     {
       "title": "「フラジール」MV",
       "creator": "ぬゆり feat. GUMI",
       "url": "https://www.youtube.com/watch?v=a_rrj1Xh5LI",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2016
     },
     {
       "title": "「Surges (feat. 夏背 & ルワン)」MV",
@@ -83,25 +96,29 @@
       "title": "「春嵐」MV",
       "creator": "john feat. 初音ミク",
       "url": "https://www.youtube.com/watch?v=pUH9vCsvq08",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2019
     },
     {
       "title": "「テトリス」MV",
       "creator": "柊マグネタイト feat. 重音テトSV",
       "url": "https://www.youtube.com/watch?v=Soy4jGPHr3g",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2024
     },
     {
       "title": "「アンノウン・マザーグース feat. 初音ミク」MV",
       "creator": "wowaka",
       "url": "https://www.youtube.com/watch?v=P_CSdxSGfaA",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2017
     },
     {
       "title": "「モニタリング feat. 初音ミク」MV",
       "creator": "DECO*27",
       "url": "https://www.youtube.com/watch?v=kbNdx0yqbZE",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2024
     },
     {
       "title": "「綺羅キラー (feat. Mori Calliope)」MV",
@@ -119,7 +136,9 @@
       "title": "「トリノコシティ」MV",
       "creator": "40mP feat. 初音ミク",
       "url": "https://www.youtube.com/watch?v=yIQDGwyJpSo",
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2010,
+      "vocaloid_source": "https://www.nicovideo.jp/watch/sm11559163"
     },
     {
       "title": "「ドキドキする」MV",
@@ -270,14 +289,16 @@
       "creator": "livetune feat. 初音ミク",
       "url": "https://www.youtube.com/watch?v=PqJNc9KVIZE",
       "music_last": true,
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2012
     },
     {
       "title": "「Hand in Hand」MV（マジカルミライ 2015 ver.）",
       "creator": "livetune feat. 初音ミク",
       "url": "https://www.youtube.com/watch?v=RKtoreimcQ8",
       "music_last": true,
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2015
     },
     {
       "title": "「Reply」MV（超かぐや姫！）",
@@ -364,7 +385,8 @@
       "creator": "kz-livetune",
       "url": "https://www.youtube.com/watch?v=YU9uGldSfSo",
       "music_last": true,
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2026
     },
     {
       "title": "10回のうち1回でも10パー引けば勝てるイッカネズミの凶悪コンボがアホすぎて強すぎる。【ポケモンSV実況】",
@@ -461,42 +483,50 @@
       "creator": "ハチ",
       "url": "https://www.youtube.com/watch?v=qnX2CdOBcDI",
       "music_last": true,
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2013
     },
     {
       "title": "「ウミユリ海底譚」MV",
       "creator": "n-buna",
       "url": "https://www.youtube.com/watch?v=7JANm3jOb2k",
       "music_last": true,
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2014,
+      "vocaloid_source": "https://www.nicovideo.jp/watch/sm22960446"
     },
     {
       "title": "「アイラ」MV",
       "creator": "n-buna",
       "url": "https://www.youtube.com/watch?v=ihgrM14jrFY",
       "music_last": true,
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2015,
+      "vocaloid_source": "https://www.nicovideo.jp/watch/sm26661454"
     },
     {
       "title": "「快晴」MV",
       "creator": "Orangestar",
       "url": "https://www.youtube.com/watch?v=BwGpXK3W6tE",
       "music_last": true,
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2017
     },
     {
       "title": "「DAYBREAK FRONTLINE」MV",
       "creator": "Orangestar",
       "url": "https://www.youtube.com/watch?v=emrt46SRyYs",
       "music_last": true,
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2016
     },
     {
       "title": "「Henceforth」MV",
       "creator": "Orangestar",
       "url": "https://www.youtube.com/watch?v=L13gCEZJVRU",
       "music_last": true,
-      "category": "music"
+      "category": "music",
+      "vocaloid_year": 2020
     },
     {
       "title": "「アンビリーバーズ」MV",

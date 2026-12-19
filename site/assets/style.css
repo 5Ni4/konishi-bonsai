@@ -921,3 +921,36 @@ a.pick-tile:not(.pick-tile-image):hover .pick-title { text-decoration: underline
 @media (min-width: 52rem) {
   .film-poster-list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+.vocaloid-timeline { margin-block: 2rem 1rem; }
+.vocaloid-timeline h2 { margin-block: 0 .25rem; font: 1.45rem/1.35 var(--pixel); color: var(--green); }
+.vocaloid-note { margin: 0 0 1.4rem; color: var(--muted); font-size: .85rem; }
+.vocaloid-year {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .5rem;
+  padding-block: .85rem;
+  border-block-start: 1px solid var(--line);
+}
+.vocaloid-year h3 { margin: 0; font: 1.06rem/1.4 var(--pixel); color: var(--green); }
+.vocaloid-tracks { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.vocaloid-track { display: flex; gap: .65rem; align-items: center; }
+.vocaloid-track + .vocaloid-track { border-block-start: 1px solid var(--line); }
+.vocaloid-track-link {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  align-content: center;
+  padding-block: .35rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.vocaloid-track-link:is(:hover, :focus-visible) .vocaloid-track-title { text-decoration: underline; color: var(--green); }
+.vocaloid-track-artist, .vocaloid-source { font-size: .76rem; color: var(--muted); }
+.vocaloid-source { flex: none; display: grid; min-height: 44px; min-width: 44px; place-items: center; }
+@media (min-width: 42rem) {
+  .vocaloid-year { grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; }
+  .vocaloid-year h3 { padding-block-start: .4rem; }
+}
