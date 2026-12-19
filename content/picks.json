@@ -2,6 +2,24 @@
   "updated": "2026-12-20",
   "youtube": [
     {
+      "title": "「最高到達点」MV",
+      "creator": "SEKAI NO OWARI",
+      "url": "https://www.youtube.com/watch?v=BNguaY5exIk",
+      "category": "music"
+    },
+    {
+      "title": "「RPG」MV",
+      "creator": "SEKAI NO OWARI",
+      "url": "https://www.youtube.com/watch?v=Mi9uNu35Gmk",
+      "category": "music"
+    },
+    {
+      "title": "「炎と森のカーニバル」MV",
+      "creator": "SEKAI NO OWARI",
+      "url": "https://www.youtube.com/watch?v=w9V3x61D994",
+      "category": "music"
+    },
+    {
       "title": "「命題」MV",
       "creator": "RADWIMPS",
       "url": "https://www.youtube.com/watch?v=3NepAfC8iKw",
@@ -326,6 +344,18 @@
     }
   ],
   "spotify": [
+    {
+      "title": "Error",
+      "creator": "SEKAI NO OWARI",
+      "url": "https://open.spotify.com/track/79DSrOoCfDQAL7FvCRPUJE",
+      "thumbnail": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02b87ad729d0b498c14fc8941d"
+    },
+    {
+      "title": "向日葵",
+      "creator": "SEKAI NO OWARI",
+      "url": "https://open.spotify.com/track/0DyTZ8IwsO1Xldk2oZhyOT",
+      "thumbnail": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02b87ad729d0b498c14fc8941d"
+    },
     {
       "title": "最大公約数",
       "creator": "RADWIMPS",
